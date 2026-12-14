@@ -50,26 +50,26 @@
         {
           "name": "Project & Usage Alignment",
           "score": 3,
-          "notes": "ALE collection and post- training source (Priority) is a Implements the Qwen coding agent, collection control, dataset audit, solver and editor adapter training, and adapter merge. No matching objective was found in the proposal for this software. Flagged for PI clarification."
+          "notes": "ALE collection and post- training source (Priority) is a Implements the Qwen coding agent, collection control, dataset audit, solver and editor adapter training, and adapter merge. \nAligns with post-training objective of the project.\n\nAligns with the approved research topic of Data Science and Engineering."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
-          "score": 3,
-          "notes": "The proposal describes ALE collection and post- training source (Priority) as Implements the Qwen coding agent, collection control, dataset audit, solver and editor adapter training, and adapter merge. Screening its documentation for prohibited use needs a web lookup, which this run lacks. Flagged for review."
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
         },
         {
-          "name": "D5+M Affiliation Screening (LC 2.5)",
-          "score": 3,
-          "notes": "The proposal names 'Our private source code on ibex in /ibex/project/c2365/MO_si_project/containers/ale_three_images_v3/artifacts/ale- pipeline-arm64.docker.tar.zst'. Establishing the owning organization's affiliation needs a web lookup, which this run lacks. Flagged for review."
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "The proposal names 'Our private source code on ibex in /ibex/project/c2365/MO_si_project/containers/ale_three_images_v3/artifacts/ale- pipeline-arm64.docker.tar.zst'. \n\nIn-house build."
         },
         {
           "name": "Source / Provenance",
-          "score": 3,
-          "notes": "The proposal lists Our private source code on ibex in /ibex/project/c2365/MO_si_project/containers/ale_three_images_v3/artifacts/ale- pipeline-arm64.docker.tar.zst. Confirming the canonical repository and its activity needs a web lookup, which this run lacks. Flagged for review."
+          "score": 1,
+          "notes": "The proposal lists Our private source code on ibex in /ibex/project/c2365/MO_si_project/containers/ale_three_images_v3/artifacts/ale- pipeline-arm64.docker.tar.zst. \nIn house build"
         },
         {
           "name": "License / Permissions",
-          "score": 2,
+          "score": 1,
           "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed. Obligations: attribution (preserve copyright and license notice)."
         },
         {
@@ -1021,13 +1021,13 @@
       "is_proprietary": null
     }
   ],
-  "observations": "Third-Party Software\n\nProject & Usage Alignment: ALE collection and post-training source (the Qwen coding agent, dataset audit, solver/editor adapter training and adapter merge) has no matching objective in the proposal. The PI should clarify how it supports the approved work.\nProhibited Use Screening (LC 2.7):\nALE collection and post-training source, Shared Python runtime dependencies (ALE and RSI pipelines) and Ale-agent:three-v3-arm64 could not be screened from the submitted documentation.\nRSI research and platform code: no prohibited use was found. However, the upstream repository warns that it runs untrusted, model-generated code that may behave destructively. Singularity's no-privilege model reduces this risk, but these features have not been tested on Shaheen III GPU.\nD5+M Affiliation Screening (LC 2.5):\nLocally patched verl: the primary owner is ByteDance (China), which is a D5-country affiliation.\nALE collection and post-training source: only a private Ibex path is given, so the owning organization cannot be established.\nPython packages added by RSI (36 distributions) and Shared Python runtime dependencies: the packages have several owners (e.g., anthropic, opentelemetry-api, datasets), and none of their affiliations has been confirmed.\nAutomationBench sandbox OS userland: no owning organization could be established. Ownership details should be requested from the PI.\nSource / Provenance:\nALE collection and post-training source: only a local Ibex path to a container tarball is provided.\nShared Python runtime dependencies and HGM agent runtime and offline self-modification wheelhouse: only \"pypi.org (per package)\" is given, so the canonical repositories could not be confirmed.\nLicense / Permissions: Shared Python runtime dependencies has no single declared license. Its per-package licenses are mostly MIT, BSD and Apache-2.0, but include pycountry (LGPL-2.1-only) and dulwich (Apache-2.0 OR GPL-2.0-or-later).\nModels\n\nSource / Provenance & D5+M Affiliation Screening (LC 2.5): no source or owning organization could be established for Qwen3.6-35B-A3B original BF16 checkpoint and tokenizer. Both should be requested from the PI.\nSource Code; Datasets & User Files: no checks scored above 2.\n\nScores: every check above scored 3; nothing scored 4 or 5. That's 15 checks across 10 artifacts.\nQwen ownership: Qwen models come from Alibaba (China), which would make this a D5 affiliation like verl. The JSON doesn't record that, so I left it out of the text. You may want to correct the model's score and note.\nExisting Observations text: the JSON already has prose observations. Its first paragraph lists more Alignment flags than appear here, so it seems to have been written from an earlier version of the scores. I haven't changed the JSON.\n",
+  "observations": "Third-Party Software\n\nProhibited Use Screening (LC 2.7):\nALE collection and post-training source, Shared Python runtime dependencies (ALE and RSI pipelines) and Ale-agent:three-v3-arm64 could not be screened from the submitted documentation.\nRSI research and platform code: no prohibited use was found. However, the upstream repository warns that it runs untrusted, model-generated code that may behave destructively. Singularity's no-privilege model reduces this risk, but these features have not been tested on Shaheen III GPU.\nD5+M Affiliation Screening (LC 2.5):\nLocally patched verl: the primary owner is ByteDance (China), which is a D5-country affiliation.\nALE collection and post-training source: only a private Ibex path is given, so the owning organization cannot be established.\nPython packages added by RSI (36 distributions) and Shared Python runtime dependencies: the packages have several owners (e.g., anthropic, opentelemetry-api, datasets), and none of their affiliations has been confirmed.\nAutomationBench sandbox OS userland: no owning organization could be established. Ownership details should be requested from the PI.\nSource / Provenance:\nALE collection and post-training source: only a local Ibex path to a container tarball is provided.\nShared Python runtime dependencies and HGM agent runtime and offline self-modification wheelhouse: only \"pypi.org (per package)\" is given, so the canonical repositories could not be confirmed.\nLicense / Permissions: Shared Python runtime dependencies has no single declared license. Its per-package licenses are mostly MIT, BSD and Apache-2.0, but include pycountry (LGPL-2.1-only) and dulwich (Apache-2.0 OR GPL-2.0-or-later).\nModels\n\nSource / Provenance & D5+M Affiliation Screening (LC 2.5): no source or owning organization could be established for Qwen3.6-35B-A3B original BF16 checkpoint and tokenizer. Both should be requested from the PI.\nSource Code; Datasets & User Files: no checks scored above 2.\n\nScores: every check above scored 3; nothing scored 4 or 5. That's 15 checks across 10 artifacts.\nQwen ownership: Qwen models come from Alibaba (China), which would make this a D5 affiliation like verl. The JSON doesn't record that, so I left it out of the text. You may want to correct the model's score and note.\nExisting Observations text: the JSON already has prose observations. Its first paragraph lists more Alignment flags than appear here, so it seems to have been written from an earlier version of the scores. I haven't changed the JSON.\n",
   "recommendation": "",
   "addenda": [],
   "monitoring": [],
   "_submission_history": [
     {
-      "timestamp": "2026-12-14T20:47:37.961946",
+      "timestamp": "2026-12-14T20:55:33.972877",
       "action": "resubmission"
     }
   ]
