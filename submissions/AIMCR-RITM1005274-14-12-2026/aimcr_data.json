@@ -23,7 +23,7 @@
           "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
         },
         {
-          "name": "D5+M Affiliation Screening (LC 2.5)",
+          "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 1,
           "notes": "Originally developed by Meta and now governed by Linux Foundation."
         },
@@ -40,7 +40,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 1,
-          "notes": ""
+          "notes": "nvcr.io/nvidia/pytorch:25.12-py3 contains\n\nCUDA\ncuBLAS\nNVIDIA cuDNN\nNVIDIA NCCL (optimized for NVLink)\nNVIDIA Data Loading Library (DALI)\nTensorRT\nTorch-TensorRT"
         }
       ]
     }
@@ -175,7 +175,7 @@
   "monitoring": [],
   "_submission_history": [
     {
-      "timestamp": "2026-12-14T22:34:51.070114",
+      "timestamp": "2026-12-14T22:36:32.148874",
       "action": "resubmission"
     }
   ]
