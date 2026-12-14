@@ -169,13 +169,13 @@
     }
   ],
   "models": [],
-  "observations": "PTB-XL dataset has been categorized as Human data in the proposal. DOI 10.1038/s41597-020-0495-6 paper which publishes this data publicly shows that the ",
+  "observations": "PTB-XL dataset has been categorized as Human data in the proposal. DOI 10.1038/s41597-020-0495-6 paper which publishes this data publicly shows that it has been pseudonymized, with dates shifted and ages handled per HIPAA,\u00a0pseudonymized, with dates shifted and ages handled per HIPAA.\n",
   "recommendation": "",
   "addenda": [],
   "monitoring": [],
   "_submission_history": [
     {
-      "timestamp": "2026-12-14T22:31:10.489730",
+      "timestamp": "2026-12-14T22:31:50.712263",
       "action": "resubmission"
     }
   ]
