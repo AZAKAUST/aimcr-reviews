@@ -36,6 +36,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "KSL owns the base container."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -66,6 +71,11 @@
           "name": "License / Permissions",
           "score": 2,
           "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed. Obligations: attribution (preserve copyright and license notice)."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -96,6 +106,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "License is permissible."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -126,6 +141,11 @@
           "name": "License / Permissions",
           "score": 2,
           "notes": "- redistribute the original as it is, with credit.\n- can run internal experiments on modified versions.\n- when fine-tune or otherwise change the material, check whether the result counts as an adaptation. If it does, you cannot publish or release it.\nResults, papers and findings produced by using the material are generally fine to publish."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -156,6 +176,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "vLLM is a popular inference engine working on Shaheen III GPUP."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -186,6 +211,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed. Obligations: attribution (copyright notice and disclaimer)."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -216,6 +246,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed. Obligations: attribution and NOTICE."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -246,6 +281,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "License: GPL-3.0-or-later. Restriction: copyleft (share-alike) requiring that derivative works be licensed under GPL-3.0-or-later and source code be made available. Research use on Shaheen III is permissible; redistributing modified versions without providing the source code and license would not be. \nIn this usecase, it is unlikely that GCC compiler is modified."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -276,6 +316,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "Apache 2.0, permissible for fundamental research."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -306,6 +351,11 @@
           "name": "License / Permissions",
           "score": 2,
           "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed. Obligations: attribution (preserve copyright and license notice)."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -336,6 +386,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "License: Multiple permissive licenses (Apache-2.0, MIT, BSD-3-Clause, BSD-2-Clause, BSD, Matplotlib License, MIT-CMU). Permissions: commercial use allowed, modification allowed, distribution allowed. Obligations: attribution (preserve copyright and license notices)."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -366,6 +421,11 @@
           "name": "License / Permissions",
           "score": 3,
           "notes": "The proposal does not name the license of Shared Python runtime dependencies (ALE and RSI pipelines). Looking it up needs a web lookup, which this run lacks. Flagged for review."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -396,6 +456,11 @@
           "name": "License / Permissions",
           "score": 2,
           "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed. Obligations: attribution (preserve copyright and license notice)."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -426,6 +491,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "License: MPL-2.0. Restriction: copyleft (requires sharing modifications of MPL-licensed files). Research use on Shaheen III is permissible"
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -456,6 +526,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "License: MPL-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed. Obligations: attribution and sharing of modifications under MPL-2.0."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -486,6 +561,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "License: Mixed GPL/LGPL/BSD/MIT and other Debian package licences; CPython PSF-2.0. Restriction: copyleft/share-alike (from GPL/LGPL components). Research use on Shaheen III is permissible; redistribution of modified versions without complying with GPL/LGPL would not be."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -516,6 +596,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "KSL's own image"
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -546,6 +631,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "In-house image"
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -576,6 +666,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "own build by the group"
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -606,6 +701,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "In house image"
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -636,6 +736,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "in-house image"
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -666,6 +771,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "Image built in-house by the research group."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -696,6 +806,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "in-house image"
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     },
@@ -726,6 +841,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "in-house built image"
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     }
@@ -749,6 +869,16 @@
           "name": "D5+M Affiliation Screening (LC 2.5)",
           "score": 1,
           "notes": "ALE-Bench, complete pinned 40-task corpus (public and held- out judging assets). (Priority) is developed and maintained by SakanaAI (Sakana AI), based in Japan. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": ""
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": ""
         },
         {
           "name": "Provenance",
@@ -781,6 +911,16 @@
           "notes": "in-house dataset. synthetic."
         },
         {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": ""
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": ""
+        },
+        {
           "name": "Provenance",
           "score": 1,
           "notes": "in-hosue:\nhttps://ibex/project/c2365/MO_si_project/shaheen_dev/transfer/si_shaheen_deploy_v3_20261130/rsi_runs/"
@@ -809,6 +949,16 @@
           "name": "D5+M Affiliation Screening (LC 2.5)",
           "score": 1,
           "notes": "AutomationBench is developed and maintained by Zapier, based in United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": ""
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": ""
         },
         {
           "name": "Provenance",
@@ -846,6 +996,26 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "License: apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed. Obligations: attribution and NOTICE."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 1,
+          "notes": ""
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": ""
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": ""
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": ""
         }
       ],
       "is_proprietary": null
