@@ -170,12 +170,12 @@
   ],
   "models": [],
   "observations": "PTB-XL dataset has been categorized as Human data in the proposal. DOI 10.1038/s41597-020-0495-6 paper which publishes this data publicly shows that it has been pseudonymized, with dates shifted and ages handled per HIPAA,\u00a0pseudonymized, with dates shifted and ages handled per HIPAA.\n",
-  "recommendation": "",
+  "recommendation": "This project will build generative AI models that reconstruct patient-specific 4D cardiac digital twins (heart anatomy and motion) from routine ECGs, using cardiac MRI to supervise training. It will combine ECG, MRI and other imaging to find new structural and functional biomarkers. These will be used to detect cardiovascular abnormalities and predict events such as atrial fibrillation, heart failure, myocardial infarction and coronary artery disease. Training will use large public population datasets on Shaheen III GPUs.\n\nNo model has been requested so it is envisaged that the development will be from scratch. \nThe dataset PTB-XL is categorized as human data, but it is pseudonymized and ages handled as per HIPAA standard. \n\nPositive checks pass\nNegative checks pass\nNo model requested.\n\nRecommended for approval.",
   "addenda": [],
   "monitoring": [],
   "_submission_history": [
     {
-      "timestamp": "2026-12-14T22:31:50.712263",
+      "timestamp": "2026-12-14T22:34:51.070114",
       "action": "resubmission"
     }
   ]
