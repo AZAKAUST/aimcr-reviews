@@ -45,11 +45,11 @@
       ]
     },
     {
-      "name": "ALE collection and post- training source (Priority)",
+      "name": "ALE collection and post- training source",
       "checks": [
         {
           "name": "Project & Usage Alignment",
-          "score": 3,
+          "score": 1,
           "notes": "ALE collection and post- training source (Priority) is a Implements the Qwen coding agent, collection control, dataset audit, solver and editor adapter training, and adapter merge. \nAligns with post-training objective of the project.\n\nAligns with the approved research topic of Data Science and Engineering."
         },
         {
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "name": "Locally patched verl (Priority)",
+      "name": "Locally patched verl",
       "checks": [
         {
           "name": "Project & Usage Alignment",
@@ -93,9 +93,9 @@
           "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
         },
         {
-          "name": "D5+M Affiliation Screening (LC 2.5)",
+          "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 3,
-          "notes": "Primary owner is ByteDance based in China. D5-country affiliation found."
+          "notes": "Primary owner of canonical repository is ByteDance based in China. D5-country affiliation found."
         },
         {
           "name": "Source / Provenance",
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "name": "ALE-Bench (Priority)",
+      "name": "ALE-Bench",
       "checks": [
         {
           "name": "Project & Usage Alignment",
@@ -128,7 +128,7 @@
           "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
         },
         {
-          "name": "D5+M Affiliation Screening (LC 2.5)",
+          "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 1,
           "notes": "ALE-Bench (Priority) is developed and maintained by Sakana AI, based in Japan. No D5+M affiliation found."
         },
@@ -139,7 +139,7 @@
         },
         {
           "name": "License / Permissions",
-          "score": 2,
+          "score": 1,
           "notes": "- redistribute the original as it is, with credit.\n- can run internal experiments on modified versions.\n- when fine-tune or otherwise change the material, check whether the result counts as an adaptation. If it does, you cannot publish or release it.\nResults, papers and findings produced by using the material are generally fine to publish."
         },
         {
@@ -290,7 +290,7 @@
       ]
     },
     {
-      "name": "RSI research and platform code: HGM self- improvement on AutomationBench, EPD/SI- EPD/Online EPD data generation, LoRA training, merge and evaluation; Shaheen platform integration; HGM seed agents",
+      "name": "RSI research and platform code",
       "checks": [
         {
           "name": "Project & Usage Alignment",
@@ -303,7 +303,7 @@
           "notes": "Although there are no prohibited use flags found, there is warning in the GitHub repository which is worth noting:\n\"This repository involves executing untrusted, model-generated code. We strongly advise users to be aware of the associated safety risks. While it is highly unlikely that such code will perform overtly malicious actions under our current settings and with the models we use, it may still behave destructively due to limitations in model capability or alignment. By using this repository, you acknowledge and accept these risks.\"\n\nSingularity container platform disallows privilege therefore the mitigation is already in place for any misbehavior from the model. However there are no guarantees given that these features of codes are new to Shaheen III GPU and not tested."
         },
         {
-          "name": "D5+M Affiliation Screening (LC 2.5)",
+          "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 1,
           "notes": "One of the authors and maintainers is the group member Wenyi Wang."
         },
@@ -405,22 +405,22 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 3,
-          "notes": "The proposal describes Shared Python runtime dependencies (ALE and RSI pipelines) as Mixed open-source licences per package metadata (mainly MIT, BSD, Apache-2.0); includes pycountry (LGPL-2.1-only) and dulwich (Apache-2.0 OR GPL-2.0-or-later). Location: https://pypi.org/ (per package). Function: Dependency closure of vLLM serving, verl/Megatron training and data processing, used unchanged by both pipelines. Declared so that the shared image is fully covered; inherited KSL base packages remain under Code 1. Screening its documentation for prohibited use needs a web lookup, which this run lacks. Flagged for review."
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
         },
         {
-          "name": "D5+M Affiliation Screening (LC 2.5)",
-          "score": 3,
-          "notes": "The proposal names Mixed open-source licences per package metadata (mainly MIT, BSD, Apache-2.0); includes pycountry (LGPL- 2.1-only) and dulwich (Apache-2.0 OR GPL-2.0-or-later). Establishing the owning organization's affiliation needs a web lookup, which this run lacks. Flagged for review."
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "The core libraries from Pypi.org. The list has been provided in the ticket RITM1007679 (SCTASK1008749) as attachment."
         },
         {
           "name": "Source / Provenance",
-          "score": 3,
-          "notes": "The proposal lists https://pypi.org/ (per package). Confirming the canonical repository and its activity needs a web lookup, which this run lacks. Flagged for review."
+          "score": 1,
+          "notes": "The proposal lists https://pypi.org/ (per package). The list has been provided in the ticket RITM1007679 (SCTASK1008749) as attachment."
         },
         {
           "name": "License / Permissions",
-          "score": 3,
-          "notes": "The proposal does not name the license of Shared Python runtime dependencies (ALE and RSI pipelines). Looking it up needs a web lookup, which this run lacks. Flagged for review."
+          "score": 1,
+          "notes": "All listed licenses are permissible for the project scope."
         },
         {
           "name": "Bundled Tools / Dependencies",
@@ -478,14 +478,14 @@
           "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
         },
         {
-          "name": "D5+M Affiliation Screening (LC 2.5)",
+          "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 1,
           "notes": "HGM github repository itself holds Apache 2.0 and is considered in-house code since one of the developers is a member of the research group."
         },
         {
           "name": "Source / Provenance",
-          "score": 3,
-          "notes": "The proposal lists https://pypi.org/ (per package). Confirming the canonical repository and its activity needs a web lookup, which this run lacks. Flagged for review."
+          "score": 1,
+          "notes": "The proposal lists https://pypi.org/ (per package)."
         },
         {
           "name": "License / Permissions",
@@ -548,14 +548,14 @@
           "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
         },
         {
-          "name": "D5+M Affiliation Screening (LC 2.5)",
-          "score": 3,
-          "notes": "No owning organization could be established for AutomationBench sandbox OS userland (grouped entry; per-package listing available if KSL requires it). Request ownership details from the PI."
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "From pypi.org. These are all core libraries. They are all dependencies. Skipping the check due to them not being the actual software but the dependencies of it."
         },
         {
           "name": "Source / Provenance",
           "score": 1,
-          "notes": "Source: https://github.com/docker-library/python. Maintainer: docker-library (Docker Official Images). Last commit: 2026-12-10. Stars: 2,801. Forks: 1,113. Activity health: Active."
+          "notes": "Pypi.org."
         },
         {
           "name": "License / Permissions",
@@ -605,7 +605,7 @@
       ]
     },
     {
-      "name": "Ale-agent:three- v3-arm64 (Priority)",
+      "name": "Ale-agent:three- v3-arm64",
       "checks": [
         {
           "name": "Project & Usage Alignment",
@@ -614,11 +614,11 @@
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
-          "score": 3,
-          "notes": "The proposal describes Ale-agent:three- v3-arm64 (Priority) as Runs the Qwen coding scaffold and C++20 tools. The execution sandbox enforces CPU, memory, and PID. Screening its documentation for prohibited use needs a web lookup, which this run lacks. Flagged for review."
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
         },
         {
-          "name": "D5+M Affiliation Screening (LC 2.5)",
+          "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 1,
           "notes": "Ale-agent:three- v3-arm64 (Priority) is developed and maintained by KAUST, based in Saudi Arabia. No D5+M affiliation found."
         },
@@ -640,7 +640,7 @@
       ]
     },
     {
-      "name": "Ale-judge:three- v3-arm64 (Priority)",
+      "name": "Ale-judge:three- v3-arm64",
       "checks": [
         {
           "name": "Project & Usage Alignment",
@@ -653,7 +653,7 @@
           "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
         },
         {
-          "name": "D5+M Affiliation Screening (LC 2.5)",
+          "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 1,
           "notes": "Ale-judge:three- v3-arm64 (Priority) is developed and maintained by KAUST, based in Saudi Arabia. No D5+M affiliation found."
         },
@@ -1027,7 +1027,7 @@
   "monitoring": [],
   "_submission_history": [
     {
-      "timestamp": "2026-12-14T20:55:33.972877",
+      "timestamp": "2026-12-14T21:18:39.313901",
       "action": "resubmission"
     }
   ]
