@@ -36,6 +36,11 @@
           "name": "License / Permissions",
           "score": 1,
           "notes": "KSL will provide NGC container for the requested version of PyTorch. \nnvcr.io/nvidia/pytorch:25.12-py3\n\nNVIDIA Deep Learning Container License\nPermissions:\n- Install and Use\n- Deploy as a Service\n- Create Derived Containers\n- Open Source Development\nRestrictions:\n- No Reverse Engineering\n- No Standalone Distribution: may not distribute or sublicense the CONTAINER as a stand-alone product\n- No Circumventing Security"
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": ""
         }
       ]
     }
@@ -59,6 +64,16 @@
           "name": "D5+M Affiliation Screening (LC 2.5)",
           "score": 1,
           "notes": "PTB-XL: A Large Publicly Available Electrocardiography Dataset is developed and maintained by Physikalisch-Technische Bundesanstalt (PTB), based in Germany. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": ""
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": ""
         },
         {
           "name": "Provenance",
@@ -91,6 +106,16 @@
           "notes": "ACDC: Automated Cardiac Diagnosis Challenge is developed and maintained by University Hospital of Dijon, based in France. No D5+M affiliation found."
         },
         {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": ""
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": ""
+        },
+        {
           "name": "Provenance",
           "score": 1,
           "notes": "The dataset is an artifact of the paper from MICCAI 2017. Primary owner: University Hospital of Dijon. Maintainer: ACDC dataset creators / University Hospital of Dijon. Source: https://www.creatis.insa- lyon.fr/Challenge/acdc/databases.html."
@@ -119,6 +144,16 @@
           "name": "D5+M Affiliation Screening (LC 2.5)",
           "score": 1,
           "notes": "CODE-15%: A Large- Scale Annotated Dataset of 12-Lead ECGs is developed and maintained by Universidade Federal de Minas Gerais, based in Brazil. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": ""
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": ""
         },
         {
           "name": "Provenance",
