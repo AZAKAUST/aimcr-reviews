@@ -1,10 +1,10 @@
 {
   "metadata": {
     "proposal_title": "Generative AI for Cardiac Digital Twins and Cardiovascular Risk Prediction",
-    "principal_investigator": "",
-    "proposal_date": "",
-    "reviewer_name": "",
-    "reviewer_id": "",
+    "principal_investigator": "Yanda Meng",
+    "proposal_date": "2026-10-30",
+    "reviewer_name": "Mohsin Ahmed Shaikh",
+    "reviewer_id": "174988",
     "aimcr_date": "2026-12-14",
     "project_id": "RITM1005274"
   },
@@ -53,7 +53,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "The dataset contains 12-lead ECG recordings with diagnostic annotations, patient demographics, and cardiovascular disease labels. It is required for Objective 1 — develop deep generative models to reconstruct four-dimensional (4D) cardiac anatomy and motion from electrocardiograms (ECGs), using cardiac magnetic resonance imaging (CMR) as anatomical and functional supervision, as specified in the dataset's brief description and the project objectives. Aligns with the approved research topic, Health and Wellness."
+          "notes": "The dataset contains 12-lead ECG recordings with diagnostic annotations, patient demographics, and cardiovascular disease labels. It is required for Objective 1 \u2014 develop deep generative models to reconstruct four-dimensional (4D) cardiac anatomy and motion from electrocardiograms (ECGs), using cardiac magnetic resonance imaging (CMR) as anatomical and functional supervision, as specified in the dataset's brief description and the project objectives. Aligns with the approved research topic, Health and Wellness."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -93,7 +93,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "The dataset contains Public cardiac cine MRI dataset containing 150 patient examinations across five diagnostic groups: healthy controls, myocardial infarction, dilated cardiomyopathy, hypertrophic cardiomyopathy, and abnormal right ventricle. It is required for Objective O1 — develop deep generative models to reconstruct four-dimensional (4D) cardiac anatomy and motion from electrocardiograms (ECGs), using cardiac magnetic resonance imaging (CMR) as anatomical and functional supervision, as specified in The dataset will support cardiac segmentation, anatomical representation learning, and dynamic cardiac reconstruction benchmarking. Aligns with the approved research topic, Health and Wellness."
+          "notes": "The dataset contains Public cardiac cine MRI dataset containing 150 patient examinations across five diagnostic groups: healthy controls, myocardial infarction, dilated cardiomyopathy, hypertrophic cardiomyopathy, and abnormal right ventricle. It is required for Objective O1 \u2014 develop deep generative models to reconstruct four-dimensional (4D) cardiac anatomy and motion from electrocardiograms (ECGs), using cardiac magnetic resonance imaging (CMR) as anatomical and functional supervision, as specified in The dataset will support cardiac segmentation, anatomical representation learning, and dynamic cardiac reconstruction benchmarking. Aligns with the approved research topic, Health and Wellness."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -133,7 +133,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "The dataset contains raw ECG signals, demographic information, selected ECG diagnostic annotations, and mortality-related information from 345,779 12-lead ECG recordings. It is required for Objective O1 — develop deep generative models to reconstruct four-dimensional (4D) cardiac anatomy and motion from electrocardiograms (ECGs), using cardiac magnetic resonance imaging (CMR) as anatomical and functional supervision, as specified in the dataset's brief description which states it will support large-scale ECG representation learning and cardiovascular disease classification. Aligns with the approved research topic, Health and Wellness."
+          "notes": "The dataset contains raw ECG signals, demographic information, selected ECG diagnostic annotations, and mortality-related information from 345,779 12-lead ECG recordings. It is required for Objective O1 \u2014 develop deep generative models to reconstruct four-dimensional (4D) cardiac anatomy and motion from electrocardiograms (ECGs), using cardiac magnetic resonance imaging (CMR) as anatomical and functional supervision, as specified in the dataset's brief description which states it will support large-scale ECG representation learning and cardiovascular disease classification. Aligns with the approved research topic, Health and Wellness."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -169,7 +169,14 @@
     }
   ],
   "models": [],
-  "observations": "Several of the flagged items point to missing or unverifiable information that would need to be confirmed by the PI or through a quick web search. The license for the ACDC cardiac MRI dataset is not stated in the proposal, leaving its suitability for research, modification and redistribution uncertain until the license is looked up. Likewise, the provenance of the CODE‑15% ECG collection and the PTB‑XL ECG database relies on details that were not verifiable in the automated run—paper citations, maintainer history and the exact provenance chain remain unclear without a web lookup.  \n\nBeyond provenance, the PTB‑XL dataset also requires a prohibited‑use check that could not be completed automatically; its documentation must be screened for any restricted content before it can be cleared for use.  \n\nOn the software side, PyTorch appears in the proposal without a clear statement of how it supports the stated objectives, and the reviewer could not identify an owning organization for the framework. Both the usage‑alignment and the D5+M affiliation checks therefore remain ambiguous and would benefit from clarification by the PI.  \n\nTaken together, the proposal leaves a handful of critical details—licenses, provenance, prohibited‑use status, ownership and objective alignment—unresolved. Those gaps will need to be filled manually before the resource request can be fully assessed.",
+  "observations": "Several of the flagged items point to missing or unverifiable information that would need to be confirmed by the PI or through a quick web search. The license for the ACDC cardiac MRI dataset is not stated in the proposal, leaving its suitability for research, modification and redistribution uncertain until the license is looked up. Likewise, the provenance of the CODE\u201115% ECG collection and the PTB\u2011XL ECG database relies on details that were not verifiable in the automated run\u2014paper citations, maintainer history and the exact provenance chain remain unclear without a web lookup.  \n\nBeyond provenance, the PTB\u2011XL dataset also requires a prohibited\u2011use check that could not be completed automatically; its documentation must be screened for any restricted content before it can be cleared for use.  \n\nOn the software side, PyTorch appears in the proposal without a clear statement of how it supports the stated objectives, and the reviewer could not identify an owning organization for the framework. Both the usage\u2011alignment and the D5+M affiliation checks therefore remain ambiguous and would benefit from clarification by the PI.  \n\nTaken together, the proposal leaves a handful of critical details\u2014licenses, provenance, prohibited\u2011use status, ownership and objective alignment\u2014unresolved. Those gaps will need to be filled manually before the resource request can be fully assessed.",
   "recommendation": "",
-  "addenda": []
+  "addenda": [],
+  "monitoring": [],
+  "_submission_history": [
+    {
+      "timestamp": "2026-12-14T22:22:29.216111",
+      "action": "resubmission"
+    }
+  ]
 }
