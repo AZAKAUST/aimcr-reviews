@@ -61,7 +61,7 @@
           "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7.\nThe dataset is pseudonymized, with dates shifted and ages handled per HIPAA, and its publication as anonymous data was approved by an ethics committee. The documentation does not claim full HIPAA de-identification.\n\nThe source is https://physionet.org/content/ptb-xl/1.0.3/, in the \"Data Preprocessing\" and \"Ethics\" sections. The original paper (Wagner et al., 2020, Scientific Data, DOI 10.1038/s41597-020-0495-6) has the same description."
         },
         {
-          "name": "D5+M Affiliation Screening (LC 2.5)",
+          "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 1,
           "notes": "PTB-XL: A Large Publicly Available Electrocardiography Dataset is developed and maintained by Physikalisch-Technische Bundesanstalt (PTB), based in Germany. No D5+M affiliation found."
         },
@@ -77,7 +77,7 @@
         },
         {
           "name": "Provenance",
-          "score": 2,
+          "score": 1,
           "notes": "The proposal gives Physikalisch- Technische Bundesanstalt (PTB), Germany; hosted on PhysioNet."
         },
         {
@@ -175,7 +175,7 @@
   "monitoring": [],
   "_submission_history": [
     {
-      "timestamp": "2026-12-14T22:36:32.148874",
+      "timestamp": "2026-12-14T22:41:13.142607",
       "action": "resubmission"
     }
   ]
