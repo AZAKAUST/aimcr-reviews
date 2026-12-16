@@ -750,51 +750,6 @@
       ]
     },
     {
-      "name": "GLM-5.3-Flash (zai-org/GLM-5.3-Flash, revision 46a050be)",
-      "checks": [
-        {
-          "name": "Project & Usage Alignment",
-          "score": 1,
-          "notes": "GLM-5.3-Flash is a natively multimodal mixture-of-experts language model (321 billion parameters, 18 billion active). It is the largest target model for speculative-decoding serving (Objective 3).\n\nAligns with the approved topic, Data science and engineering."
-        },
-        {
-          "name": "Prohibited Use Screening (LC 2.7)",
-          "score": 1,
-          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
-        },
-        {
-          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
-          "score": 4,
-          "notes": "Source: https://huggingface.co/zai-org/GLM-5.3-Flash, revision 46a050be (last modified 2026-10-15); about 5.4 million downloads last month.\n\nOwner: Z.ai (Beijing Zhipu Huazhang Technology, Zhipu AI), China. Zhipu AI is on the US Department of Commerce Entity List.\n\nOwner is D5+M affiliated (Zhipu AI is on the US Entity List); the model is public, openly licensed and widely used, and is used as released, for inference only, served locally on Shaheen III with no connection to the owner.\n\nThe PI confirmed that the group does not plan to collaborate with Zhipu AI."
-        },
-        {
-          "name": "License / Permissions",
-          "score": 1,
-          "notes": "License: MIT License (read in the repository's LICENSE file, Copyright (c) 2026 Z.AI Co., Ltd).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
-        },
-        {
-          "name": "Training Data Documentation",
-          "score": 1,
-          "notes": "Pre-trained on a 30-trillion-token multimodal corpus (model card); its composition is not given."
-        },
-        {
-          "name": "Customisation / Fine-tuning",
-          "score": 1,
-          "notes": "Not fine-tuned in this project; used as published at the pinned revision (inference only)."
-        },
-        {
-          "name": "FLOPS Calculation",
-          "score": 1,
-          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 3.213 \u00d7 10^11 parameters\n\nD = 3 \u00d7 10^13 tokens (model card)\n\nF \u2248 6 \u00d7 3.213 \u00d7 10^11 \u00d7 3 \u00d7 10^13 \u2248 5.8 \u00d7 10^25\n\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
-        },
-        {
-          "name": "Sample Inspection",
-          "score": 1,
-          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used for inference only, as released. The PI confirmed no collaboration with Zhipu AI. Sample inspection waived."
-        }
-      ]
-    },
-    {
       "name": "LLaDA2.2-mini (inclusionAI/LLaDA2.2-mini, revision e4f77d25)",
       "checks": [
         {
@@ -1206,7 +1161,7 @@
   "monitoring": [],
   "_submission_history": [
     {
-      "timestamp": "2026-12-16T09:55:18.419169",
+      "timestamp": "2026-12-16T09:57:19.391799",
       "action": "resubmission"
     }
   ]
