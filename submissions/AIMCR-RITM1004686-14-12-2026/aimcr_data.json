@@ -795,51 +795,6 @@
       ]
     },
     {
-      "name": "GLM-5.3-Flash DFlash 2 drafter (incoai/GLM-5.3-Flash-DFlash2, revision 6cc6c481)",
-      "checks": [
-        {
-          "name": "Project & Usage Alignment",
-          "score": 1,
-          "notes": "GLM-5.3-Flash DFlash 2 is a draft model (1.17 billion parameters) for GLM-5.3-Flash. It is a speculative-decoding draft model (DFlash 2): a small companion network that proposes blocks of tokens for its target model to check, used to evaluate serving with a variable number of tokens accepted per step (Objective 3). It is only usable together with GLM-5.3-Flash.\n\nAligns with the approved topic, Data science and engineering."
-        },
-        {
-          "name": "Prohibited Use Screening (LC 2.7)",
-          "score": 1,
-          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
-        },
-        {
-          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
-          "score": 1,
-          "notes": "Source: https://huggingface.co/incoai/GLM-5.3-Flash-DFlash2, revision 6cc6c481 (last modified 2026-11-10); about 10,000 downloads last month.\n\nOwner: Inco AI, Inc. (Palo Alto and New York, United States). No D5+M affiliation found. Its target model is owned by Zhipu AI (see GLM-5.3-Flash)."
-        },
-        {
-          "name": "License / Permissions",
-          "score": 1,
-          "notes": "License: Apache License 2.0 (model card; the repository has no separate LICENSE file).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
-        },
-        {
-          "name": "Training Data Documentation",
-          "score": 3,
-          "notes": "Trained by Inco AI to draft for its target model; the training data and token count are not given in the model card."
-        },
-        {
-          "name": "Customisation / Fine-tuning",
-          "score": 1,
-          "notes": "Not fine-tuned in this project; used as published at the pinned revision (inference only)."
-        },
-        {
-          "name": "FLOPS Calculation",
-          "score": 2,
-          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\n\nN = 1.17 \u00d7 10^9 parameters\n\nD = not published; upper bound 10^14 tokens\n\nF \u2248 \u2264 6 \u00d7 1.17 \u00d7 10^9 \u00d7 10^14 \u2248 7.0 \u00d7 10^23\n\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
-        },
-        {
-          "name": "Sample Inspection",
-          "score": 1,
-          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
-        }
-      ]
-    },
-    {
       "name": "LLaDA2.2-mini (inclusionAI/LLaDA2.2-mini, revision e4f77d25)",
       "checks": [
         {
@@ -1251,8 +1206,8 @@
   "monitoring": [],
   "_submission_history": [
     {
-      "timestamp": "2026-12-14T12:00:00.000000",
-      "action": "submission"
+      "timestamp": "2026-12-16T09:55:18.419169",
+      "action": "resubmission"
     }
   ]
 }
