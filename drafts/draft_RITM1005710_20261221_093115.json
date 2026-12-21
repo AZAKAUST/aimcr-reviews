@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "proposal_title": "Loss-Guided Subspace Extrapolation for On-Policy Distillation",
+    "principal_investigator": "Bernard Ghanem",
+    "proposal_date": "2026-11-04",
+    "reviewer_name": "Ahmed Alzahrani",
+    "reviewer_id": "196830",
+    "aimcr_date": "2026-12-21",
+    "project_id": "RITM1005710"
+  },
+  "third_party_software": [
+    {
+      "name": "PyTorch 2.11.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "PyTorch is a deep-learning framework. It is used for training, differentiation, tensor operations and GPU profiling in the on-policy distillation runs, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "PyTorch is developed and maintained by the PyTorch Foundation (Linux Foundation), based in the United States; originally developed by Meta AI. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/pytorch/pytorch; 2.11.0 released 2026-03-23.\n\nMaintainer: PyTorch Foundation.\n\nStars: 106,209.\n\nForks: 30,336.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause License; bundled third-party parts keep their own permissive licenses.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): torch 2.11.0, setuptools 81.0.0, fsspec 2026.9.0, networkx 3.7, sympy 1.14.0, mpmath 1.3.0, typing_extensions 4.16.0, filelock 4.7.0, Jinja2 3.1.6, MarkupSafe 3.0.4 (dry run, 21 Dec 2026).\n\nCVE scan (Trivy, 21 Dec 2026):\n- Low: CVE-2025-3000, memory corruption in torch.jit.script (fixed in 2.13.0)\n\nNo High or Critical findings."
+        }
+      ]
+    }
+  ],
+  "source_code": [],
+  "datasets_user_files": [],
+  "models": [],
+  "observations": "",
+  "recommendation": "",
+  "addenda": [],
+  "monitoring": []
+}
