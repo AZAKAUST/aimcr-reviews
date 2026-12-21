@@ -1,0 +1,391 @@
+{
+  "metadata": {
+    "proposal_title": "Loss-Guided Subspace Extrapolation for On-Policy Distillation",
+    "principal_investigator": "Bernard Ghanem",
+    "proposal_date": "2026-11-04",
+    "reviewer_name": "Ahmed Alzahrani",
+    "reviewer_id": "196830",
+    "aimcr_date": "2026-12-21",
+    "project_id": "RITM1005710"
+  },
+  "third_party_software": [
+    {
+      "name": "PyTorch 2.11.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "PyTorch is a deep-learning framework. It is used for training, differentiation, tensor operations and GPU profiling in the on-policy distillation runs, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "PyTorch is developed and maintained by the PyTorch Foundation (Linux Foundation), based in the United States; originally developed by Meta AI. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/pytorch/pytorch; 2.11.0 released 2026-03-23.\n\nMaintainer: PyTorch Foundation.\n\nStars: 106,209.\n\nForks: 30,336.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause License; bundled third-party parts keep their own permissive licenses.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): filelock, fsspec, Jinja2, networkx, sympy, typing-extensions, setuptools 81.0.0, Triton 3.6.0 and the NVIDIA CUDA 13 runtime libraries; 29 packages in total (dry run, 21 Dec 2026).\n\nCVE scan (Trivy, 21 Dec 2026), PyTorch and its dependencies:\n- Low: CVE-2025-3000, memory corruption in torch.jit.script (fixed in 2.13.0)\n- Medium: CVE-2026-59890 and Low: GHSA-xmj3-9gf7-h52w in setuptools 81.0.0, kept below 82 by PyTorch (build-time packaging flaws; fixed in 83.0.0 and 84.1.0)\n\nNo High or Critical findings."
+        }
+      ]
+    },
+    {
+      "name": "Hugging Face Transformers 5.9.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Transformers is a library for loading models and tokenizers. It is used to load the proposed model checkpoints, tokenizers and processors locally, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Transformers is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/huggingface/transformers; 5.9.0 released 2026-05-20.\n\nMaintainer: Hugging Face.\n\nStars: 170,072.\n\nForks: 35,550.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 4,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): huggingface_hub 1.33.0, tokenizers 0.22.2, safetensors 0.8.0, regex, PyYAML, numpy, httpx, tqdm and similar; 31 packages in total (dry run, 21 Dec 2026).\n\nCVE scan (Trivy and OSV, 21 Dec 2026), transformers 5.9.0 and its dependencies:\n- High: CVE-2026-9856, a crafted tokenizer configuration can write files outside the save folder (fixed in 5.10.0)\n\nNo findings in its dependencies."
+        }
+      ]
+    },
+    {
+      "name": "Hugging Face PEFT 0.21.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Hugging Face PEFT is a library for parameter-efficient fine-tuning (LoRA and other adapters). It is used for parameter-efficient fine-tuning and adapter-based experiments, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Hugging Face PEFT is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/huggingface/peft; 0.21.2 released 2026-10-01.\n\nMaintainer: Hugging Face.\n\nStars: 22,039.\n\nForks: 2,754.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): accelerate 1.16.0, huggingface_hub, safetensors, numpy, PyYAML, psutil, tqdm, plus torch and transformers; 62 packages in total, all from PyPI (dry run, 21 Dec 2026). Resolved alone, PEFT picks the newest torch and transformers; in this project they are pinned to PyTorch 2.11.0 and Transformers 5.9.0, which are reviewed separately (PEFT requires torch>=1.13.0 and any transformers version).\n\nCVE scan (Trivy, 21 Dec 2026): no findings in peft 0.21.2 or its dependencies."
+        }
+      ]
+    },
+    {
+      "name": "Hugging Face Datasets 5.1.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Hugging Face Datasets is a library for loading and preparing datasets. It is used to load, preprocess, filter and batch the mathematics and code datasets, including Parquet prompt sets and held-out evaluation splits, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Hugging Face Datasets is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/huggingface/datasets; 5.1.0 released 2026-10-05.\n\nMaintainer: Hugging Face.\n\nStars: 22,269.\n\nForks: 3,745.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): pyarrow 26.0.1, pandas, huggingface_hub, fsspec, dill, multiprocess, xxhash, aiohttp and similar; 32 packages in total, all from PyPI (dry run, 21 Dec 2026).\n\nCVE scan (Trivy, 21 Dec 2026): no findings in datasets 5.1.0 or its dependencies."
+        }
+      ]
+    },
+    {
+      "name": "verl 0.9.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "verl is a reinforcement-learning training library for LLMs. It is used to coordinate distributed on-policy distillation, including student rollout generation, teacher scoring, student optimization and checkpoint management, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "verl was initiated by the ByteDance Seed team and is maintained by the verl community; the PyPI package lists \"Bytedance - Seed - MLSys\" as author. ByteDance is based in China. D5-country affiliation found. The library is openly licensed (Apache 2.0) and publicly available."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/verl-project/verl (previously volcengine/verl, which now redirects here); 0.9.1 released 2026-09-20.\n\nMaintainer: verl community (initiated by ByteDance Seed).\n\nStars: 24,634.\n\nForks: 5,108.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 4,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): ray 2.61.0, hydra-core 1.3.8, tensordict, codetiming, wandb, plus PyTorch, Transformers, PEFT and Datasets (reviewed separately); 140 packages in total, all from PyPI (dry run, 21 Dec 2026). verl 0.9.1's vLLM setup pins vLLM 0.24.0, PyTorch 2.11.0 and Transformers 5.9.0, the versions listed in the proposal.\n\nCVE scan (Trivy and OSV, 21 Dec 2026), verl 0.9.1 and its dependencies:\n- High: CVE-2026-113718, CVE-2026-113722, CVE-2026-113723 and CVE-2026-113725 in virtualenv 21.14.5, pulled in by Ray: code execution through improper quoting in xonsh activation scripts, improperly quoted interpreter paths in script launchers, malicious prompt text and a crafted environment name (fixed by 21.14.9)\n- 9 further CVEs in virtualenv 21.14.5, Medium, Low or unrated (CVE-2026-113713 to CVE-2026-113724; all fixed by 21.14.10)\n\nNo findings in verl itself."
+        }
+      ]
+    },
+    {
+      "name": "vLLM 0.24.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "vLLM is an open-source engine for serving large language models. It is used to accelerate student on-policy generation and teacher inference through batched GPU execution and efficient attention-cache management, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "vLLM was originally developed in the Sky Computing Lab at UC Berkeley (United States) and is maintained by the vLLM project community. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/vllm-project/vllm; 0.24.0 released 2026-06-29.\n\nMaintainer: vLLM project.\n\nStars: 99,231.\n\nForks: 26,539.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 4,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): torch 2.11.0 (pinned exactly by vLLM 0.24.0), transformers, xgrammar 0.2.3, flashinfer-python 0.6.12 and similar; 196 packages in total, all from PyPI (dry run, 21 Dec 2026).\n\nCVE scan (Trivy and OSV, 21 Dec 2026), vLLM 0.24.0 and its dependencies:\n- High: CVE-2026-114053, remote code execution via mm_processor_kwargs.code_revision (fixed in 0.31.0)\n- High: CVE-2026-115912, arbitrary code execution via forged shared-memory handles (fixed in 0.32.0)\n- High: CVE-2026-115915, arbitrary code execution via unrestricted image format parsing (fixed in 0.32.0)\n- High: CVE-2026-114055, denial of service via unvalidated multimodal processor arguments (fixed in 0.31.0)\n- High: CVE-2026-59719, oversized images can exhaust server memory and disrupt service (fixed in 0.25.0)\n- 23 Medium and 2 Low in vLLM 0.24.0; OSV lists 20 further advisories; all are fixed by 0.32.0\n- Medium: CVE-2025-69872 in diskcache 5.6.3, arbitrary code execution via insecure pickle deserialization (no fix)\n- Medium: CVE-2026-59890 and Low: GHSA-xmj3-9gf7-h52w in setuptools 80.10.2 (fixed in 83.0.0 and 84.1.0)\n- Low: CVE-2025-3000 in torch 2.11.0 (as for PyTorch)"
+        }
+      ]
+    }
+  ],
+  "source_code": [],
+  "datasets_user_files": [
+    {
+      "name": "AIME 24 and AIME 25 (Open-MOPD-Data, eval_aime24 and eval_aime25)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "AIME 24 and AIME 25 are competition mathematics problems (30 + 30). They are used as the mathematics evaluation benchmark, as listed in the proposal's datasets section. Under 1 MB (Parquet).\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the dataset's documentation (dataset card) classified in Prohibited Use Screening in accordance with LC 2.7.\n\nFull-content screen (see Sample Inspection): no LC 2.7 terms found in the 60 problems."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Dataset is owned and maintained by BytedTsinghua-SIA, whose GitHub organization describes its work as from ByteDance Seed and Tsinghua AIR (China). D5-country affiliation found. The problems are from the AIME 2024 and 2025 competitions of the Mathematical Association of America (United States)."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "All 60 problems were screened and 1 randomly sampled record was read (1%, random seed 0). Streamed from Hugging Face without download, following Confluence \"3.1. Datasets - HF Sample Inspection\"; every prompt was screened with its LC 2.7 term list, and matches were read in context. Content corresponds to the dataset description: competition mathematics problems. No sensitive content observed."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Open-MOPD: Diagnosing and Fixing Capability Imbalance in Multi-Teacher On-Policy Distillation (arXiv 2608.19098, 19 Aug 2026).\n\nOwner / Curator: BytedTsinghua-SIA\nRepository: https://huggingface.co/datasets/BytedTsinghua-SIA/Open-MOPD-Data (current revision 9e897efe, last changed 2026-08-18), files eval/math/aime24.parquet and eval/math/aime25.parquet\nAccess Method: open\nDownloads last month: 1,763\n\nUpstream: AIME 2024 and 2025 problems (Mathematical Association of America).\n\nNo revision is given in the proposal; the current revision is recorded here."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 5,
+          "notes": "The Open-MOPD-Data card states no license of its own; it says users must follow the licenses and terms of the corresponding upstream sources. No license is stated for the AIME problems; the proposal describes them as MAA material used for research evaluation only.\n\nNo license present.\n\nTo be escalated per the escalation matrix (check scored 5)."
+        }
+      ]
+    },
+    {
+      "name": "DAPO-Math-17k (Open-MOPD-Data, rl_prompt_mix, math domain)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "DAPO-Math-17k is a set of 17,917 competition-style mathematics problems with verified answers. It is used as the mathematics prompt set for on-policy distillation (proposal: 3,655,241 tokens), as listed in the proposal's datasets section. It is stored in the rl_prompt_mix configuration of Open-MOPD-Data (data_source math_dapo_boxed).\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 2,
+          "notes": "No mention of sensitive terms in the dataset's documentation (dataset card).\n\nFull-content screen of all 17,917 prompts with the LC 2.7 term list (Confluence 3.1): 5 prompts match. \"military\" appears in 2 math word problems (a military doctor examining draftees; guard shifts at a military installation), and \"classified\" in 3, meaning sorted into types. Content reviewed and assessed as incidental mention in a clearly non-prohibited context.\n\nTo be escalated to a senior reviewer per the escalation matrix."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Dataset is owned and maintained by BytedTsinghua-SIA, whose GitHub organization describes its work as from ByteDance Seed and Tsinghua AIR (China). D5-country affiliation found. DAPO-Math-17k was originally released by the same organization (BytedTsinghua-SIA/DAPO-Math-17k)."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "The proposal refers to held-out search and report prompt subsets, \"parquet files in the project repository, scripts/openmopd/if_extrapolation/prompt_sets_math_s0_k5\"; no link was given. Requested from the PI.\n\nScore to be confirmed after the files are reviewed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "All 17,917 prompts were screened and 18 randomly sampled records were read (0.1%, random seed 0). Streamed from Hugging Face without download, following Confluence \"3.1. Datasets - HF Sample Inspection\"; every prompt was screened with its LC 2.7 term list, and matches were read in context. Content corresponds to the dataset description: competition mathematics problems in English and Chinese. No sensitive content observed."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Open-MOPD: Diagnosing and Fixing Capability Imbalance in Multi-Teacher On-Policy Distillation (arXiv 2608.19098, 19 Aug 2026).\n\nOwner / Curator: BytedTsinghua-SIA\nRepository: https://huggingface.co/datasets/BytedTsinghua-SIA/Open-MOPD-Data (current revision 9e897efe, last changed 2026-08-18), configuration rl_prompt_mix (math domain, 17,917 rows; manifest.json lists the source as monk_dapo_math_17k)\nAccess Method: open\nDownloads last month: 1,763\n\nUpstream: https://huggingface.co/datasets/BytedTsinghua-SIA/DAPO-Math-17k.\n\nNo revision is given in the proposal; the current revision is recorded here."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "The Open-MOPD-Data card states no license of its own; it says users must follow the licenses and terms of the corresponding upstream sources.\n\nUpstream license: Apache License 2.0 (DAPO-Math-17k dataset card).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        }
+      ]
+    },
+    {
+      "name": "DeepCoder-Preview (Open-MOPD-Data, rl_prompt_mix, code domain)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "DeepCoder-Preview is a set of 23,667 competitive-programming problems with unit tests. It is used as the code prompt set for on-policy distillation (proposal: 13,835,393 tokens), as listed in the proposal's datasets section. It is stored in the rl_prompt_mix configuration of Open-MOPD-Data (data_source primeintellect, 16,235 rows, and taco, 7,432 rows).\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 2,
+          "notes": "No mention of sensitive terms in the dataset's documentation (dataset card).\n\nFull-content screen of all 23,667 prompts with the LC 2.7 term list (Confluence 3.1): 152 prompts match (weapon 69, classified 23, military 29, battlefield 17, reconnaissance 8, surveillance 4, warhead 1, ammunition 1; a prompt can match more than one term). The matches read (a random selection of 15 per term group, plus each surveillance, warhead and ammunition match, and the first military matches) are in programming-puzzle stories: weapons in games, armies and battlefields, a puzzle on choosing the power of a nuclear bomb's warhead given the positions of target objects, the history of the Lusitania, a bus video surveillance system; \"classified\" in the matches read means sorted into types. Content reviewed and assessed as incidental mention in a clearly non-prohibited context.\n\nTo be escalated to a senior reviewer per the escalation matrix."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Dataset is owned and maintained by BytedTsinghua-SIA, whose GitHub organization describes its work as from ByteDance Seed and Tsinghua AIR (China). D5-country affiliation found. The problems come from DeepCoder-Preview-Dataset (agentica-org)."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "All 23,667 prompts were screened and 24 randomly sampled records were read (0.1%, random seed 0). Streamed from Hugging Face without download, following Confluence \"3.1. Datasets - HF Sample Inspection\"; every prompt was screened with its LC 2.7 term list, and matches were read in context. Content corresponds to the dataset description: competitive-programming problems. No sensitive content observed in the sample."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Open-MOPD: Diagnosing and Fixing Capability Imbalance in Multi-Teacher On-Policy Distillation (arXiv 2608.19098, 19 Aug 2026).\n\nOwner / Curator: BytedTsinghua-SIA\nRepository: https://huggingface.co/datasets/BytedTsinghua-SIA/Open-MOPD-Data (current revision 9e897efe, last changed 2026-08-18), configuration rl_prompt_mix (code domain, 23,667 rows; manifest.json lists LiveCodeBench as excluded)\nAccess Method: open\nDownloads last month: 1,763\n\nUpstream: https://huggingface.co/datasets/agentica-org/DeepCoder-Preview-Dataset.\n\nNo revision is given in the proposal; the current revision is recorded here."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "The Open-MOPD-Data card states no license of its own; it says users must follow the licenses and terms of the corresponding upstream sources.\n\nUpstream license: MIT License (DeepCoder-Preview-Dataset card).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        }
+      ]
+    },
+    {
+      "name": "LiveCodeBench v5 and v6 (Open-MOPD-Data, eval_livecodebench_v5 and eval_livecodebench_v6)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "LiveCodeBench v5 and v6 are code generation benchmark problems (167 + 175). They are used as the code evaluation benchmark, as listed in the proposal's datasets section.\n\nAligns with the approved topic, Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the dataset's documentation (dataset card) classified in Prohibited Use Screening in accordance with LC 2.7.\n\nFull-content screen (see Sample Inspection): the only LC 2.7 term found is \"classified\", in 2 problems, meaning sorted into types."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Dataset is owned and maintained by BytedTsinghua-SIA, whose GitHub organization describes its work as from ByteDance Seed and Tsinghua AIR (China). D5-country affiliation found. The problems come from LiveCodeBench (livecodebench/code_generation_lite; paper arXiv 2403.07974)."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "All 342 problems were screened and 4 randomly sampled records were read (1%, random seed 0). Streamed from Hugging Face without download, following Confluence \"3.1. Datasets - HF Sample Inspection\"; every prompt was screened with its LC 2.7 term list, and matches were read in context. Content corresponds to the dataset description: competitive-programming problems. No sensitive content observed."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Open-MOPD: Diagnosing and Fixing Capability Imbalance in Multi-Teacher On-Policy Distillation (arXiv 2608.19098, 19 Aug 2026).\n\nOwner / Curator: BytedTsinghua-SIA\nRepository: https://huggingface.co/datasets/BytedTsinghua-SIA/Open-MOPD-Data (current revision 9e897efe, last changed 2026-08-18), files eval/code/livecodebench_v5.parquet and eval/code/livecodebench_v6.parquet\nAccess Method: open\nDownloads last month: 1,763\n\nUpstream: https://huggingface.co/datasets/livecodebench/code_generation_lite.\n\nNo revision is given in the proposal; the current revision is recorded here."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 4,
+          "notes": "The Open-MOPD-Data card states no license of its own; it says users must follow the licenses and terms of the corresponding upstream sources. The upstream LiveCodeBench card states the license only as \"cc\", without the type or version.\n\nAmbiguous license."
+        }
+      ]
+    }
+  ],
+  "models": [],
+  "observations": "",
+  "recommendation": "",
+  "addenda": [],
+  "monitoring": []
+}
