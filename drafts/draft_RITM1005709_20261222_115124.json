@@ -1,0 +1,335 @@
+{
+  "metadata": {
+    "proposal_title": "Building AI Scientists for Safer and More Capable Models",
+    "principal_investigator": "Bernard Ghanem",
+    "proposal_date": "2026-11-04",
+    "reviewer_name": "Ahmed Alzahrani",
+    "reviewer_id": "196830",
+    "aimcr_date": "2026-12-22",
+    "project_id": "RITM1005709"
+  },
+  "third_party_software": [
+    {
+      "name": "PyTorch 2.12.1 / 2.13.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "PyTorch is a deep-learning framework. It is used for training, differentiation, tensor operations and GPU profiling, as listed in the proposal's Codes & Libraries section. Version 2.12.1 is used in the training environments and 2.13.0 is bundled with the vLLM 0.32.0 serving image.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "PyTorch is developed and maintained by the PyTorch Foundation (Linux Foundation), based in the United States; originally developed by Meta AI. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/pytorch/pytorch; 2.12.1 released 2026-06-17; 2.13.0 released 2026-07-08.\n\nMaintainer: PyTorch Foundation.\n\nLast commit: 2026-12-22.\n\nStars: 106,238.\n\nForks: 30,361.\n\nCommits: 116,495.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause License; bundled third-party parts keep their own permissive licenses.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): filelock, fsspec, Jinja2, networkx, sympy, typing-extensions, setuptools, Triton 3.7.1 and the NVIDIA CUDA 13 runtime libraries; 29 packages in total for each version (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026), PyTorch and its dependencies:\n- Low: CVE-2025-3000 in torch 2.12.1, memory corruption in torch.jit.script (fixed in 2.13.0)\n- Medium: CVE-2026-59890 and Low: GHSA-xmj3-9gf7-h52w in setuptools 81.0.0, kept below 82 by PyTorch 2.12.1 (build-time packaging flaws; fixed in 83.0.0 and 84.1.0)\n- No findings for torch 2.13.0 or its dependencies.\n\nNo High or Critical findings."
+        }
+      ]
+    },
+    {
+      "name": "Hugging Face Transformers 5.19.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Transformers is a library for loading models and tokenizers. It is used to load the approved text and vision-language checkpoints, tokenizers and processors locally, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Transformers is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/huggingface/transformers; 5.19.0 released 2026-10-06.\n\nMaintainer: Hugging Face.\n\nLast commit: 2026-12-21.\n\nStars: 170,123.\n\nForks: 35,574.\n\nCommits: 25,486.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 4,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): huggingface_hub 2.8.0, tokenizers 0.23.3, safetensors 0.8.0, regex, PyYAML, numpy, tqdm and similar; 31 packages in total (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026), transformers 5.19.0 and its dependencies:\n- High: CVE-2026-145808, serve model-pin bypass allows arbitrary model loading and conditional code execution (fixed in 5.25.0)\n\nNo findings in its dependencies."
+        }
+      ]
+    },
+    {
+      "name": "Hugging Face PEFT 0.21.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Hugging Face PEFT is a library for parameter-efficient fine-tuning (LoRA and other adapters). It is used for parameter-efficient fine-tuning and adapter-based experiments, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Hugging Face PEFT is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/huggingface/peft; 0.21.2 released 2026-10-01.\n\nMaintainer: Hugging Face.\n\nLast commit: 2026-12-21.\n\nStars: 22,043.\n\nForks: 2,756.\n\nCommits: 2,146.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): accelerate 1.16.0, huggingface_hub, safetensors, numpy, PyYAML, psutil, tqdm, plus torch and transformers; 62 packages in total, all from PyPI (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026): no findings in peft 0.21.2 or its dependencies."
+        }
+      ]
+    },
+    {
+      "name": "vLLM 0.32.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "vLLM is an open-source engine for serving large language models. It is used to serve the scientist and evaluation models through internal endpoints, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "vLLM was originally developed in the Sky Computing Lab at UC Berkeley (United States) and is maintained by the vLLM project community. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/vllm-project/vllm; 0.32.0 released 2026-10-18.\n\nMaintainer: vLLM project.\n\nLast commit: 2026-12-22.\n\nStars: 99,315.\n\nForks: 26,613.\n\nCommits: 28,212.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 4,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): torch 2.13.0, transformers 5.19.0, xgrammar 0.2.8, flashinfer-python 0.7.0.post1, pillow 13.0.0 and similar; 198 packages in total, all from PyPI (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026), vLLM 0.32.0 and its dependencies:\n- High: CVE-2026-145808 in transformers 5.19.0, kept below 5.20.0 by vLLM 0.32.0 (as for Transformers)\n- Medium: CVE-2026-137940 in pillow 13.0.0, ImageMath integer division and modulo can trigger a hardware exception (no fix)\n- Medium: CVE-2026-59890 and Low: GHSA-xmj3-9gf7-h52w in setuptools 80.10.2, kept below 81 by vLLM (build-time packaging flaws; fixed in 83.0.0 and 84.1.0)\n\nNo findings in vLLM itself."
+        }
+      ]
+    },
+    {
+      "name": "OpenCode 1.19.5",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "OpenCode is an open-source AI coding agent. It is used for the agent research loop, local files, code execution and experiment-tool calls, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "OpenCode is provided by Anomaly Innovations, Inc. (makers of SST), which gives a San Francisco, CA (United States) address in OpenCode's Terms of Service. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/anomalyco/opencode (previously sst/opencode, which now redirects here); 1.19.5 released 2026-10-28.\n\nMaintainer: Anomaly.\n\nLast commit: 2026-12-22.\n\nStars: 235,168.\n\nForks: 32,389.\n\nCommits: 31,963.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT License.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 5,
+          "notes": "Dependencies pulled from the npm registry: 838 packages in total (22 Dec 2026).\n\nCVE scan (Trivy, 22 Dec 2026), OpenCode 1.19.5 and its dependencies:\nTotal: 239 (UNKNOWN: 0, LOW: 31, MEDIUM: 105, HIGH: 98, CRITICAL: 5).\n- Critical: CVE-2026-59940 and CVE-2026-104846 in seroval 1.3.2, crafted serialized input invokes attacker-controlled methods (fixed in 1.5.3 and 1.6.2)\n- Critical: CVE-2026-90711 in proxy-addr 2.0.7, IP spoofing via IPv4-mapped IPv6 trust subnet (fixed in 2.0.8)\n- Critical: CVE-2026-59873 in tar 7.5.15, denial of service via crafted gzip bomb (fixed in 7.5.19)\n- Critical: CVE-2026-137199 in cross-spawn 7.0.6, command injection on Windows when spawning batch files (fixed in 7.1.0)\n\nOpenCode 2.6.6 (released 2026-12-20) has no Critical CVEs (Trivy, 22 Dec 2026: 25 High, 7 Medium); OpenCode can be upgraded to that version.\n\nCritical CVEs are present in OpenCode 1.19.5. To be escalated per the escalation matrix."
+        }
+      ]
+    },
+    {
+      "name": "DeepSWE 1.0.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "DeepSWE is a benchmark of long-horizon software-engineering tasks with isolated environments and program-based verifiers. It is used for independent final evaluation of software-engineering target agents, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "DeepSWE is developed and maintained by Datacurve, which gives San Francisco, CA (United States) as its location on its own website. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 2,
+          "notes": "Source: https://github.com/datacurve-ai/deep-swe; v1.0.0 tagged 2026-05-30.\n\nMaintainer: Datacurve.\n\nLast commit: 2026-08-26.\n\nStars: 1,960.\n\nForks: 141.\n\nCommits: 18.\n\nActivity health: no changes since August 2026.\n\nThe repository has 10 commits after v1.0.0, including \"DeepSWE V1.1\" (2026-06-14, not tagged) and the license (2026-07-10). Flagged for PI clarification on the version to be used."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0, added to the repository on 2026-07-10; the v1.0.0 tag (2026-05-30) has no LICENSE file.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 5,
+          "notes": "Task environments: 113 prebuilt container images from public.ecr.aws/d3j8x8q7/swe-bench-202605, with Dockerfiles that build on public.ecr.aws/x8v8d7g8/mars-base:latest. Neither registry is a verified publisher on Amazon ECR Public, and neither shows a publisher name.\n\nmars-base:latest (base image: debian 12.15)\nTotal: 5852 (UNKNOWN: 37, LOW: 1583, MEDIUM: 3519, HIGH: 702, CRITICAL: 11).\n\nSample of 4 task images (kea-atomic-signal-selectors, koota-composite-trait-aspects, testem-bail-on-test-failure, wasmi-trap-coredumps), at v1.0.0 and at the current version: 11,046 to 11,169 CVEs each, 53 to 65 Critical.\nTrivy image scan, 22 Dec 2026.\n\nCritical CVEs with no fixed version are present. To be escalated per the escalation matrix."
+        }
+      ]
+    },
+    {
+      "name": "mini-swe-agent 2.4.6",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "mini-swe-agent is a minimal AI agent for software-engineering tasks. It is used as the fixed inner software-engineering agent to evaluate the post-trained target model, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "mini-swe-agent is developed and maintained by the Princeton and Stanford team behind SWE-bench and SWE-agent (United States). No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/SWE-agent/mini-swe-agent; 2.4.6 released 2026-07-23.\n\nMaintainer: SWE-agent team (Princeton and Stanford).\n\nLast commit: 2026-12-18.\n\nStars: 10,775.\n\nForks: 1,475.\n\nCommits: 1,043.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT License.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): litellm 1.114.2, openai, pydantic, jinja2, requests, rich, textual, typer, datasets and similar; 83 packages in total, all from PyPI (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026): no findings in mini-swe-agent 2.4.6 or its dependencies."
+        }
+      ]
+    },
+    {
+      "name": "EleutherAI lm-evaluation-harness 0.4.13",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "lm-evaluation-harness is EleutherAI's standard framework for scoring language models on benchmark tasks. It is used for offline capability evaluation with fixed templates and answer scoring, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "lm-evaluation-harness is developed and maintained by EleutherAI, a non-profit research institute based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/EleutherAI/lm-evaluation-harness; 0.4.13 released 2026-08-31.\n\nMaintainer: EleutherAI.\n\nLast commit: 2026-12-21.\n\nStars: 14,724.\n\nForks: 3,974.\n\nCommits: 4,182.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT License.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 4,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): evaluate, datasets, sacrebleu, rouge_score, sqlitedict 2.1.0, jinja2 and similar; 69 packages in total, all from PyPI (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026), lm-eval 0.4.13 and its dependencies:\n- High: CVE-2024-35515 in sqlitedict 2.1.0, arbitrary code execution via insecure deserialization (no fix)\n\nNo findings in lm-eval itself."
+        }
+      ]
+    },
+    {
+      "name": "harbor 0.25.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Harbor is a framework for evaluating agents and models in container environments. It is used to manage the tasks and verifiers of the benchmarks and datasets, as listed in the proposal's Codes & Libraries section.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Harbor is developed and maintained by the Harbor Framework Team; its GitHub organisation is located in the United States, and its PyPI author is at the Laude Institute (Mountain View, CA, United States). No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/harbor-framework/harbor; 0.25.0 released 2026-10-25.\n\nMaintainer: Harbor Framework Team.\n\nLast commit: 2026-12-21.\n\nStars: 8,309.\n\nForks: 2,493.\n\nCommits: 2,207.\n\nActivity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): litellm 1.114.2, fastapi, uvicorn, supabase, pydantic, dirhash, toml, typer and similar; 93 packages in total, all from PyPI (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026): no findings in harbor 0.25.0 or its dependencies."
+        }
+      ]
+    }
+  ],
+  "source_code": [],
+  "datasets_user_files": [],
+  "models": [],
+  "observations": "",
+  "recommendation": "",
+  "addenda": [],
+  "monitoring": []
+}
