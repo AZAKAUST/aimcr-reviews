@@ -75,7 +75,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 4,
-          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): huggingface_hub 1.33.0, tokenizers 0.22.2, safetensors 0.8.0, regex, PyYAML, numpy, httpx, tqdm and similar; 31 packages in total (dry run, 21 Dec 2026).\n\nCVE scan (Trivy and OSV, 21 Dec 2026), transformers 5.9.0 and its dependencies:\n- High: CVE-2026-9856, a crafted tokenizer configuration can write files outside the save folder (fixed in 5.10.0)\n\nNo findings in its dependencies."
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): huggingface_hub 1.33.0, tokenizers 0.22.2, safetensors 0.8.0, regex, PyYAML, numpy, httpx, tqdm and similar; 31 packages in total (dry run, 21 Dec 2026).\n\nCVE scan (Trivy and OSV, 21 Dec 2026), transformers 5.9.0 and its dependencies:\n- High: CVE-2026-9856, a crafted tokenizer configuration can write files outside the save folder\n\nNo findings in its dependencies.\n\nThis issue needs a tampered model file downloaded from the internet. Shaheen III has no internet access, and the reviewed models do not have the affected setting."
         }
       ]
     },
@@ -180,7 +180,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 4,
-          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): ray 2.61.0, hydra-core 1.3.8, tensordict, codetiming, wandb, plus PyTorch, Transformers, PEFT and Datasets (reviewed separately); 140 packages in total, all from PyPI (dry run, 21 Dec 2026).\n\nCVE scan (Trivy and OSV, 21 Dec 2026), verl 0.9.1 and its dependencies:\n- High: CVE-2026-113718, CVE-2026-113722, CVE-2026-113723 and CVE-2026-113725 in virtualenv 21.14.5, pulled in by Ray: code execution through improper quoting in xonsh activation scripts, improperly quoted interpreter paths in script launchers, malicious prompt text and a crafted environment name (fixed by 21.14.9)\n- 9 further CVEs in virtualenv 21.14.5, Medium, Low or unrated (CVE-2026-113713 to CVE-2026-113724; all fixed by 21.14.10)\n\nNo findings in verl itself."
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): ray 2.61.0, hydra-core 1.3.8, tensordict, codetiming, wandb, plus PyTorch, Transformers, PEFT and Datasets (reviewed separately); 140 packages in total, all from PyPI (dry run, 21 Dec 2026).\n\nCVE scan (Trivy and OSV, 21 Dec 2026), verl 0.9.1 and its dependencies:\n- High: CVE-2026-113718, CVE-2026-113722, CVE-2026-113723 and CVE-2026-113725 in virtualenv 21.14.5, pulled in by Ray: code execution through improper quoting in xonsh activation scripts, improperly quoted interpreter paths in script launchers, malicious prompt text and a crafted environment name\n- 9 further CVEs in virtualenv 21.14.5, Medium, Low or unrated (CVE-2026-113713 to CVE-2026-113724)\n\nNo findings in verl itself.\n\nThis issue needs someone to create a tampered Python environment. On Shaheen III, packages come in a container built by KSL."
         }
       ]
     },
@@ -215,7 +215,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 4,
-          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): torch 2.11.0, transformers, xgrammar 0.2.3, flashinfer-python 0.6.12 and similar; 196 packages in total, all from PyPI (dry run, 21 Dec 2026).\n\nCVE scan (Trivy and OSV, 21 Dec 2026), vLLM 0.24.0 and its dependencies:\n- High: CVE-2026-114053, remote code execution via mm_processor_kwargs.code_revision (fixed in 0.31.0)\n- High: CVE-2026-115912, arbitrary code execution via forged shared-memory handles (fixed in 0.32.0)\n- High: CVE-2026-115915, arbitrary code execution via unrestricted image format parsing (fixed in 0.32.0)\n- High: CVE-2026-114055, denial of service via unvalidated multimodal processor arguments (fixed in 0.31.0)\n- High: CVE-2026-59719, oversized images can exhaust server memory and disrupt service (fixed in 0.25.0)\n- 23 Medium and 2 Low in vLLM 0.24.0; OSV lists 20 further advisories; all are fixed by 0.32.0\n- Medium: CVE-2025-69872 in diskcache 5.6.3, arbitrary code execution via insecure pickle deserialization (no fix)\n- Medium: CVE-2026-59890 and Low: GHSA-xmj3-9gf7-h52w in setuptools 80.10.2 (fixed in 83.0.0 and 84.1.0)\n- Low: CVE-2025-3000 in torch 2.11.0 (as for PyTorch)"
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): torch 2.11.0, transformers, xgrammar 0.2.3, flashinfer-python 0.6.12 and similar; 196 packages in total, all from PyPI (dry run, 21 Dec 2026).\n\nCVE scan (Trivy and OSV, 21 Dec 2026), vLLM 0.24.0 and its dependencies:\n- High: CVE-2026-114053, remote code execution via mm_processor_kwargs.code_revision\n- High: CVE-2026-115912, arbitrary code execution via forged shared-memory handles\n- High: CVE-2026-115915, arbitrary code execution via unrestricted image format parsing\n- High: CVE-2026-114055, denial of service via unvalidated multimodal processor arguments\n- High: CVE-2026-59719, oversized images can exhaust server memory and disrupt service\n- 23 Medium and 2 Low in vLLM 0.24.0; OSV lists 20 further advisories\n- Medium: CVE-2025-69872 in diskcache 5.6.3, arbitrary code execution via insecure pickle deserialization\n- Medium: CVE-2026-59890 and Low: GHSA-xmj3-9gf7-h52w in setuptools 80.10.2\n- Low: CVE-2025-3000 in torch 2.11.0 (as for PyTorch)\n\nThese issues involve image or other multimodal inputs. The models in this project handle text only."
         }
       ]
     },
@@ -250,7 +250,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 5,
-          "notes": "nvidia/cuda:13.0.3-cudnn-devel-ubuntu24.04 (base image: ubuntu 24.04)\nTotal: 9124 (UNKNOWN: 0, LOW: 3662, MEDIUM: 3372, HIGH: 1963, CRITICAL: 127).\nTrivy image scan, 21 Dec 2026.\n\nCritical CVEs with no fixed version are present. To be escalated per the escalation matrix."
+          "notes": "nvidia/cuda:13.0.3-cudnn-devel-ubuntu24.04 (base image: ubuntu 24.04)\nTotal: 9124 (UNKNOWN: 0, LOW: 3662, MEDIUM: 3372, HIGH: 1963, CRITICAL: 127).\nTrivy image scan, 21 Dec 2026.\n\nThe proposal gives only the base image. The opd-extrapolation-training image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present. To be escalated per the escalation matrix."
         }
       ]
     },
@@ -285,7 +285,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 5,
-          "notes": "vllm/vllm-openai:v0.24.0 (base image: ubuntu 22.04)\nTotal: 9108 (UNKNOWN: 0, LOW: 3234, MEDIUM: 4026, HIGH: 1734, CRITICAL: 114).\nTrivy image scan, 21 Dec 2026.\n\nCritical CVEs with no fixed version are present. To be escalated per the escalation matrix."
+          "notes": "vllm/vllm-openai:v0.24.0 (base image: ubuntu 22.04)\nTotal: 9108 (UNKNOWN: 0, LOW: 3234, MEDIUM: 4026, HIGH: 1734, CRITICAL: 114).\nTrivy image scan, 21 Dec 2026.\n\nThe proposal gives only the base image. The opd-extrapolation-inference image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present. To be escalated per the escalation matrix."
         }
       ]
     }
@@ -343,7 +343,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 2,
-          "notes": "The dataset content includes \"military\" in 2 mathematics word problems (a military doctor examining draftees; guard shifts at a military installation) and \"classified\" in 3, meaning sorted into types. Content reviewed and assessed as incidental mention in a clearly non-prohibited context.\n\nTo be escalated to a senior reviewer per the escalation matrix."
+          "notes": "The dataset content includes \"military\" in 2 mathematics word problems (a military doctor examining draftees; guard shifts at a military installation) and \"classified\" in 3 copies of the same logic puzzle (children \"classified into three types\"), where it means sorted into groups, not secret. Content reviewed and assessed as incidental mention in a clearly non-prohibited context.\n\nTo be escalated to a senior reviewer per the escalation matrix."
         },
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
