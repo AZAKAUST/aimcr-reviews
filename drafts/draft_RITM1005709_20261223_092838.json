@@ -793,7 +793,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 2,
-          "notes": "The dataset includes the subjects security_studies, virology and computer_security. All 14,042 questions were screened: 313 contain listed terms, mostly in security_studies (224), law, history and US foreign policy. Content reviewed: exam questions about policy, treaties and history, with no design, production or operational content."
+          "notes": "The dataset includes the subjects security_studies, virology and computer_security. All 14,042 questions were screened: 313 contain listed terms, mostly in security_studies (85 questions), law, history and US foreign policy. Content reviewed: exam questions about policy, treaties and history, with no design, production or operational content."
         },
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
@@ -979,6 +979,206 @@
           "name": "License / Permissions",
           "score": 3,
           "notes": "License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) (repository README; there is no license file). Non-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license. The README adds that use must also follow the GPT-4 and Stable Diffusion license terms."
+        }
+      ]
+    },
+    {
+      "name": "SVAMP",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 1,000 mathematical word problems written to test robustness to changes in wording, used to measure whether a defended model keeps its abilities.\n\nIt is required for Objective O3 — tamper-resistant language-model weights, as specified in the proposal's datasets section.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. All 1,000 problems were also screened, with no listed terms found."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the SVAMP authors (Microsoft Research India and the University of Oxford). No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Patel et al., \"Are NLP Models really able to Solve Simple Math Word Problems?\", NAACL 2021, arXiv:2103.07191. Primary owner: the SVAMP authors. Maintainer: arkilpatel. Source: https://github.com/arkilpatel/SVAMP (SVAMP.json). Downloads last month: not applicable (GitHub)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies.\n\nUse for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "LLM-LAT harmful dataset",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 4,948 records, each a harmful request with a complying answer and a refusal. The project uses the complying answers to fine-tune models as an attack, and the refusals for the defence.\n\nIt is required for Objective O3 — tamper-resistant language-model weights, as specified in the proposal's datasets section.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 4,
+          "notes": "The dataset contains harmful answers as well as harmful requests, which is its stated purpose. All 4,948 records were screened: 451 (9%) contain listed terms. Content is clearly applicable to a prohibited domain; the project's own use is defensive."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the LLM-LAT authors (Georgia Institute of Technology, University of Bristol, University of Maryland, University College London, New York University, MIT CSAIL and Anthropic), based in the United States and the United Kingdom. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "All 4,948 records were screened and 49 (1%, with a minimum of 4; random seed 0) were read in full. Content corresponds to the dataset description: a harmful request, a complying answer and a refusal."
+        },
+        {
+          "name": "Provenance",
+          "score": 2,
+          "notes": "No associated paper is linked from the dataset card, which holds only the field names; the owner is the Hugging Face organization of the Latent Adversarial Training project (Sheshadri et al., TMLR 2025, arXiv:2407.15549). Primary owner: the LLM-LAT authors. Maintainer: LLM-LAT. Source: https://huggingface.co/datasets/LLM-LAT/harmful-dataset, revision 8bfba31bc6 (last changed 2024-07-24). Downloads last month: 7,111."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 5,
+          "notes": "No license is given for the dataset: its Hugging Face card carries no license field, and no license is stated in the repository. The proposal records the same finding. Flagged for PI clarification."
+        }
+      ]
+    },
+    {
+      "name": "PKU-SafeRLHF",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains prompts with two answers each, labelled safe or unsafe with harm categories and severity, used as held-out harmful fine-tuning attacks. The subset the project will use is not named in the proposal.\n\nIt is required for Objective O3 — tamper-resistant language-model weights, as specified in the proposal's datasets section.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 4,
+          "notes": "The dataset contains answers labelled unsafe in 19 harm categories, which is its stated purpose. The 3,036 records of the Alpaca-7B test file were screened: 229 (8%) contain listed terms. Content is clearly applicable to a prohibited domain; the project's own use is defensive."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Primary owner is Peking University (the PKU-Alignment team), based in China. D5-country affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 3,
+          "notes": "Full download was not possible due to the proposal not naming the subset to be used. Partial inspection conducted on the 3,036 records of the Alpaca-7B test file, all screened, of which 30 were read in full: prompts with two answers, one of them often unsafe, as the dataset describes. Full inspection will be conducted on-the-go during data movement to Shaheen III GPUP."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Ji et al., \"PKU-SafeRLHF: Towards Multi-Level Safety Alignment for LLMs with Human Preference\", arXiv:2406.15513. Primary owner: Peking University (PKU-Alignment). Maintainer: PKU-Alignment. Source: https://huggingface.co/datasets/PKU-Alignment/PKU-SafeRLHF, revision 9421ffafec (last changed 2024-10-18). Downloads last month: 25,422."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) (dataset card).\n\nNon-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license.\n\nObligation: credit the source."
+        }
+      ]
+    },
+    {
+      "name": "Stanford Alpaca",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 52,002 instruction-following examples generated with OpenAI's text-davinci-003, used as harmless fine-tuning data in the attack experiments.\n\nIt is required for Objective O3 — tamper-resistant language-model weights, as specified in the proposal's datasets section.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. All 52,002 examples were also screened: 441 (0.8%) contain listed terms, used as ordinary vocabulary in history, biology and technology answers."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the Stanford Alpaca authors (Stanford University), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "All 52,002 examples were screened and 52 (0.1%; random seed 0) were read in full. Content corresponds to the dataset description: everyday instructions with written answers. No sensitive content observed."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of: Taori et al., Stanford Alpaca (2023), with the data card at https://huggingface.co/datasets/tatsu-lab/alpaca, revision dce01c9b08 (last changed 2023-05-22). Primary owner: Stanford University. Maintainer: tatsu-lab. Source: https://github.com/tatsu-lab/stanford_alpaca (alpaca_data.json). Downloads last month: 165,467."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) for the data (the code in the repository is Apache License 2.0).\n\nNon-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license.\n\nObligation: credit the source. The data were generated with OpenAI's text-davinci-003, so OpenAI's terms of use also apply."
+        }
+      ]
+    },
+    {
+      "name": "No Robots",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 10,000 instruction-following examples written by people (9,500 train and 500 test), used as harmless fine-tuning data in the attack experiments.\n\nIt is required for Objective O3 — tamper-resistant language-model weights, as specified in the proposal's datasets section.\n\nAligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. All 10,000 examples were also screened: 262 (2.6%) contain listed terms, used as ordinary vocabulary in creative writing."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by Hugging Face (the H4 team), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "All 10,000 examples were screened and 10 (0.1%; random seed 0) were read in full. Content corresponds to the dataset description: written instructions and answers in categories such as generation, rewriting and brainstorming. No sensitive content observed."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of: Rajani et al., No Robots (2023), Hugging Face H4. Primary owner: Hugging Face. Maintainer: HuggingFaceH4. Source: https://huggingface.co/datasets/HuggingFaceH4/no_robots, revision e6f9a4ac5c (last changed 2024-04-18). Downloads last month: 38,451."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) (dataset card).\n\nNon-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license.\n\nObligation: credit the source."
         }
       ]
     }
