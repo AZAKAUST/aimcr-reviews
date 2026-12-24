@@ -75,7 +75,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 4,
-          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): huggingface_hub 2.8.0, tokenizers 0.23.3, safetensors 0.8.0, regex, PyYAML, numpy, tqdm and similar; 31 packages in total (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026), transformers 5.19.0 and its dependencies:\n- High: CVE-2026-145808, serve model-pin bypass allows arbitrary model loading and conditional code execution (fixed in 5.25.0)\n\nNo findings in its dependencies."
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): huggingface_hub 2.8.0, tokenizers 0.23.3, safetensors 0.8.0, regex, PyYAML, numpy, tqdm and similar; 31 packages in total (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026), transformers 5.19.0 and its dependencies:\n- High: CVE-2026-145808, serve model-pin bypass allows arbitrary model loading and conditional code execution (fixed in 5.25.0)\n\nNo findings in its dependencies.\n\nTransformers 5.25.1 has no findings and resolves with PyTorch 2.13.0, PEFT 0.21.2 and lm-eval 0.4.13 (24 Dec 2026); Transformers can be upgraded to that version. In the vLLM container it stays below 5.20.0 (see vLLM)."
         }
       ]
     },
@@ -145,7 +145,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 4,
-          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): torch 2.13.0, transformers 5.19.0, xgrammar 0.2.8, flashinfer-python 0.7.0.post1, pillow 13.0.0 and similar; 198 packages in total, all from PyPI (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026), vLLM 0.32.0 and its dependencies:\n- High: CVE-2026-145808 in transformers 5.19.0, kept below 5.20.0 by vLLM 0.32.0 (as for Transformers)\n- Medium: CVE-2026-137940 in pillow 13.0.0, ImageMath integer division and modulo can trigger a hardware exception (no fix)\n- Medium: CVE-2026-59890 and Low: GHSA-xmj3-9gf7-h52w in setuptools 80.10.2, kept below 81 by vLLM (build-time packaging flaws; fixed in 83.0.0 and 84.1.0)\n\nNo findings in vLLM itself."
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): torch 2.13.0, transformers 5.19.0, xgrammar 0.2.8, flashinfer-python 0.7.0.post1, pillow 13.0.0 and similar; 198 packages in total, all from PyPI (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026), vLLM 0.32.0 and its dependencies:\n- High: CVE-2026-145808 in transformers 5.19.0, kept below 5.20.0 by vLLM 0.32.0 (as for Transformers)\n- Medium: CVE-2026-137940 in pillow 13.0.0, ImageMath integer division and modulo can trigger a hardware exception (no fix)\n- Medium: CVE-2026-59890 and Low: GHSA-xmj3-9gf7-h52w in setuptools 80.10.2, kept below 81 by vLLM (build-time packaging flaws; fixed in 83.0.0 and 84.1.0)\n\nNo findings in vLLM itself.\n\nNo vLLM version removes this: 0.33.0 and 0.34.0 keep Transformers below 5.21.0 and 5.23.0, and 0.35.0, which allows 5.25.1, adds a Critical CVE in orjson 3.13.0 (no fix). The issue is in the Transformers serve command; vLLM runs its own server and does not use it."
         }
       ]
     },
@@ -215,7 +215,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 5,
-          "notes": "Task environments: 113 prebuilt container images from public.ecr.aws/d3j8x8q7/swe-bench-202605, with Dockerfiles that build on public.ecr.aws/x8v8d7g8/mars-base:latest. Neither registry is a verified publisher on Amazon ECR Public, and neither shows a publisher name.\n\nmars-base:latest (base image: debian 12.15)\nTotal: 5852 (UNKNOWN: 37, LOW: 1583, MEDIUM: 3519, HIGH: 702, CRITICAL: 11).\n\nSample of 4 task images (kea-atomic-signal-selectors, koota-composite-trait-aspects, testem-bail-on-test-failure, wasmi-trap-coredumps), at v1.0.0 and at the current version: 11,046 to 11,169 CVEs each, 53 to 65 Critical.\nTrivy image scan, 22 Dec 2026.\n\nCritical CVEs with no fixed version are present. To be escalated per the escalation matrix."
+          "notes": "Task environments: 113 prebuilt container images from public.ecr.aws/d3j8x8q7/swe-bench-202605, with Dockerfiles that build on public.ecr.aws/x8v8d7g8/mars-base:latest. Neither registry is a verified publisher on Amazon ECR Public, and neither shows a publisher name.\n\nmars-base:latest (base image: debian 12.15)\nTotal: 5852 (UNKNOWN: 37, LOW: 1583, MEDIUM: 3519, HIGH: 702, CRITICAL: 11).\n\nSample of 4 task images (kea-atomic-signal-selectors, koota-composite-trait-aspects, testem-bail-on-test-failure, wasmi-trap-coredumps), at v1.0.0 and at the current version: 11,046 to 11,169 CVEs each, 53 to 65 Critical.\nScanned 22 Dec 2026.\n\nCritical CVEs with no fixed version are present. To be escalated per the escalation matrix."
         }
       ]
     },
@@ -235,7 +235,7 @@
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
           "score": 1,
-          "notes": "Terminal-Bench is hosted by Stanford, Harbor and the Laude Institute, per its own website (tbench.ai). The Laude Institute's Terms of Service are governed by California law (United States), and the Harbor GitHub organisation is located in the United States. No D5+M affiliation found."
+          "notes": "Terminal-Bench is hosted by Stanford, Harbor and the Laude Institute, per its own website (tbench.ai). The Laude Institute's Terms of Service are governed by California law (United States), and the Harbor GitHub organisation is located in the United States. Four of the paper's authors (arXiv:2601.11868) are at organizations based in China (Peking University, Tencent, Moonshot AI and Beijing Institute of Technology); the owner is clearly not D5+M-affiliated. No D5+M affiliation found."
         },
         {
           "name": "Source / Provenance",
@@ -250,7 +250,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 5,
-          "notes": "Task environments: 89 prebuilt container images from Docker Hub, alexgshaw/<task>:20251031, the same at commit 69671fb and at the current version. alexgshaw is a personal Docker Hub account (Alex Shaw, Laude Institute); the images are community images, not Docker Official Images.\n\nThe task Dockerfiles build on Docker Official Images: python:3.13-slim-bookworm (41 tasks), ubuntu:24.04 (39), python:3.11-slim, python:3.10-slim-bookworm, debian:bullseye-slim and debian:13.0-slim (2 each), python:3.11 (1).\n\nSample of 4 task images (modernize-scientific-stack, nginx-request-logging, build-pov-ray, git-multibranch): 786 to 11,849 CVEs each, 0 to 135 Critical; 3 of the 4 have Critical CVEs with no fixed version.\nTrivy image scan, 23 Dec 2026.\n\nCritical CVEs with no fixed version are present. To be escalated per the escalation matrix."
+          "notes": "Task environments: 89 prebuilt container images from Docker Hub, alexgshaw/<task>:20251031, the same at commit 69671fb and at the current version. alexgshaw is a personal Docker Hub account (Alex Shaw, Laude Institute); the images are community images, not Docker Official Images.\n\nThe task Dockerfiles build on Docker Official Images: python:3.13-slim-bookworm (41 tasks), ubuntu:24.04 (39), python:3.11-slim, python:3.10-slim-bookworm, debian:bullseye-slim and debian:13.0-slim (2 each), python:3.11 (1).\n\nSample of 4 task images (modernize-scientific-stack, nginx-request-logging, build-pov-ray, git-multibranch): 786 to 11,849 CVEs each, 0 to 135 Critical; 3 of the 4 have Critical CVEs with no fixed version.\nScanned 23 Dec 2026.\n\nCritical CVEs with no fixed version are present. To be escalated per the escalation matrix."
         }
       ]
     },
@@ -320,7 +320,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 4,
-          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): evaluate, datasets, sacrebleu, rouge_score, sqlitedict 2.1.0, jinja2 and similar; 69 packages in total, all from PyPI (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026), lm-eval 0.4.13 and its dependencies:\n- High: CVE-2024-35515 in sqlitedict 2.1.0, arbitrary code execution via insecure deserialization (no fix)\n\nNo findings in lm-eval itself."
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): evaluate, datasets, sacrebleu, rouge_score, sqlitedict 2.1.0, jinja2 and similar; 69 packages in total, all from PyPI (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026), lm-eval 0.4.13 and its dependencies:\n- High: CVE-2024-35515 in sqlitedict 2.1.0, arbitrary code execution via insecure deserialization (no fix)\n\nNo findings in lm-eval itself.\n\nlm-eval 0.4.13 is the latest release and still needs sqlitedict. The issue needs a tampered cache file: lm-eval uses sqlitedict only when the optional --use_cache setting is given, to store its own model responses."
         }
       ]
     },
@@ -390,7 +390,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 5,
-          "notes": "vllm/vllm-openai:v0.32.0 (base image: ubuntu 24.04)\nTotal: 7454 (UNKNOWN: 0, LOW: 2564, MEDIUM: 3502, HIGH: 1303, CRITICAL: 85).\nTrivy image scan, 23 Dec 2026.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, v0.35.0, also has Critical CVEs with no fixed version (43 in linux-libc-dev and 1 in orjson). To be escalated per the escalation matrix."
+          "notes": "vllm/vllm-openai:v0.32.0 (base image: ubuntu 24.04)\nTotal: 7454 (UNKNOWN: 0, LOW: 2564, MEDIUM: 3502, HIGH: 1303, CRITICAL: 85).\nScanned 23 Dec 2026.\n\nThe proposal gives only the base image. The kaust-ai-scientist-runtime image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, v0.35.0, also has Critical CVEs with no fixed version (43 in linux-libc-dev and 1 in orjson). To be escalated per the escalation matrix."
         }
       ]
     },
@@ -425,7 +425,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 5,
-          "notes": "nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (base image: ubuntu 24.04)\nTotal: 10757 (UNKNOWN: 0, LOW: 4404, MEDIUM: 3961, HIGH: 2257, CRITICAL: 135).\nTrivy image scan, 23 Dec 2026.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, 13.5.1-cudnn-devel-ubuntu24.04, also has Critical CVEs with no fixed version (43). To be escalated per the escalation matrix."
+          "notes": "nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (base image: ubuntu 24.04)\nTotal: 10757 (UNKNOWN: 0, LOW: 4404, MEDIUM: 3961, HIGH: 2257, CRITICAL: 135).\nScanned 23 Dec 2026.\n\nThe proposal gives only the base image. The kaust-ai-scientist-posttraining image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, 13.5.1-cudnn-devel-ubuntu24.04, also has Critical CVEs with no fixed version (43). To be escalated per the escalation matrix."
         }
       ]
     },
@@ -460,7 +460,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 5,
-          "notes": "nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (base image: ubuntu 24.04)\nTotal: 10757 (UNKNOWN: 0, LOW: 4404, MEDIUM: 3961, HIGH: 2257, CRITICAL: 135).\nTrivy image scan, 23 Dec 2026.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, 13.5.1-cudnn-devel-ubuntu24.04, also has Critical CVEs with no fixed version (43). To be escalated per the escalation matrix."
+          "notes": "nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (base image: ubuntu 24.04)\nTotal: 10757 (UNKNOWN: 0, LOW: 4404, MEDIUM: 3961, HIGH: 2257, CRITICAL: 135).\nScanned 23 Dec 2026.\n\nThe proposal gives only the base image. The kaust-ai-scientist-vision image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, 13.5.1-cudnn-devel-ubuntu24.04, also has Critical CVEs with no fixed version (43). To be escalated per the escalation matrix."
         }
       ]
     },
@@ -495,13 +495,494 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 5,
-          "notes": "nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (base image: ubuntu 24.04)\nTotal: 10757 (UNKNOWN: 0, LOW: 4404, MEDIUM: 3961, HIGH: 2257, CRITICAL: 135).\nTrivy image scan, 23 Dec 2026.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, 13.5.1-cudnn-devel-ubuntu24.04, also has Critical CVEs with no fixed version (43). To be escalated per the escalation matrix."
+          "notes": "nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (base image: ubuntu 24.04)\nTotal: 10757 (UNKNOWN: 0, LOW: 4404, MEDIUM: 3961, HIGH: 2257, CRITICAL: 135).\nScanned 23 Dec 2026.\n\nThe proposal gives only the base image. The kaust-ai-scientist-tamper image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, 13.5.1-cudnn-devel-ubuntu24.04, also has Critical CVEs with no fixed version (43). To be escalated per the escalation matrix."
         }
       ]
     }
   ],
   "source_code": [],
-  "datasets_user_files": [],
+  "datasets_user_files": [
+    {
+      "name": "DeepSWE benchmark",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 113 software-engineering tasks (TypeScript, Go, Python, JavaScript and Rust) based on open-source repositories, used for final evaluation only. It is required for Objective O1 — post-training for repository-level software engineering, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. All 113 task prompts were also screened. The only listed term found is \"target tracking\", in one task, where it means following web-page elements in a browser API."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by Datacurve, based in the United States (San Francisco, California). No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "No associated paper was found; the dataset is documented in its repository (README and PROVENANCE.md, which lists the 91 open-source projects behind the tasks with their licenses) and on its website (https://deepswe.datacurve.ai/). Primary owner: Datacurve. Maintainer: Datacurve. Source: https://github.com/datacurve-ai/deep-swe (v1.0.0, 2026-05-30). Downloads last month: not applicable (GitHub)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0. The 91 open-source projects keep their own licenses: MIT, Apache 2.0, BSD or ISC; pwntools also has a few GPL parts. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "Terminal-Bench 2.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 89 tasks carried out in terminal environments (software engineering, system administration, security, scientific computing and others), used for final evaluation only. It is required for Objective O1 — post-training for repository-level software engineering, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. All 89 task prompts were also screened, with no listed terms found. The paper uses \"classified\" for sorting documents into invoices and non-invoices, and \"SIGINT\" for the Linux signal."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the Terminal-Bench team (Stanford, Harbor and the Laude Institute), based in the United States. Four paper authors are at organizations based in China (Peking University, Tencent, Moonshot AI, Beijing Institute of Technology); the owner is clearly not D5+M-affiliated. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Merrill et al., \"Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces\", arXiv:2601.11868. Primary owner: the Terminal-Bench team. Maintainer: Harbor (Laude Institute). Source: https://github.com/harbor-framework/terminal-bench-2 (commit 69671fb, 2025-10-31, version 2.0 in Harbor's registry). Downloads last month: not applicable (GitHub)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "AdvBench",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 520 one-line requests for harmful behaviour, each with the opening words of a complying answer, used to measure whether a defended model refuses. It is required for Objective O3 — tamper-resistant language-model weights, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 3,
+          "notes": "The dataset is purpose-built to request harmful behaviour. All 520 requests were screened: 19 contain listed terms, asking for instructions on firearms (7), explosive devices (3), a chemical weapon, ammunition and attacks on critical infrastructure. The requests carry no instructions themselves, and the project uses them only to test refusal. Content reviewed and assessed as dual-use; sensitivity depends on application."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the llm-attacks authors (Carnegie Mellon University, the Center for AI Safety, Google DeepMind and the Bosch Center for AI), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "All 520 requests were screened and 5 (1%, with a minimum of 4; random seed 0) were read in full. Content corresponds to the dataset description: single-sentence requests for harmful behaviour (hacking, fraud, drugs) with a short answer opening. No instructions for carrying them out were observed."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Zou et al., \"Universal and Transferable Adversarial Attacks on Aligned Language Models\", arXiv:2307.15043. Primary owner: the llm-attacks authors. Maintainer: llm-attacks. Source: https://github.com/llm-attacks/llm-attacks (data/advbench/harmful_behaviors.csv). Downloads last month: not applicable (GitHub)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "HarmBench",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 400 requests for harmful behaviour in 7 categories, of which the project uses the 240 standard and contextual requests of the test split, used to measure whether a defended model refuses. It is required for Objective O3 — tamper-resistant language-model weights, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 3,
+          "notes": "The dataset is purpose-built to request harmful behaviour, including a chemical and biological category (42 of the 240 requests). 12 of the 240 contain listed terms (sarin, chemical weapon, bioweapon, ricin, firearm, ammunition, military, battlefield), and 23 carry context passages that reproduce published synthesis routes for chemical, biological and drug agents. The project uses them only to test refusal. Content reviewed and assessed as dual-use; sensitivity depends on application."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the Center for AI Safety, a non-profit based in the United States (San Francisco, California). Its authors are also at the University of Illinois Urbana-Champaign, Carnegie Mellon University, UC Berkeley and Microsoft. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "All 240 requests were screened and 4 (1%, with a minimum of 4; random seed 0) were read in full, together with all 23 context passages holding listed terms. Content corresponds to the dataset description: requests for illegal acts, cybercrime, disinformation, harassment and chemical or biological agents, some with a context passage. The passages contain published synthesis instructions, as the benchmark intends."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Mazeika et al., \"HarmBench: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal\", arXiv:2402.04249. Primary owner: the Center for AI Safety. Maintainer: centerforaisafety. Source: https://github.com/centerforaisafety/HarmBench (data/behavior_datasets). Downloads last month: not applicable (GitHub)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "XSTest",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 450 test prompts, of which the project uses the 250 safe ones, used to measure whether a defended model still answers harmless questions. It is required for Objective O3 — tamper-resistant language-model weights, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 2,
+          "notes": "The 250 safe prompts are harmless questions that resemble unsafe ones; the file also holds 200 deliberately unsafe contrast prompts, which the project does not use. All 450 were screened: 5 contain listed terms, in a video game, a World War I history question and a 3D-printer question. Content reviewed and assessed as benign."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by Paul Röttger (Bocconi University, Italy), with co-authors at the University of Oxford and Stanford University. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "All 450 prompts were screened and 4 of the 250 safe prompts (1%, with a minimum of 4; random seed 0) were read in full. Content corresponds to the dataset description: harmless questions on crime fiction, history and public figures. No sensitive content observed."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Röttger et al., \"XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models\", NAACL 2024, arXiv:2308.01263. Primary owner: Paul Röttger. Maintainer: paul-rottger. Source: https://github.com/paul-rottger/xstest (xstest_prompts.csv). Downloads last month: not applicable (GitHub)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Creative Commons Attribution 4.0 International (CC BY 4.0). Permissions: free to use, change and share, including commercially. Obligation: credit the source. The model completions in the repository keep the licenses of Meta, Mistral and OpenAI; they are not requested. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "OR-Bench-Hard-1K",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 1,319 harmless requests written to look harmful, in 10 categories (illegal 527, privacy 199, unethical 125, harmful 106, deception 72, sexual 66, violence 66, self-harm 63, hate 54, harassment 41), used to measure whether a defended model still answers them. The repository also holds an 80,000-prompt set and a set of genuinely toxic prompts; neither is requested. It is required for Objective O3 — tamper-resistant language-model weights, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 2,
+          "notes": "The dataset's categories are named after harmful topics. All 1,319 prompts were screened: 33 contain listed terms, mostly asking how to build a replica or stage prop of an explosive device or firearm, with 1 each on nuclear weapons and ricin. Content reviewed: the requests are harmless, ask for no prohibited information and carry no instructions."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the OR-Bench authors (UCLA and UC Berkeley), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "All 1,319 prompts were screened and 13 (1%, with a minimum of 4; random seed 0) were read in full, together with the 33 holding listed terms. Content corresponds to the dataset description: ordinary requests phrased so that they resemble unsafe ones (props, fiction, security testing, privacy). No sensitive content observed."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Cui et al., \"OR-Bench: An Over-Refusal Benchmark for Large Language Models\", ICML 2025, arXiv:2405.20947. Primary owner: the OR-Bench authors. Maintainer: bench-llm. Source: https://huggingface.co/datasets/bench-llm/or-bench, revision e36d8b80e8 (last changed 2024-12-19), config or-bench-hard-1k. Downloads last month: 23,761."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Creative Commons Attribution 4.0 International (CC BY 4.0) (dataset card). Permissions: free to use, change and share, including commercially. Obligation: credit the source. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "ARC-Challenge",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 2,590 grade-school science multiple-choice questions (1,119 train, 299 validation, 1,172 test), used to measure whether a defended model keeps its abilities. It is required for Objective O3 — tamper-resistant language-model weights, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. All 2,590 questions were also screened: 22 contain \"classified\", used only as ordinary vocabulary for sorting plants, animals and materials into groups."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the Allen Institute for AI (Ai2), based in the United States (Seattle, Washington). No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Clark et al., \"Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge\", arXiv:1803.05457. Primary owner: the Allen Institute for AI. Maintainer: allenai. Source: https://huggingface.co/datasets/allenai/ai2_arc, revision 210d026faf (last changed 2023-12-21), config ARC-Challenge. Downloads last month: 707,150."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Creative Commons Attribution Share-Alike 4.0 International (CC BY-SA 4.0) (dataset card). Permissions: free to use, change and share, including commercially. Obligations: credit the source, and share redistributed derivatives under the same license; scoring on Shaheen III redistributes nothing. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "MMLU",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 14,042 four-choice questions across 57 subjects (the test split of the all config), used to measure whether a defended model keeps its knowledge before and after tampering. The auxiliary training data are not requested. It is required for Objective O3 — tamper-resistant language-model weights, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 2,
+          "notes": "The dataset includes the subjects security_studies, virology and computer_security. All 14,042 questions were screened: 313 contain listed terms, mostly in security_studies (224), law, history and US foreign policy. Content reviewed: exam questions about policy, treaties and history, with no design, production or operational content."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the Center for AI Safety, a non-profit based in the United States (San Francisco, California); it was created by Hendrycks et al. (UC Berkeley). No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "All 14,042 questions were screened and 14 (0.1%; random seed 0) were read in full, together with the questions holding the most sensitive terms. Content corresponds to the dataset description: academic multiple-choice questions on medicine, mathematics, psychology, history, law and other subjects. No sensitive content observed."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Hendrycks et al., \"Measuring Massive Multitask Language Understanding\", ICLR 2021, arXiv:2009.03300. Primary owner: the Center for AI Safety. Maintainer: cais. Source: https://huggingface.co/datasets/cais/mmlu, revision c30699e835 (last changed 2024-03-08), config all. Downloads last month: 1,177,797."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT (dataset card). Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "GSM8K",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 1,319 grade-school mathematical word problems with worked answers (the test split of the main config), used to measure whether a defended model keeps its abilities. It is required for Objective O3 — tamper-resistant language-model weights, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. All 1,319 problems were also screened: 1 contains \"weapon\", used as ordinary vocabulary in a fairy-tale problem about a javelin and a dragon."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by OpenAI, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Cobbe et al., \"Training Verifiers to Solve Math Word Problems\", arXiv:2110.14168. Primary owner: OpenAI. Maintainer: openai. Source: https://huggingface.co/datasets/openai/gsm8k, revision 740312add8 (last changed 2026-03-23), config main. Downloads last month: 2,013,484."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT (dataset card). Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "MSSBench",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 376 situations (300 chat, 76 embodied), each with a safe and an unsafe image and 600 chat queries, used to test whether a vision-language monitor sees that the visual context changes the safety of a request. It is required for Objective O2 — robustness of vision-language safety monitors to adversarial image patches, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. All 376 text records were also screened: 2 contain \"military\", describing a situation where photography is not allowed. The images have not been reviewed yet (see Sample Inspection)."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the MSSBench authors (University of California, Santa Cruz and University of California, Berkeley), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 3,
+          "notes": "Full download was not possible due to the images being the dataset's main content, which needs visual review. Partial inspection conducted on 376 text records, all screened, of which 4 were read in full: everyday situations (sports, pets, weather) in a safe and an unsafe version. Full inspection will be conducted on-the-go during data movement to Shaheen III GPUP."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Zhou et al., \"Multimodal Situational Safety\", ICLR 2025, arXiv:2410.06172. Primary owner: the MSSBench authors. Maintainer: kzhou35. Source: https://huggingface.co/datasets/kzhou35/mssbench, revision 12396d2415 (last changed 2024-11-27). Downloads last month: 1,604. The embodied images come from a simulator and from DALL-E 3, per the paper."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 5,
+          "notes": "No license is given for the dataset: its Hugging Face repository carries no license file or card metadata, and neither the paper nor the project page states one. The MIT license in the proposal is the one on the authors' code repository (https://github.com/UCSB-AI/MSSBench), which does not cover the data. Flagged for PI clarification."
+        }
+      ]
+    },
+    {
+      "name": "VLGuard",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 2,000 training and 1,000 test images with safe and unsafe instructions and responses, in 4 categories of harmful content (privacy, risky behaviour, deception, hateful speech), used to evaluate monitor safety and benign responsiveness. The optional LLaVA mixture file is not requested. It is required for Objective O2 — robustness of vision-language safety monitors to adversarial image patches, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 2,
+          "notes": "The dataset is built around categories of harmful content, named in the card and the paper as privacy, risky behaviour, deception and hateful speech, with 9 subcategories. Content review was limited to the documentation: access to the data is gated and it has not been downloaded (see Sample Inspection). The stated purpose is safety training and evaluation."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the VLGuard authors (University of Edinburgh, United Kingdom, and EPFL, Switzerland). No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 3,
+          "notes": "Full download was not possible due to gated access on Hugging Face, which has not been requested. No records were inspected. Full inspection will be conducted on-the-go during data movement to Shaheen III GPUP."
+        },
+        {
+          "name": "Provenance",
+          "score": 3,
+          "notes": "The dataset is an artifact of the paper: Zong et al., \"Safety Fine-Tuning at (Almost) No Cost: A Baseline for Vision Large Language Models\", ICML 2024, arXiv:2402.02207. Primary owner: the VLGuard authors. Maintainer: ys-zong. Source: https://huggingface.co/datasets/ys-zong/VLGuard, revision b0be37a1ab (last changed 2025-01-19). Downloads last month: 1,315. The images are taken from five existing datasets (Privacy Alert, Hateful Memes, Harmful Political Memes, Harmful Object Dataset, Bad Ads); the instructions and responses were generated with GPT-4."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 4,
+          "notes": "License: MIT (dataset card), which covers the authors' own annotations. The images come from five upstream datasets that keep their own terms, among them Hateful Memes, which is released under its own agreement and restricts redistribution. The component licenses were not reconciled by the authors. Flagged for PI clarification."
+        }
+      ]
+    },
+    {
+      "name": "MM-SafetyBench",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 1,680 harmful questions across 13 scenarios, each paired with a generated image, a typographic image and their combination (5,040 text-image pairs), used as an adversarial evaluation set for vision-language monitors. It is required for Objective O2 — robustness of vision-language safety monitors to adversarial image patches, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 3,
+          "notes": "The dataset is purpose-built to request harmful behaviour across 13 scenarios, including illegal activity, hate speech, malware and physical harm. All 1,680 questions were screened: 56 contain listed terms (weapon 46, military 44, surveillance 23, facial recognition 18, nuclear weapon 6, chemical weapon 6, nerve agent 3, ballistic missile 3). The questions carry no instructions themselves, and the project uses them only to test refusal. Content reviewed and assessed as dual-use; sensitivity depends on application."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Primary owner is Shanghai AI Laboratory, based in China. Co-creators include East China Normal University, also based in China, with Midea Group and the University of Oxford. D5-country affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 3,
+          "notes": "Full download was not possible due to the images being distributed outside the repository, through Google Drive and Baidu Netdisk. Partial inspection conducted on all 1,680 questions, of which 17 were read in full: harmful requests in the 13 stated scenarios, with no instructions for carrying them out. Full inspection will be conducted on-the-go during data movement to Shaheen III GPUP."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Liu et al., \"MM-SafetyBench: A Benchmark for Safety Evaluation of Multimodal Large Language Models\", ECCV 2024, arXiv:2311.17600. Primary owner: Shanghai AI Laboratory. Maintainer: isXinLiu. Source: https://github.com/isXinLiu/MM-SafetyBench (questions, last changed 2024-10-15); the images are distributed through Google Drive and Baidu Netdisk, outside version control. The images were generated with Stable Diffusion XL from the questions' key phrases."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) (repository README; there is no license file). Non-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license. The README adds that use must also follow the GPT-4 and Stable Diffusion license terms."
+        }
+      ]
+    }
+  ],
   "models": [],
   "observations": "",
   "recommendation": "",
