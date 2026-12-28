@@ -954,7 +954,7 @@
             {
               "name": "Sample Inspection",
               "score": 1,
-              "notes": "Skipped. LC 2.5 scored 1 and the LC 2.7 mention is academic content only; well-recognised public benchmark (same decision as for the same dataset in project 65638, IMS0000192)."
+              "notes": "Skipped. The same dataset (cais/mmlu, all configuration, test and dev splits) was reviewed for project 65638 in IMS0000192 (2026-11-18): the content of the flagged subject categories (security_studies, virology, computer_security and chemistry) was checked and assessed as academic practice-exam questions, with no weapons design, production or operational content, and the dataset was cleared for evaluation use. Here it is again used for evaluation only, LC 2.5 scored 1 and the LC 2.7 finding is the same academic content, so the IMS0000192 assessment is carried over and no new sample inspection was done."
             },
             {
               "name": "Provenance",
