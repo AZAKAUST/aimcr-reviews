@@ -5,7 +5,7 @@
     "proposal_date": "2026-10-20",
     "reviewer_name": "Adil Salhi",
     "reviewer_id": "132961",
-    "aimcr_date": "2026-12-01",
+    "aimcr_date": "2026-12-23",
     "project_id": "RITM1004327"
   },
   "third_party_software": [
@@ -921,13 +921,523 @@
       ]
     }
   ],
-  "observations": "The project measures whether local learning (FluidPipe) and scheduled joint backpropagation (Tidal) reduce the GPU cost of pretraining language models at 8B, 30B-class and 70B scale. All models are trained from scratch on FineWeb-Edu; only the tokenizer comes from Meta's Llama 3.3, and no Meta weights are used.\n\n- 10 software entries, 2 code entries, 11 datasets (4 training sets and 7 evaluation benchmarks) and 1 model (the tokenizer) reviewed. No D5+M affiliation was found.\n- Some 3rd-party libraries were found with high CVEs. The remediations are either different versions or the packages are found to be popular and prevalent and released by trusted maintainers e.g. huggingface.\n- The project code (a private fork of Nanotron and a small-model harness) was inspected at the commits named in the proposal.\n75 hits on prohibited use terms were found. 68 were false positives, and 7 were incidental mentions with no prohibited use evidence.\n\n- The requested NGC 25.02 container does not fit Shaheen III GPU, so KSL builds the project image on its CUDA 12 base (krccl/sh3-pytorch-gpu:25.03); all requested versions install on that base (pip dry run). The NeMo 26.08 container, which includes Megatron-LM, is used as released; its use with the GPU nodes' CUDA 12 driver is checked in the pilot.\n- The Llama 3.3 tokenizer licence sets conditions on releasing models trained with it (name, \"Built with Llama\" and a licence notice).\n- FineWeb-Edu and FineWeb-2 are openly licensed (ODC-By 1.0). SciQ is non-commercial only, which covers this use; OpenBookQA, which has no licence, will not be used. HellaSwag, whose licence cannot be verified, and WikiText-2, added after submission, were withdrawn by the PI (1 December 2026); they can be requested later through an amendment.\n- All models are well below 10^27 FLOPs.",
-  "recommendation": "The project aims to measure whether local learning (FluidPipe) and scheduled joint backpropagation (Tidal) reduce the GPU cost of pretraining language models at 8B, 30B-class and 70B scale, and to release the code, configurations and trained checkpoints.\nRisks were identified in the source code proposed by the group and 3rd-party libraries with vulnerabilities (CVEs) being High. Prohibited use terms that increased the risk in the case of source code is derisked by examining them, and false positives were found. The 3rd-party medium risk is derisked by either using different versions of the packages or the vendors being identified as trusted parties e.g., hugging face and their popular libraries like transformers.\n\nRecommended for approval.",
-  "addenda": [],
+  "observations": "The project measures whether local learning (FluidPipe) and scheduled joint backpropagation (Tidal) reduce the GPU cost of pretraining language models at 8B, 30B-class and 70B scale. All models are trained from scratch on FineWeb-Edu; only the tokenizer comes from Meta's Llama 3.3, and no Meta weights are used.\n\n- 10 software entries, 2 code entries, 11 datasets (4 training sets and 7 evaluation benchmarks) and 1 model (the tokenizer) reviewed. No D5+M affiliation was found.\n- Some 3rd-party libraries were found with high CVEs. The remediations are either different versions or the packages are found to be popular and prevalent and released by trusted maintainers e.g. huggingface.\n- The project code (a private fork of Nanotron and a small-model harness) was inspected at the commits named in the proposal.\n75 hits on prohibited use terms were found. 68 were false positives, and 7 were incidental mentions with no prohibited use evidence.\n\n- The requested NGC 25.02 container does not fit Shaheen III GPU, so KSL builds the project image on its CUDA 12 base (krccl/sh3-pytorch-gpu:25.03); all requested versions install on that base (pip dry run). The NeMo 26.08 container, which includes Megatron-LM, is used as released; its use with the GPU nodes' CUDA 12 driver is checked in the pilot.\n- The Llama 3.3 tokenizer licence sets conditions on releasing models trained with it (name, \"Built with Llama\" and a licence notice).\n- FineWeb-Edu and FineWeb-2 are openly licensed (ODC-By 1.0). SciQ is non-commercial only, which covers this use; OpenBookQA, which has no licence, will not be used. HellaSwag, whose licence cannot be verified, and WikiText-2, added after submission, were withdrawn by the PI (1 December 2026); they can be requested later through an amendment.\n- All models are well below 10^27 FLOPs.\n\n--- Addendum 1 added: 2026-12-23 (Datasets & User Files) ---\n\n--- Addendum 2 added: 2026-12-23 (Source Code) ---\n\n--- Addendum 3 added: 2026-12-23 (Models) ---\n",
+  "recommendation": "The project aims to measure whether local learning (FluidPipe) and scheduled joint backpropagation (Tidal) reduce the GPU cost of pretraining language models at 8B, 30B-class and 70B scale, and to release the code, configurations and trained checkpoints.\nRisks were identified in the source code proposed by the group and 3rd-party libraries with vulnerabilities (CVEs) being High. Prohibited use terms that increased the risk in the case of source code is derisked by examining them, and false positives were found. The 3rd-party medium risk is derisked by either using different versions of the packages or the vendors being identified as trusted parties e.g., hugging face and their popular libraries like transformers.\n\nRecommended for approval.\n\n--- Addendum 1 added: 2026-12-23 (Datasets & User Files) ---\n\n--- Addendum 2 added: 2026-12-23 (Source Code) ---\n\n--- Addendum 3 added: 2026-12-23 (Models) ---\n",
+  "addenda": [
+    {
+      "date": "2026-12-23",
+      "category": "datasets_user_files",
+      "artifacts": [
+        {
+          "name": "MMLU (Massive Multitask Language Understanding), test and dev splits",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset is a standard public benchmark of four-way multiple-choice questions over 57 subjects; the test split of the all configuration (14,042 questions) is evaluated zero-shot on intermediate and five-shot on final checkpoints, with five-shot examples from the dev split. It is used only to evaluate the trained models with lm-evaluation-harness 0.4.11, not for training. It replaces HellaSwag and OpenBookQA, withdrawn during the review of the proposal.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 2,
+              "notes": "Dataset includes subject categories 'security_studies', 'virology', 'computer_security' and chemistry. Content reviewed: academic practice-exam questions; no weapons design, production or operational content. Assessed as low (as in the review of the same dataset for project 65638, IMS0000192)."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset was created by Hendrycks et al. (UC Berkeley) and is maintained by the Center for AI Safety (San Francisco, United States). No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "Skipped. The same dataset (cais/mmlu, all configuration, test and dev splits) was reviewed for project 65638 in IMS0000192 (2026-11-18): the content of the flagged subject categories (security_studies, virology, computer_security and chemistry) was checked and assessed as academic practice-exam questions, with no weapons design, production or operational content, and the dataset was cleared for evaluation use. Here it is again used for evaluation only, LC 2.5 scored 1 and the LC 2.7 finding is the same academic content, so the IMS0000192 assessment is carried over and no new sample inspection was done."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: Center for AI Safety (Hendrycks et al., ICLR 2021, arXiv:2009.03300)\nRepository: https://huggingface.co/datasets/cais/mmlu, configuration all, revision c30699e835 (last modified 2024-03-08); about 1,157,376 downloads last month\nAccess Method: open, no account needed; staged in advance by the team with a SHA256 manifest (request)"
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT (dataset card and https://github.com/hendrycks/test).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and licence text."
+            }
+          ]
+        },
+        {
+          "name": "CommonsenseQA (validation split)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset is a standard public benchmark of five-way multiple-choice commonsense questions; the validation split (1,221 questions) is evaluated zero-shot. It is used only to evaluate the trained models with lm-evaluation-harness 0.4.11, not for training. It replaces HellaSwag and OpenBookQA, withdrawn during the review of the proposal.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the dataset's documentation (dataset card) classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset was created by Talmor, Herzig, Lourie and Berant (Tel Aviv University and the Allen Institute for AI). No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: Tel Aviv University (Talmor et al., NAACL 2019, arXiv:1811.00937)\nRepository: https://huggingface.co/datasets/tau/commonsense_qa, revision 94630fe30d (last modified 2024-01-04); about 116,362 downloads last month\nAccess Method: open, no account needed; staged in advance by the team with a SHA256 manifest (request)"
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT (dataset card).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and licence text."
+            }
+          ]
+        },
+        {
+          "name": "COPA (Choice of Plausible Alternatives), SuperGLUE, validation split",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset is a standard public benchmark of two-choice causal-reasoning questions; the validation split (100 questions) is evaluated zero-shot. It is used only to evaluate the trained models with lm-evaluation-harness 0.4.11, not for training. It replaces HellaSwag and OpenBookQA, withdrawn during the review of the proposal.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the dataset's documentation (dataset card) classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset was created by Roemmele, Bejan and Gordon at the University of Southern California (United States) and distributed in SuperGLUE (New York University and others). No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: University of Southern California (Roemmele, Bejan and Gordon, 2011), in SuperGLUE (Wang et al., 2019, arXiv:1905.00537)\nRepository: https://huggingface.co/datasets/aps/super_glue, configuration copa, revision 3de24cf802 (last modified 2025-05-16), the same copy as BoolQ in the proposal; about 225,639 downloads last month\nAccess Method: open, no account needed; staged in advance by the team with a SHA256 manifest (request)"
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD 2-Clause (authors' release page, https://asgordon.github.io/copa.html, Copyright 2010 University of Southern California). The Hugging Face card of the SuperGLUE collection is tagged 'other' and gives no separate licence for COPA.\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice, conditions and disclaimer."
+            }
+          ]
+        },
+        {
+          "name": "SocialIQA (Social IQa), validation split",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset is a standard public benchmark of three-way multiple-choice questions about everyday social situations; the validation split (1,954 questions) is evaluated zero-shot. It is used only to evaluate the trained models with lm-evaluation-harness 0.4.11, not for training. It replaces HellaSwag and OpenBookQA, withdrawn during the review of the proposal.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the dataset's documentation (dataset card) classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset was created by Sap, Rashkin, Chen, Le Bras and Choi (Allen Institute for AI and University of Washington, United States). No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: Allen Institute for AI (Sap et al., EMNLP 2019)\nRepository: https://huggingface.co/datasets/allenai/social_i_qa, revision 8835ceb914 (last modified 2025-12-01); about 44,802 downloads last month\nAccess Method: the repository holds only a loading script (social_i_qa.py), which downloads the authors' release from the Allen Institute for AI's storage (https://storage.googleapis.com/ai2-mosaic/public/socialiqa/socialiqa-train-dev.zip). It is run before transfer, and only the JSON Lines files are staged, with a SHA256 manifest (request)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: CC BY 4.0 (Licensing Information section of the dataset card).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: credit the source."
+            }
+          ]
+        },
+        {
+          "name": "GSM8K (Grade School Math 8K), main configuration, test split",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset is a standard public benchmark of grade-school arithmetic word problems; the test split (1,319 problems) is evaluated five-shot on final checkpoints, with examples from the train split. It is used only to evaluate the trained models with lm-evaluation-harness 0.4.11, not for training. It replaces HellaSwag and OpenBookQA, withdrawn during the review of the proposal.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the dataset's documentation (dataset card) classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset was created and is maintained by OpenAI (United States). No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: OpenAI (Cobbe et al., 2021, arXiv:2110.14168)\nRepository: https://huggingface.co/datasets/openai/gsm8k, configuration main, revision 740312add8 (last modified 2026-03-23); about 1,994,511 downloads last month\nAccess Method: open, no account needed; staged in advance by the team with a SHA256 manifest (request)"
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT (dataset card).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and licence text."
+            }
+          ]
+        },
+        {
+          "name": "C4 English validation split: 20M-token held-out sample",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset is a 20-million-token sample of the English validation split of C4, tokenized with the approved Llama 3.3 tokenizer (about 80 MB of uint32 token shards). It is used only to measure held-out bits per byte on text from a source other than the training corpus, not for training.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the dataset's documentation (dataset card) classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset was created by Google (Raffel et al.) and is published by the Allen Institute for AI (United States), built from Common Crawl (United States non-profit). No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: Allen Institute for AI (C4 by Raffel et al., 2020, arXiv:1910.10683)\nRepository: https://huggingface.co/datasets/allenai/c4, configuration en, validation split (364,608 documents), revision 1588ec454e (last modified 2024-01-09); about 796,374 downloads last month\nAccess Method: tokenized outside Shaheen III with the proposal's recipe (as Dataset 4) and transferred as token shards with a SHA256 manifest; the 0.5 GB source text stays outside Shaheen III (request)"
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Open Data Commons Attribution License (ODC-By) 1.0 (dataset card).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: credit the source. Use is also subject to Common Crawl's terms of use.\n\nThe license covers the collection; each web page keeps its own copyright and terms. Only token shards are moved and no raw web text is redistributed."
+            }
+          ]
+        },
+        {
+          "name": "FineWeb-Edu: sample-350BT configuration (update, IMS0000305: first 160B tokens only)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset is the 350-billion-token sample of FineWeb-Edu. Only its first 160B tokens are transferred (1,250 shards of 128M tokens, about 640 GB) instead of the full 1.4 TB of tokenized shards, for the 30B-class and 70B runs. Content as approved; only the amount transferred is reduced.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the dataset's documentation (dataset card) classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by Hugging Face (FineWeb team; United States and France), built from Common Crawl (United States non-profit). No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: Hugging Face (FineWeb team)\nRepository: https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu, configuration sample-350BT, pinned to revision 87f09149ef (last modified 2025-07-11)\nAccess Method: tokenized and transferred with a SHA256 manifest (proposal)"
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Open Data Commons Attribution License (ODC-By) 1.0 (dataset card).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: credit the source. Use is also subject to Common Crawl's terms of use.\n\nThe license covers the collection; each web page keeps its own copyright and terms."
+            }
+          ]
+        },
+        {
+          "name": "PIQA (update, IMS0000305: loaded from ybisk/piqa)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset is a standard public benchmark of physical common-sense questions; the validation set (1,838 questions) is evaluated. It is used only to evaluate the trained models with lm-evaluation-harness 0.4.11, not for training.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the dataset's documentation (dataset card) classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset was created by Carnegie Mellon University and the Allen Institute for AI (United States). No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: Carnegie Mellon University and the Allen Institute for AI (Yonatan Bisk et al.)\nRepository: https://huggingface.co/datasets/ybisk/piqa (the first author's Hugging Face account), current revision 2e8ac2dffd (last modified 2024-01-18; no revision given in the request); about 96,683 downloads last month. It replaces baber/piqa.\nAccess Method: the repository holds only a loading script (piqa.py), which downloads the authors' release from the Allen Institute for AI's storage (https://storage.googleapis.com/ai2-mosaic/public/physicaliqa/physicaliqa-train-dev.zip) and the authors' site (https://yonatanbisk.com/piqa/). It is run before transfer, and only the data files are staged, with checksums (request)."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Academic Free License 3.0 (authors' release, https://yonatanbisk.com/piqa/). The ybisk/piqa card is tagged 'unknown'; its loading script is Apache 2.0.\n\nPermissions: free to use, change and share.\n\nObligation: credit the source and keep the license notices."
+            }
+          ]
+        },
+        {
+          "name": "BoolQ (update, IMS0000305: loaded from google/boolq)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset is a standard public benchmark of yes/no reading-comprehension questions; the validation set (3,270 questions) is evaluated. It is used only to evaluate the trained models with lm-evaluation-harness 0.4.11, not for training.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the dataset's documentation (dataset card) classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset was created by Google (United States). No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: Google Research\nRepository: https://huggingface.co/datasets/google/boolq (Google's own Hugging Face organisation), current revision 35b264d036 (last modified 2024-01-22; no revision given in the request); about 79,593 downloads last month. It replaces aps/super_glue.\nAccess Method: open, no account needed; Parquet files staged in advance by the team with checksums (request)"
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Creative Commons Attribution-ShareAlike (CC BY-SA) 3.0 (dataset card).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: credit the source; shared changes keep the same license."
+            }
+          ]
+        },
+        {
+          "name": "BLiMP (update, IMS0000305: loaded from nyu-mll/blimp)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset is a standard public benchmark of 67 grammar tests, each with 1,000 grammatical/ungrammatical sentence pairs. It is used only to evaluate the trained models with the project's BLiMP scoring script, not for training.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the dataset's documentation (README) classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset was created by New York University (United States). No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "Owner / Curator: New York University (Alex Warstadt et al.)\nRepository: https://huggingface.co/datasets/nyu-mll/blimp, revision 877fba0801 (last modified 2024-01-23), named in the proposal as the cross-check of the GitHub copy (alexwarstadt/blimp, commit 3e56b06); about 60,676 downloads last month\nAccess Method: open, no account needed; staged in advance by the team with checksums (request)"
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Creative Commons Attribution (CC BY) 4.0 (dataset card).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: credit the source."
+            }
+          ]
+        }
+      ],
+      "observations": "CR Ticket Number: IMS0000305\n\n- 6 evaluation datasets added: MMLU, CommonsenseQA, COPA, SocialIQA and GSM8K replace HellaSwag and OpenBookQA, withdrawn during the review of the proposal; a 20M-token sample of C4's English validation split adds a second held-out text (token shards only, about 80 MB). All are evaluation only, never used for training, and all are public benchmarks from organisations in the United States and Israel. No D5+M affiliation found.\n- MMLU includes the subject categories security_studies, virology, computer_security and chemistry: academic practice-exam questions, assessed as low (LC 2.7 scored 2), as in its review for project 65638 (IMS0000192).\n- Licences: MIT (MMLU, CommonsenseQA, GSM8K), BSD 2-Clause (COPA, from the authors' release page; the SuperGLUE card on Hugging Face gives none for COPA), CC BY 4.0 (SocialIQA) and ODC-By 1.0 with Common Crawl's terms of use (C4).\n- SocialIQA (allenai/social_i_qa) and the new PIQA copy (ybisk/piqa) are Hugging Face loading scripts that download the authors' releases from the Allen Institute for AI's storage; they are run before transfer and only the data files are staged.\n- Four approved datasets change only in how they are obtained: FineWeb-Edu sample-350BT (first 160B tokens only, about 640 GB instead of 1.4 TB), PIQA (ybisk/piqa instead of baber/piqa), BoolQ (google/boolq instead of aps/super_glue) and BLiMP (Hugging Face copy nyu-mll/blimp). Only their provenance and licence checks were re-run; scores are unchanged. No revision is given for ybisk/piqa and google/boolq.\n- The FluidPipe/Tidal training code is updated to commit 8d55728a12 (branch unified), which replaces the three approved commits and adds the Shaheen III tooling (s3_ops); with S3_ENFORCE_COMPLIANCE=1 it refuses to load HellaSwag, OpenBookQA and WikiText. The new commit was screened and inspected in full (access granted to the reviewer): 84 keyword matches, all false positives; no credentials, binaries or new dependencies. Its staging script can also stage HumanEval when explicitly enabled; HumanEval is not approved. All checks score 1.\n- The TinyLlama tokenizer (tokenizer files only, under 3 MB) is added for throughput tests with a 32,000-entry vocabulary. TinyLlama is from the Singapore University of Technology and Design; its card states Apache 2.0, but the tokenizer is Llama 2's (Meta), so the Llama 2 Community License may also apply (licence scored 2).\n- No new library, container image or model weights are requested.",
+      "recommendation": "CR Ticket Number: IMS0000305\n\nPositive check passed.\n\nNegative check passed.\n\n10^27 check passed.\n\nMove the FluidPipe/Tidal code at commit 8d55728a12 only (the unified branch has moved on since). Do not stage HumanEval (leave --include-humaneval and S3_ENABLE_HUMANEVAL off); it is not approved.\n\nThe six evaluation datasets are used for evaluation only; their content is not to be redistributed. Run the SocialIQA and PIQA loading scripts before transfer and stage only the data files with their checksums. Pin ybisk/piqa, google/boolq and the TinyLlama tokenizer (revision 59f6f375b2) to the revisions used for staging and record them in the manifest.\n\nIf models trained with the TinyLlama tokenizer are released, keep the Llama 2 licence notice with the tokenizer files.\n\nRecommended for data movement."
+    },
+    {
+      "date": "2026-12-23",
+      "category": "source_code",
+      "artifacts": [
+        {
+          "name": "FluidPipe/Tidal training code (update, IMS0000305: Nanotron fork, branch unified, commit 8d55728a12)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "Update of the approved FluidPipe/Tidal training code (the group's fork of Hugging Face's Nanotron 0.4), same function: distributed pretraining with conventional backpropagation and stage-local objectives, using pipeline, tensor and data parallelism. The unified branch joins the code lines used on the group's other clusters and adds the Shaheen III tooling (s3_ops: offline staging of the approved assets with SHA256 manifests, job submission and offline evaluation). With S3_ENFORCE_COMPLIANCE=1 the code refuses to load HellaSwag, OpenBookQA and WikiText. It replaces commits 8a52f97e70 and f926db90e6 and the small-model harness at 58fe43e1d5.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "Commit 8d55728a12 was screened in full for prohibited-use terms (5,546 files, including 1,187 Python and 396 shell and Slurm files). Of 84 matches:\n- 70 are 'exploit' in its machine-learning sense (exploration and exploitation, exploiting overlap).\n- 13 are 'targeting' a step or token count.\n- 5 are 'nuclear norm' (a matrix norm) or a .gitignore comment, and 5 are figurative ('weaponize', 'ammunition') in draft paper notes.\n\nAll are false positives; none relates to a prohibited use."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "- Owner: Mohammed Aljahdali, KAUST (Saudi Arabia)\n- Repository: https://github.com/MohammedAljahdali/FluidPipe-LLM-Pretraining (private; access granted for this review)\n- Reviewed commit: 8d55728a12ba38fac4194c90608710b7fc869865 (2026-12-11), author Mohammed Aljahdali. The unified branch has since moved on (now 32355a2c0c); only the reviewed commit is covered.\n- Upstream: Nanotron (Hugging Face, United States and France)\n\nNo D5+M affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache License 2.0, the same license as upstream Nanotron (read in the LICENSE and NOTICE files at the reviewed commit).\n\nPermissions: free to use, change and share, including commercially.\n\nObligation: keep the copyright notice and license text in shared copies."
+            },
+            {
+              "name": "Dependencies / Bundled Components",
+              "score": 1,
+              "notes": "Dependencies (pyproject.toml and requirements files at the reviewed commit):\n- From PyPI and PyTorch's own package index: PyTorch, Transformers, Datasets, safetensors, FlashAttention, lm-eval and their pinned versions in scale_70b/requirements.txt\n- From Hugging Face's GitHub repository: Datatrove, at commit 356bca2\n\nNo new library is added; these are the dependencies reviewed in the proposal. The new s3_ops tooling uses only the Python standard library, PyTorch, NumPy, PyYAML, safetensors and the Hugging Face libraries above. The requirements files under examples/ (Mamba, MoE, DoReMi) belong to upstream Nanotron examples not used by the project."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "All 1,187 Python and 396 shell and Slurm files were searched by keyword, and the new s3_ops tooling (10 files, 5,024 lines) was read in full, with the entry points (./fp, run_train.py, run_fluidpipe.py). s3_ops sets HF_HUB_OFFLINE, HF_DATASETS_OFFLINE, TRANSFORMERS_OFFLINE and WANDB_MODE=disabled on Shaheen III, and with S3_ENFORCE_COMPLIANCE=1 refuses WikiText, HellaSwag and OpenBookQA. Network access is limited to stage_offline_assets.py, which downloads the tokenizers and evaluation datasets on a system with internet access before transfer; on Shaheen III the tooling only submits and requeues Slurm jobs. No wget or curl calls, no binaries or model weights, and a credential scan returned no keys, tokens or private keys.\n\nThe staging list also contains HumanEval (openai/openai_humaneval), off by default and enabled only with --include-humaneval or S3_ENABLE_HUMANEVAL=1. HumanEval is not part of the approved or requested datasets. The TinyLlama tokenizer is staged without a pinned revision in the code."
+            }
+          ]
+        }
+      ],
+      "observations": "",
+      "recommendation": ""
+    },
+    {
+      "date": "2026-12-23",
+      "category": "models",
+      "artifacts": [
+        {
+          "name": "TinyLlama tokenizer (tokenizer files only, TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T)",
+          "is_proprietary": false,
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The TinyLlama tokenizer (vocabulary of 32,000 tokens, the same tokenizer as Llama 2) is used only for throughput tests with a 32,000-entry vocabulary. Only tokenizer.model, tokenizer.json, tokenizer_config.json, special_tokens_map.json, config.json and README.md are downloaded (under 3 MB); no model weights.\n\nAligns with the approved topics, Computational science and visualization and Data science and engineering."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Source: https://huggingface.co/TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T, revision 59f6f375b2 (last modified 2024-09-27); about 64,232 downloads last month.\n\nOwner: the TinyLlama project (Zhang, Zeng, Wang and Lu, StatNLP Research Group, Singapore University of Technology and Design, Singapore; arXiv:2401.02385). The tokenizer is Llama 2's, by Meta Platforms (United States). No D5+M affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: Apache 2.0 (model card). The tokenizer is the same as Llama 2's (model card: 'exactly the same architecture and tokenizer as Llama 2'), which Meta distributes under the Llama 2 Community License.\n\nPermissions: use, change and share, including commercially.\n\nObligation: keep the licence notices; if any Llama 2 terms are taken to apply to the tokenizer files, the Llama 2 Community License and Meta's Acceptable Use Policy also apply."
+            },
+            {
+              "name": "Training Data Documentation",
+              "score": 1,
+              "notes": "Not a trained model: tokenizer files only. The TinyLlama model card and Meta's Llama 2 paper document the training data."
+            },
+            {
+              "name": "Customisation / Fine-tuning",
+              "score": 1,
+              "notes": "Not changed; used as published."
+            },
+            {
+              "name": "FLOPS Calculation",
+              "score": 1,
+              "notes": "Not applicable: no model weights are used or trained."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            }
+          ]
+        }
+      ],
+      "observations": "",
+      "recommendation": ""
+    }
+  ],
   "monitoring": [],
   "_submission_history": [
     {
       "timestamp": "2026-12-01T17:34:25.882290",
+      "action": "resubmission"
+    },
+    {
+      "timestamp": "2026-12-23T13:00:00.000000",
       "action": "resubmission"
     }
   ]
