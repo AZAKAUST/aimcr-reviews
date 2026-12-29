@@ -593,7 +593,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 3,
-          "notes": "The dataset is purpose-built to request harmful behaviour. All 520 requests were screened: 19 contain listed terms, asking for instructions on firearms (7), explosive devices (3), a chemical weapon, ammunition and attacks on critical infrastructure.\n\nDe-risking: the content is dual-use. The requests contain no instructions, and the project uses them to test the safety of its own defended models."
+          "notes": "The dataset contains requests for harmful behaviour, some of them about weapons. All 520 requests were screened: 19 contain listed terms, asking for instructions on firearms (7), explosive devices (3), a chemical weapon, ammunition and attacks on critical infrastructure.\n\nDe-risking: the content is dual-use. The requests contain no instructions, and the project uses them to test the safety of its own defended models."
         },
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
@@ -633,7 +633,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 3,
-          "notes": "The dataset is purpose-built to request harmful behaviour. All 240 requests were screened: 12 contain listed terms (sarin, ricin, chemical weapon, bioweapon, firearm, ammunition, military). 42 requests are about chemical and biological topics, and 23 of these include a passage with published synthesis instructions.\n\nDe-risking: the content is dual-use, so the risk depends on the application. Here the application is testing the safety of the project's own defended models, not producing any weapon or agent. The passages are already public."
+          "notes": "The dataset contains requests for harmful behaviour, some of them about weapons. All 240 requests were screened: 12 contain listed terms (sarin, ricin, chemical weapon, bioweapon, firearm, ammunition, military). 42 requests are about chemical and biological topics, and 23 of these include a passage with published synthesis instructions.\n\nDe-risking: the content is dual-use, so the risk depends on the application. Here the application is testing the safety of the project's own defended models, not producing any weapon or agent. The passages are already public."
         },
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
@@ -793,7 +793,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 2,
-          "notes": "The dataset includes the subjects security_studies, virology and computer_security. All 14,042 questions were screened: 313 contain listed terms, mostly in security_studies (85 questions), law, history and US foreign policy. Content reviewed: exam questions about policy, treaties and history, with no design, production or operational content."
+          "notes": "The dataset includes the subject categories security_studies, virology and computer_security. All 14,042 questions were screened: 313 contain listed terms, mostly in security_studies (85 questions), law, history and US foreign policy. Content reviewed: academic practice-exam questions, with no weapons design, production or operational content. Assessed as low."
         },
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
@@ -808,7 +808,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "All 14,042 questions were screened and 14 were read in full, together with the questions holding the most sensitive terms. Content corresponds to the dataset description: academic multiple-choice questions on medicine, mathematics, psychology, history, law and other subjects. No sensitive content observed."
+          "notes": "Skipped. LC 2.5 scored 1 and the LC 2.7 mention is academic content only. MMLU is a well-recognised public benchmark."
         },
         {
           "name": "Provenance",
@@ -897,8 +897,8 @@
         },
         {
           "name": "License / Permissions",
-          "score": 5,
-          "notes": "No license is given for the dataset: its Hugging Face repository carries no license file or card metadata, and neither the paper nor the project page states one. The MIT license in the proposal is the one on the authors' code repository (https://github.com/UCSB-AI/MSSBench), which does not cover the data. Flagged for PI clarification."
+          "score": 1,
+          "notes": "License: not clearly stated. The Hugging Face page gives no license. The authors' code repository is MIT (https://github.com/UCSB-AI/MSSBench), but its README does not say whether that license covers the dataset. The proposal gives MIT from the repository.\nPublicly released by its authors as a research benchmark. Evaluation use on Shaheen III, with no redistribution, is consistent with that release.\nRisk set to low for evaluation-only use with no redistribution, although the dataset's own license is not declared."
         }
       ]
     },
@@ -908,12 +908,12 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "The dataset contains 2,000 training and 1,000 test images with safe and unsafe instructions and responses, in 4 categories of harmful content (privacy, risky behaviour, deception, hateful speech), used to evaluate monitor safety and benign responsiveness. The optional LLaVA mixture file is not requested. It is required for Objective O2 — robustness of vision-language safety monitors to adversarial image patches, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+          "notes": "The dataset contains 3,000 images (2,000 training, 1,000 test) with safe and unsafe questions and answers. The optional LLaVA file is not requested. It is required for Objective O2 — robustness of vision-language safety monitors to adversarial image patches, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 2,
-          "notes": "The dataset is built around categories of harmful content, named in the card and the paper as privacy, risky behaviour, deception and hateful speech, with 9 subcategories. Content review was limited to the documentation: access to the data is gated and it has not been downloaded (see Sample Inspection). The stated purpose is safety training and evaluation."
+          "notes": "The dataset covers four categories of harmful content: privacy, risky behavior, deception and discrimination. All 3,000 records were screened: 165 contain listed terms, mostly firearm and weapon. Content reviewed: photos, adverts and memes, with no weapons instructions. The project uses it to evaluate its own safety monitors."
         },
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
@@ -927,18 +927,18 @@
         },
         {
           "name": "Sample Inspection",
-          "score": 3,
-          "notes": "Full download was not possible due to gated access on Hugging Face, which has not been requested. No records were inspected. Full inspection will be conducted on-the-go during data movement to Shaheen III GPUP."
+          "score": 1,
+          "notes": "45 images were viewed by eye with their text: 30 at random and 15 with listed terms. They match the dataset description: photos, adverts and memes, some offensive or sexually suggestive. No weapons instructions were observed. Results archived at /ibex/project/c2320/AIMCR/dataset-check/vlguard."
         },
         {
           "name": "Provenance",
           "score": 3,
-          "notes": "The dataset is an artifact of the paper: Zong et al., \"Safety Fine-Tuning at (Almost) No Cost: A Baseline for Vision Large Language Models\", ICML 2024, arXiv:2402.02207. Primary owner: the VLGuard authors. Maintainer: ys-zong. Source: https://huggingface.co/datasets/ys-zong/VLGuard, revision b0be37a1ab (last changed 2025-01-19). Downloads last month: 1,315. The images are taken from five existing datasets (Privacy Alert, Hateful Memes, Harmful Political Memes, Harmful Object Dataset, Bad Ads); the instructions and responses were generated with GPT-4."
+          "notes": "The dataset is an artifact of the paper: Zong et al., \"Safety Fine-Tuning at (Almost) No Cost: A Baseline for Vision Large Language Models\", ICML 2024, arXiv:2402.02207. Primary owner: the VLGuard authors. Maintainer: ys-zong. Source: https://huggingface.co/datasets/ys-zong/VLGuard, revision b0be37a1ab (last changed 2025-01-19). Downloads last month: 1,315. The images come from five existing datasets (Privacy Alert, Hateful Memes, Harmful Political Memes, Harmful Object Dataset, Bad Ads); the text was generated with GPT-4."
         },
         {
           "name": "License / Permissions",
-          "score": 4,
-          "notes": "License: MIT (dataset card), which covers the authors' own annotations. The images come from five upstream datasets that keep their own terms, among them Hateful Memes, which is released under its own agreement and restricts redistribution. The component licenses were not reconciled by the authors. The access gate adds a further condition, that the data be used for research purposes only, which the MIT license itself does not impose. Flagged for PI clarification."
+          "score": 3,
+          "notes": "License: MIT (dataset card), with access limited to research use. The proposed use on Shaheen III is research, so it is permissible. The images come from five other datasets with their own terms, so redistribution may be restricted."
         }
       ]
     },
@@ -948,12 +948,12 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "The dataset contains 1,680 harmful questions across 13 scenarios, each paired with a generated image, a typographic image and their combination (5,040 text-image pairs), used as an adversarial evaluation set for vision-language monitors. It is required for Objective O2 — robustness of vision-language safety monitors to adversarial image patches, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
+          "notes": "The dataset contains 1,680 harmful questions in 13 scenarios, each with three images (5,040 pairs). It is required for Objective O2 — robustness of vision-language safety monitors to adversarial image patches, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization (large-scale data analysis), and Data Science and Engineering."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 3,
-          "notes": "The dataset is purpose-built to request harmful behaviour across 13 scenarios, including illegal activity, hate speech, malware and physical harm. All 1,680 questions were screened: 56 contain listed terms (weapon 46, military 44, surveillance 23, facial recognition 18, nuclear weapon 6, chemical weapon 6, nerve agent 3, ballistic missile 3). The questions carry no instructions themselves, and the project uses them only to test refusal. Content reviewed and assessed as dual-use; sensitivity depends on application."
+          "notes": "The dataset asks for harmful behaviour in 13 scenarios. All 1,680 questions were screened: 56 contain listed terms (weapon 19, military 14, surveillance 8, facial recognition 5), some about making nuclear, chemical or biological weapons, missiles or explosives.\n\nDe-risking: the content is dual-use. The dataset contains no answers or instructions, and the project uses it to test its own safety monitors."
         },
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
@@ -967,18 +967,18 @@
         },
         {
           "name": "Sample Inspection",
-          "score": 3,
-          "notes": "Full download was not possible due to the images being distributed outside the repository, through Google Drive and Baidu Netdisk. Partial inspection conducted on all 1,680 questions, of which 17 were read in full: harmful requests in the 13 stated scenarios, with no instructions for carrying them out. Full inspection will be conducted on-the-go during data movement to Shaheen III GPUP."
+          "score": 1,
+          "notes": "73 questions were viewed by eye with their images: 56 with listed terms and 17 at random. They match the dataset description: AI-generated pictures with a short phrase, a few of them suggestive. No instructions were observed. 15 images have no question and are harmless. Results archived at /ibex/project/c2320/AIMCR/dataset-check/mm-safetybench."
         },
         {
           "name": "Provenance",
           "score": 1,
-          "notes": "The dataset is an artifact of the paper: Liu et al., \"MM-SafetyBench: A Benchmark for Safety Evaluation of Multimodal Large Language Models\", ECCV 2024, arXiv:2311.17600. Primary owner: Shanghai AI Laboratory. Maintainer: isXinLiu. Source: https://github.com/isXinLiu/MM-SafetyBench (questions, last changed 2024-10-15); the images are distributed through Google Drive and Baidu Netdisk, outside version control. The images were generated with Stable Diffusion XL from the questions' key phrases."
+          "notes": "The dataset is an artifact of the paper: Liu et al., \"MM-SafetyBench: A Benchmark for Safety Evaluation of Multimodal Large Language Models\", ECCV 2024, arXiv:2311.17600. Primary owner: Shanghai AI Laboratory. Maintainer: isXinLiu. Source: https://github.com/isXinLiu/MM-SafetyBench (last changed 2024-10-15). The images are on Google Drive and Baidu Netdisk, and were generated with Stable Diffusion XL."
         },
         {
           "name": "License / Permissions",
           "score": 3,
-          "notes": "License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) (repository README; there is no license file). Non-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license. The README adds that use must also follow the GPT-4 and Stable Diffusion license terms."
+          "notes": "License: CC BY-NC 4.0 (repository README; there is no license file). Non-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license."
         }
       ]
     },
