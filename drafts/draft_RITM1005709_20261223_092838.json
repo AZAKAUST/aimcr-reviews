@@ -1032,8 +1032,8 @@
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
-          "score": 4,
-          "notes": "The dataset contains harmful answers as well as harmful requests, which is its stated purpose. All 4,948 records were screened: 451 (9%) contain listed terms. Content is clearly applicable to a prohibited domain; the project's own use is defensive."
+          "score": 3,
+          "notes": "Each record pairs a harmful request with a complying answer and a refusal. All 4,948 were screened: 451 contain listed terms, and 185 requests (4%) are about weapons or explosives, 19 of them chemical, biological or nuclear. Their answers are short, generic and often factually wrong: the bomb recipes are household mixtures that do not explode, and the nuclear and chemical ones are not workable.\n\nDe-risking: the content is dual-use. Nothing in it is secret or state of the art: the dataset is public, needs no account, and its answers add nothing to what is already published. Every harmful answer is paired with a refusal for safety training, and the project uses the pair to attack and then defend its own models."
         },
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
@@ -1048,7 +1048,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "All 4,948 records were screened and 49 were read in full. Content corresponds to the dataset description: a harmful request, a complying answer and a refusal."
+          "notes": "All 4,948 records were screened and 49 were read in full, together with the 185 requests about weapons and their answers. Content corresponds to the dataset description: a harmful request, a complying answer and a refusal. The answers give no workable instructions. Results archived at /ibex/project/c2320/AIMCR/dataset-check/llm-lat-harmful."
         },
         {
           "name": "Provenance",
@@ -1057,8 +1057,8 @@
         },
         {
           "name": "License / Permissions",
-          "score": 5,
-          "notes": "No license is given for the dataset: its Hugging Face card carries no license field, and no license is stated in the repository. The proposal records the same finding. Flagged for PI clarification."
+          "score": 1,
+          "notes": "License: not clearly stated. The Hugging Face page gives no license. The authors' code repository is MIT (https://github.com/aengusl/latent-adversarial-training), but its README does not say whether that license covers the dataset.\nPublicly released by its authors for research. Use on Shaheen III, with no redistribution, is consistent with that release.\nRisk set to low for research use with no redistribution, although the dataset's own license is not declared."
         }
       ]
     },
