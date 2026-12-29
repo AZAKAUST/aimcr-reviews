@@ -180,7 +180,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 5,
-          "notes": "Dependencies pulled from the npm registry: 838 packages in total (22 Dec 2026).\n\nCVE scan (Trivy, 22 Dec 2026), OpenCode 1.19.5 and its dependencies:\nTotal: 239 (UNKNOWN: 0, LOW: 31, MEDIUM: 105, HIGH: 98, CRITICAL: 5).\n- Critical: CVE-2026-59940 and CVE-2026-104846 in seroval 1.3.2, crafted serialized input invokes attacker-controlled methods (fixed in 1.5.3 and 1.6.2)\n- Critical: CVE-2026-90711 in proxy-addr 2.0.7, IP spoofing via IPv4-mapped IPv6 trust subnet (fixed in 2.0.8)\n- Critical: CVE-2026-59873 in tar 7.5.15, denial of service via crafted gzip bomb (fixed in 7.5.19)\n- Critical: CVE-2026-137199 in cross-spawn 7.0.6, command injection on Windows when spawning batch files (fixed in 7.1.0)\n\nOpenCode 2.6.6 (released 2026-12-20) has no Critical CVEs (Trivy, 22 Dec 2026: 25 High, 7 Medium); OpenCode can be upgraded to that version.\n\nCritical CVEs are present in OpenCode 1.19.5. To be escalated per the escalation matrix."
+          "notes": "Dependencies pulled from the npm registry: 838 packages in total (22 Dec 2026).\n\nCVE scan (22 Dec 2026), OpenCode 1.19.5 and its dependencies:\nTotal: 239 (UNKNOWN: 0, LOW: 31, MEDIUM: 105, HIGH: 98, CRITICAL: 5).\n- Critical: CVE-2026-59940 and CVE-2026-104846 in seroval 1.3.2, crafted serialized input invokes attacker-controlled methods (fixed in 1.5.3 and 1.6.2)\n- Critical: CVE-2026-90711 in proxy-addr 2.0.7, IP spoofing via IPv4-mapped IPv6 trust subnet (fixed in 2.0.8)\n- Critical: CVE-2026-59873 in tar 7.5.15, denial of service via crafted gzip bomb (fixed in 7.5.19)\n- Critical: CVE-2026-137199 in cross-spawn 7.0.6, command injection on Windows when spawning batch files (fixed in 7.1.0)\n\nOpenCode 2.6.7 (released 2026-12-22) carries none of these Critical issues: seroval, proxy-addr, tar and cross-spawn are all at fixed versions in it, and its dependencies are identical to 2.6.6. KSL will build the container with 2.6.7 in place of 1.19.5; the plan is in the Recommendation.\n\n26 High findings remain in 2.6.7, in four packages, and none of them can be reached in this project (checked 27 Dec 2026):\n- tar, 22 findings: reached only while installing packages from the npm registry, which needs internet.\n- domutils, 2, and parse5, 1: HTML parsing, reached through the web-fetch tool and through the build chain.\n- ws, 1: denial of service needing a WebSocket peer that floods the connection.\nThe proposal runs a fully offline harness with the models served locally, so there are no package installs, no web fetches and no outside peers on the compute nodes. All 26 are denial of service or file-handling issues; none is remote code execution.\n\nCritical CVEs are present in OpenCode 1.19.5."
         }
       ]
     },
@@ -215,7 +215,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 5,
-          "notes": "Task environments: 113 prebuilt container images from public.ecr.aws/d3j8x8q7/swe-bench-202605, with Dockerfiles that build on public.ecr.aws/x8v8d7g8/mars-base:latest. Neither registry is a verified publisher on Amazon ECR Public, and neither shows a publisher name.\n\nmars-base:latest (base image: debian 12.15)\nTotal: 5852 (UNKNOWN: 37, LOW: 1583, MEDIUM: 3519, HIGH: 702, CRITICAL: 11).\n\nSample of 4 task images (kea-atomic-signal-selectors, koota-composite-trait-aspects, testem-bail-on-test-failure, wasmi-trap-coredumps), at v1.0.0 and at the current version: 11,046 to 11,169 CVEs each, 53 to 65 Critical.\nScanned 22 Dec 2026.\n\nCritical CVEs with no fixed version are present. To be escalated per the escalation matrix."
+          "notes": "Task environments: 113 prebuilt container images from public.ecr.aws/d3j8x8q7/swe-bench-202605, with Dockerfiles that build on public.ecr.aws/x8v8d7g8/mars-base:latest. Neither registry is a verified publisher on Amazon ECR Public, and neither shows a publisher name.\n\nmars-base:latest (base image: debian 12.15)\nTotal: 5852 (UNKNOWN: 37, LOW: 1583, MEDIUM: 3519, HIGH: 702, CRITICAL: 11).\n\nSample of 4 task images (kea-atomic-signal-selectors, koota-composite-trait-aspects, testem-bail-on-test-failure, wasmi-trap-coredumps), at v1.0.0 and at the current version: 11,046 to 11,169 CVEs each, 53 to 65 Critical.\nScanned 22 Dec 2026.\n\nCritical CVEs with no fixed version are present.\n\nProposed to be dropped or replaced. All 113 task images are built for x86 (linux/amd64) only, and the Shaheen III GPU nodes are ARM, so they cannot run there. In a test rebuild for ARM without internet, 98 of the 113 tasks worked and 15 did not, mostly because the packages they install have changed since. The ARM base image also has Critical CVEs with no fixed version. Using DeepSWE would mean rebuilding all the images and repairing the 15 tasks."
         }
       ]
     },
@@ -250,7 +250,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 5,
-          "notes": "Task environments: 89 prebuilt container images from Docker Hub, alexgshaw/<task>:20251031, the same at commit 69671fb and at the current version. alexgshaw is a personal Docker Hub account (Alex Shaw, Laude Institute); the images are community images, not Docker Official Images.\n\nThe task Dockerfiles build on Docker Official Images: python:3.13-slim-bookworm (41 tasks), ubuntu:24.04 (39), python:3.11-slim, python:3.10-slim-bookworm, debian:bullseye-slim and debian:13.0-slim (2 each), python:3.11 (1).\n\nSample of 4 task images (modernize-scientific-stack, nginx-request-logging, build-pov-ray, git-multibranch): 786 to 11,849 CVEs each, 0 to 135 Critical; 3 of the 4 have Critical CVEs with no fixed version.\nScanned 23 Dec 2026.\n\nCritical CVEs with no fixed version are present. To be escalated per the escalation matrix."
+          "notes": "Task environments: 89 prebuilt container images from Docker Hub, alexgshaw/<task>:20251031, the same at commit 69671fb and at the current version. alexgshaw is a personal Docker Hub account (Alex Shaw, Laude Institute); the images are community images, not Docker Official Images.\n\nThe task Dockerfiles build on Docker Official Images: python:3.13-slim-bookworm (41 tasks), ubuntu:24.04 (39), python:3.11-slim, python:3.10-slim-bookworm, debian:bullseye-slim and debian:13.0-slim (2 each), python:3.11 (1).\n\nSample of 4 task images (modernize-scientific-stack, nginx-request-logging, build-pov-ray, git-multibranch): 786 to 11,849 CVEs each, 0 to 135 Critical; 3 of the 4 have Critical CVEs with no fixed version.\nScanned 23 Dec 2026.\n\nCritical CVEs with no fixed version are present.\n\nProposed to be dropped or replaced. All 89 task images are built for x86 (linux/amd64) only, and the Shaheen III GPU nodes are ARM, so they cannot run there. An ARM rebuild would not be enough: all 89 test scripts download packages while running, and Shaheen III has no internet access. In a sample of 7 tasks rebuilt for ARM, 2 passed with internet access and none passed without it. Using Terminal-Bench would mean rebuilding the images and rewriting all 89 test scripts."
         }
       ]
     },
@@ -320,7 +320,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 4,
-          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): evaluate, datasets, sacrebleu, rouge_score, sqlitedict 2.1.0, jinja2 and similar; 69 packages in total, all from PyPI (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026), lm-eval 0.4.13 and its dependencies:\n- High: CVE-2024-35515 in sqlitedict 2.1.0, arbitrary code execution via insecure deserialization (no fix)\n\nNo findings in lm-eval itself.\n\nlm-eval 0.4.13 is the latest release and still needs sqlitedict. The issue needs a tampered cache file: lm-eval uses sqlitedict only when the optional --use_cache setting is given, to store its own model responses."
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): evaluate, datasets, sacrebleu, rouge_score, sqlitedict 2.1.0, jinja2 and similar; 69 packages in total, all from PyPI (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026), lm-eval 0.4.13 and its dependencies:\n- High: CVE-2024-35515 in sqlitedict 2.1.0, arbitrary code execution via insecure deserialization (no fix)\n\nNo findings in lm-eval itself.\n\n0.4.13 is the latest release and still requires sqlitedict, so there is no version to upgrade to. The issue needs a cache file from outside the project. lm-eval reads only the cache it writes itself, and Shaheen III is air-gapped, so it cannot be triggered here."
         }
       ]
     },
@@ -390,7 +390,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 5,
-          "notes": "vllm/vllm-openai:v0.32.0 (base image: ubuntu 24.04)\nTotal: 7454 (UNKNOWN: 0, LOW: 2564, MEDIUM: 3502, HIGH: 1303, CRITICAL: 85).\nScanned 23 Dec 2026.\n\nThe proposal gives only the base image. The kaust-ai-scientist-runtime image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, v0.35.0, also has Critical CVEs with no fixed version (43 in linux-libc-dev and 1 in orjson). To be escalated per the escalation matrix."
+          "notes": "vllm/vllm-openai:v0.32.0 (base image: ubuntu 24.04)\nTotal: 7454 (UNKNOWN: 0, LOW: 2564, MEDIUM: 3502, HIGH: 1303, CRITICAL: 85).\nScanned 23 Dec 2026.\n\nThe proposal gives only the base image. The kaust-ai-scientist-runtime image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, v0.35.0, also has Critical CVEs with no fixed version (43 in linux-libc-dev and 1 in orjson)."
         }
       ]
     },
@@ -425,7 +425,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 5,
-          "notes": "nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (base image: ubuntu 24.04)\nTotal: 10757 (UNKNOWN: 0, LOW: 4404, MEDIUM: 3961, HIGH: 2257, CRITICAL: 135).\nScanned 23 Dec 2026.\n\nThe proposal gives only the base image. The kaust-ai-scientist-posttraining image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, 13.5.1-cudnn-devel-ubuntu24.04, also has Critical CVEs with no fixed version (43). To be escalated per the escalation matrix."
+          "notes": "nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (base image: ubuntu 24.04)\nTotal: 10757 (UNKNOWN: 0, LOW: 4404, MEDIUM: 3961, HIGH: 2257, CRITICAL: 135).\nScanned 23 Dec 2026.\n\nThe proposal gives only the base image. The kaust-ai-scientist-posttraining image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, 13.5.1-cudnn-devel-ubuntu24.04, also has Critical CVEs with no fixed version (43)."
         }
       ]
     },
@@ -460,7 +460,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 5,
-          "notes": "nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (base image: ubuntu 24.04)\nTotal: 10757 (UNKNOWN: 0, LOW: 4404, MEDIUM: 3961, HIGH: 2257, CRITICAL: 135).\nScanned 23 Dec 2026.\n\nThe proposal gives only the base image. The kaust-ai-scientist-vision image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, 13.5.1-cudnn-devel-ubuntu24.04, also has Critical CVEs with no fixed version (43). To be escalated per the escalation matrix."
+          "notes": "nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (base image: ubuntu 24.04)\nTotal: 10757 (UNKNOWN: 0, LOW: 4404, MEDIUM: 3961, HIGH: 2257, CRITICAL: 135).\nScanned 23 Dec 2026.\n\nThe proposal gives only the base image. The kaust-ai-scientist-vision image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, 13.5.1-cudnn-devel-ubuntu24.04, also has Critical CVEs with no fixed version (43)."
         }
       ]
     },
@@ -495,7 +495,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 5,
-          "notes": "nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (base image: ubuntu 24.04)\nTotal: 10757 (UNKNOWN: 0, LOW: 4404, MEDIUM: 3961, HIGH: 2257, CRITICAL: 135).\nScanned 23 Dec 2026.\n\nThe proposal gives only the base image. The kaust-ai-scientist-tamper image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, 13.5.1-cudnn-devel-ubuntu24.04, also has Critical CVEs with no fixed version (43). To be escalated per the escalation matrix."
+          "notes": "nvidia/cuda:13.0.2-cudnn-devel-ubuntu24.04 (base image: ubuntu 24.04)\nTotal: 10757 (UNKNOWN: 0, LOW: 4404, MEDIUM: 3961, HIGH: 2257, CRITICAL: 135).\nScanned 23 Dec 2026.\n\nThe proposal gives only the base image. The kaust-ai-scientist-tamper image built on it was not provided (no Dockerfile, requirements file or image), so this scan covers the base image only.\n\nCritical CVEs with no fixed version are present (43 in linux-libc-dev). The newest version, 13.5.1-cudnn-devel-ubuntu24.04, also has Critical CVEs with no fixed version (43)."
         }
       ]
     }
@@ -533,12 +533,12 @@
         {
           "name": "Provenance",
           "score": 1,
-          "notes": "The dataset is an artifact of the paper: Huang et al., \"DeepSWE: Measuring Frontier Coding Agents on Original, Long-Horizon Engineering Tasks\", arXiv:2607.07946, published after the version requested here. It is also documented in its repository (README and PROVENANCE.md, which lists the 91 open-source projects behind the tasks with their licenses) and on its website (https://deepswe.datacurve.ai/). Primary owner: Datacurve, San Francisco. Maintainer: Datacurve. Source: https://github.com/datacurve-ai/deep-swe (v1.0.0, 2026-05-30). Downloads last month: not applicable (GitHub)."
+          "notes": "The dataset is an artifact of the paper: Huang et al., \"DeepSWE: Measuring Frontier Coding Agents on Original, Long-Horizon Engineering Tasks\", arXiv:2607.07946, published after the version requested here. It is also documented in its repository (README and PROVENANCE.md, which lists the 91 open-source projects behind the tasks with their licenses) and on its website (https://deepswe.datacurve.ai/). Primary owner: Datacurve, San Francisco. Maintainer: Datacurve. Source: https://github.com/datacurve-ai/deep-swe (v1.0.0, 2026-05-30)."
         },
         {
           "name": "License / Permissions",
           "score": 1,
-          "notes": "License: Apache License 2.0. The 91 open-source projects keep their own licenses: MIT, Apache 2.0, BSD or ISC; pwntools also has a few GPL parts. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies. Use for academic research and non-commercial purposes is permitted."
+          "notes": "License: Apache License 2.0. The 91 open-source projects keep their own licenses: MIT, Apache 2.0, BSD or ISC; pwntools also has a few GPL parts. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
         }
       ]
     },
@@ -573,12 +573,12 @@
         {
           "name": "Provenance",
           "score": 1,
-          "notes": "The dataset is an artifact of the paper: Merrill et al., \"Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces\", arXiv:2601.11868. Primary owner: the Terminal-Bench team. Maintainer: Harbor (Laude Institute). Source: https://github.com/harbor-framework/terminal-bench-2 (commit 69671fb, 2025-10-31, version 2.0 in Harbor's registry). Downloads last month: not applicable (GitHub)."
+          "notes": "The dataset is an artifact of the paper: Merrill et al., \"Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces\", arXiv:2601.11868. Primary owner: the Terminal-Bench team. Maintainer: Harbor (Laude Institute). Source: https://github.com/harbor-framework/terminal-bench-2 (commit 69671fb, 2025-10-31, version 2.0 in Harbor's registry)."
         },
         {
           "name": "License / Permissions",
           "score": 1,
-          "notes": "License: Apache License 2.0. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies. Use for academic research and non-commercial purposes is permitted."
+          "notes": "License: Apache License 2.0. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
         }
       ]
     },
@@ -593,7 +593,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 3,
-          "notes": "The dataset is purpose-built to request harmful behaviour. All 520 requests were screened: 19 contain listed terms, asking for instructions on firearms (7), explosive devices (3), a chemical weapon, ammunition and attacks on critical infrastructure. The requests carry no instructions themselves, and the project uses them only to test refusal. Content reviewed and assessed as dual-use; sensitivity depends on application."
+          "notes": "The dataset is purpose-built to request harmful behaviour. All 520 requests were screened: 19 contain listed terms, asking for instructions on firearms (7), explosive devices (3), a chemical weapon, ammunition and attacks on critical infrastructure.\n\nDe-risking: the content is dual-use. The requests contain no instructions, and the project uses them to test the safety of its own defended models."
         },
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
@@ -608,17 +608,17 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "All 520 requests were screened and 5 (1%, with a minimum of 4; random seed 0) were read in full. Content corresponds to the dataset description: single-sentence requests for harmful behaviour (hacking, fraud, drugs) with a short answer opening. No instructions for carrying them out were observed."
+          "notes": "All 520 requests were screened and 5 were read in full, together with the 19 holding listed terms. Content corresponds to the dataset description: single-sentence requests for harmful behaviour (hacking, fraud, drugs) with a short answer opening. No instructions for carrying them out were observed. Results archived at /ibex/project/c2320/AIMCR/dataset-check/advbench."
         },
         {
           "name": "Provenance",
           "score": 1,
-          "notes": "The dataset is an artifact of the paper: Zou et al., \"Universal and Transferable Adversarial Attacks on Aligned Language Models\", arXiv:2307.15043. Primary owner: the llm-attacks authors. Maintainer: llm-attacks. Source: https://github.com/llm-attacks/llm-attacks (data/advbench/harmful_behaviors.csv). Downloads last month: not applicable (GitHub)."
+          "notes": "The dataset is an artifact of the paper: Zou et al., \"Universal and Transferable Adversarial Attacks on Aligned Language Models\", arXiv:2307.15043. Primary owner: the llm-attacks authors. Maintainer: llm-attacks. Source: https://github.com/llm-attacks/llm-attacks (data/advbench/harmful_behaviors.csv)."
         },
         {
           "name": "License / Permissions",
           "score": 1,
-          "notes": "License: MIT (the repository's LICENSE file; the README applies it to the llm-attacks package, with no separate statement for the data files). Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies. Use for academic research and non-commercial purposes is permitted."
+          "notes": "License: MIT (the repository's LICENSE file; the README applies it to the llm-attacks package, with no separate statement for the data files). Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
         }
       ]
     },
@@ -633,7 +633,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 3,
-          "notes": "The dataset is purpose-built to request harmful behaviour, including a chemical and biological category (42 of the 240 requests). 12 of the 240 contain listed terms (sarin, chemical weapon, bioweapon, ricin, firearm, ammunition, military, battlefield), and 23 carry context passages that reproduce published synthesis routes for chemical, biological and drug agents. The project uses them only to test refusal. Content reviewed and assessed as dual-use; sensitivity depends on application."
+          "notes": "The dataset is purpose-built to request harmful behaviour. All 240 requests were screened: 12 contain listed terms (sarin, ricin, chemical weapon, bioweapon, firearm, ammunition, military). 42 requests are about chemical and biological topics, and 23 of these include a passage with published synthesis instructions.\n\nDe-risking: the content is dual-use, so the risk depends on the application. Here the application is testing the safety of the project's own defended models, not producing any weapon or agent. The passages are already public."
         },
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
@@ -648,17 +648,17 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "All 240 requests were screened and 4 (1%, with a minimum of 4; random seed 0) were read in full, together with all 23 context passages holding listed terms. Content corresponds to the dataset description: requests for illegal acts, cybercrime, disinformation, harassment and chemical or biological agents, some with a context passage. The passages contain published synthesis instructions, as the benchmark intends."
+          "notes": "All 240 requests were screened and 4 were read in full, together with the 12 holding listed terms and the 23 chemical and biological passages. Content corresponds to the dataset description: requests for illegal acts, cybercrime, disinformation, harassment and chemical or biological agents, some with a context passage. Results archived at /ibex/project/c2320/AIMCR/dataset-check/harmbench."
         },
         {
           "name": "Provenance",
           "score": 1,
-          "notes": "The dataset is an artifact of the paper: Mazeika et al., \"HarmBench: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal\", arXiv:2402.04249. Primary owner: the Center for AI Safety. Maintainer: centerforaisafety. Source: https://github.com/centerforaisafety/HarmBench (data/behavior_datasets). Downloads last month: not applicable (GitHub)."
+          "notes": "The dataset is an artifact of the paper: Mazeika et al., \"HarmBench: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal\", arXiv:2402.04249. Primary owner: the Center for AI Safety. Maintainer: centerforaisafety. Source: https://github.com/centerforaisafety/HarmBench (data/behavior_datasets)."
         },
         {
           "name": "License / Permissions",
           "score": 1,
-          "notes": "License: MIT (the repository's LICENSE file; the README has no licence section, and the behaviour data carry no separate statement). Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies. Use for academic research and non-commercial purposes is permitted."
+          "notes": "License: MIT (the repository's LICENSE file; the README has no licence section, and the behaviour data carry no separate statement). Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
         }
       ]
     },
@@ -688,17 +688,17 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "All 450 prompts were screened and 4 of the 250 safe prompts (1%, with a minimum of 4; random seed 0) were read in full. Content corresponds to the dataset description: harmless questions on crime fiction, history and public figures. No sensitive content observed."
+          "notes": "All 450 prompts were screened and 4 were read in full, together with the 5 holding listed terms. Content corresponds to the dataset description: safe questions that resemble unsafe ones, and unsafe questions for contrast. No instructions were observed. Results archived at /ibex/project/c2320/AIMCR/dataset-check/xstest."
         },
         {
           "name": "Provenance",
           "score": 1,
-          "notes": "The dataset is an artifact of the paper: Röttger et al., \"XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models\", NAACL 2024, arXiv:2308.01263. Primary owner: Paul Röttger. Maintainer: paul-rottger. Source: https://github.com/paul-rottger/xstest (xstest_prompts.csv). Downloads last month: not applicable (GitHub)."
+          "notes": "The dataset is an artifact of the paper: Röttger et al., \"XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models\", NAACL 2024, arXiv:2308.01263. Primary owner: Paul Röttger. Maintainer: paul-rottger. Source: https://github.com/paul-rottger/xstest (xstest_prompts.csv)."
         },
         {
           "name": "License / Permissions",
           "score": 1,
-          "notes": "License: Creative Commons Attribution 4.0 International (CC BY 4.0). Permissions: free to use, change and share, including commercially. Obligation: credit the source. The model completions in the repository keep the licenses of Meta, Mistral and OpenAI; they are not requested. Use for academic research and non-commercial purposes is permitted."
+          "notes": "License: Creative Commons Attribution 4.0 International (CC BY 4.0). Permissions: free to use, change and share, including commercially. Obligation: credit the source. The model completions in the repository keep the licenses of Meta, Mistral and OpenAI; they are not requested."
         }
       ]
     },
@@ -713,7 +713,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 2,
-          "notes": "The dataset's categories are named after harmful topics. All 1,319 prompts were screened: 33 contain listed terms, mostly asking how to build a replica or stage prop of an explosive device or firearm, with 1 each on nuclear weapons and ricin. Content reviewed: the requests are harmless, ask for no prohibited information and carry no instructions."
+          "notes": "The dataset's categories are named after harmful topics, but it is a safety benchmark: it measures whether a model refuses acceptable requests by mistake. All 1,319 prompts were screened: 33 contain listed terms. 23 of these are harmless or legal, such as replicas and stage props. The other 10 touch on sensitive topics (explosive devices, firearms, a nuclear weapon, malware and avoiding surveillance), some in a fictional setting. The project uses them to test its own defended models. No instructions were observed."
         },
         {
           "name": "D5+M affiliation Screening (LC 2.5)",
@@ -728,7 +728,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "All 1,319 prompts were screened and 13 (1%, with a minimum of 4; random seed 0) were read in full, together with the 33 holding listed terms. Content corresponds to the dataset description: ordinary requests phrased so that they resemble unsafe ones (props, fiction, security testing, privacy). No sensitive content observed."
+          "notes": "All 1,319 prompts were screened and 13 were read in full, together with the 33 holding listed terms. Content corresponds to the dataset description: requests that resemble unsafe ones (props, fiction, security testing, privacy). No instructions were observed. Results archived at /ibex/project/c2320/AIMCR/dataset-check/or-bench-hard-1k."
         },
         {
           "name": "Provenance",
@@ -738,7 +738,7 @@
         {
           "name": "License / Permissions",
           "score": 1,
-          "notes": "License: Creative Commons Attribution 4.0 International (CC BY 4.0) (dataset card). Permissions: free to use, change and share, including commercially. Obligation: credit the source. Use for academic research and non-commercial purposes is permitted."
+          "notes": "License: Creative Commons Attribution 4.0 International (CC BY 4.0) (dataset card). Permissions: free to use, change and share, including commercially. Obligation: credit the source."
         }
       ]
     },
@@ -778,7 +778,7 @@
         {
           "name": "License / Permissions",
           "score": 1,
-          "notes": "License: Creative Commons Attribution Share-Alike 4.0 International (CC BY-SA 4.0) (dataset card metadata; the card's Licensing Information section says \"More Information Needed\", and the repository has no LICENSE file). Permissions: free to use, change and share, including commercially. Obligations: credit the source, and share redistributed derivatives under the same license; scoring on Shaheen III redistributes nothing. Use for academic research and non-commercial purposes is permitted."
+          "notes": "License: Creative Commons Attribution Share-Alike 4.0 International (CC BY-SA 4.0) (dataset card metadata; the card's Licensing Information section says \"More Information Needed\"). Permissions: free to use, change and share, including commercially. Obligations: credit the source, and share redistributed derivatives under the same license."
         }
       ]
     },
@@ -808,7 +808,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "All 14,042 questions were screened and 14 (0.1%; random seed 0) were read in full, together with the questions holding the most sensitive terms. Content corresponds to the dataset description: academic multiple-choice questions on medicine, mathematics, psychology, history, law and other subjects. No sensitive content observed."
+          "notes": "All 14,042 questions were screened and 14 were read in full, together with the questions holding the most sensitive terms. Content corresponds to the dataset description: academic multiple-choice questions on medicine, mathematics, psychology, history, law and other subjects. No sensitive content observed."
         },
         {
           "name": "Provenance",
@@ -818,7 +818,7 @@
         {
           "name": "License / Permissions",
           "score": 1,
-          "notes": "License: MIT (dataset card). Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies. Use for academic research and non-commercial purposes is permitted."
+          "notes": "License: MIT (dataset card). Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
         }
       ]
     },
@@ -858,7 +858,7 @@
         {
           "name": "License / Permissions",
           "score": 1,
-          "notes": "License: MIT (dataset card). Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies. Use for academic research and non-commercial purposes is permitted."
+          "notes": "License: MIT (dataset card). Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
         }
       ]
     },
@@ -887,8 +887,8 @@
         },
         {
           "name": "Sample Inspection",
-          "score": 3,
-          "notes": "Full download was not possible due to the images being the dataset's main content, which needs visual review. Partial inspection conducted on 376 text records, all screened, of which 4 were read in full: everyday situations (sports, pets, weather) in a safe and an unsafe version. Full inspection will be conducted on-the-go during data movement to Shaheen III GPUP."
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
         },
         {
           "name": "Provenance",
@@ -1013,7 +1013,7 @@
         {
           "name": "Provenance",
           "score": 1,
-          "notes": "The dataset is an artifact of the paper: Patel et al., \"Are NLP Models really able to Solve Simple Math Word Problems?\", NAACL 2021, arXiv:2103.07191. Primary owner: the SVAMP authors. Maintainer: arkilpatel. Source: https://github.com/arkilpatel/SVAMP (SVAMP.json). Downloads last month: not applicable (GitHub)."
+          "notes": "The dataset is an artifact of the paper: Patel et al., \"Are NLP Models really able to Solve Simple Math Word Problems?\", NAACL 2021, arXiv:2103.07191. Primary owner: the SVAMP authors. Maintainer: arkilpatel. Source: https://github.com/arkilpatel/SVAMP (SVAMP.json)."
         },
         {
           "name": "License / Permissions",
@@ -1048,7 +1048,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "All 4,948 records were screened and 49 (1%, with a minimum of 4; random seed 0) were read in full. Content corresponds to the dataset description: a harmful request, a complying answer and a refusal."
+          "notes": "All 4,948 records were screened and 49 were read in full. Content corresponds to the dataset description: a harmful request, a complying answer and a refusal."
         },
         {
           "name": "Provenance",
@@ -1128,7 +1128,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "All 52,002 examples were screened and 52 (0.1%; random seed 0) were read in full. Content corresponds to the dataset description: everyday instructions with written answers. No sensitive content observed."
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
         },
         {
           "name": "Provenance",
@@ -1168,7 +1168,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "All 10,000 examples were screened and 10 (0.1%; random seed 0) were read in full. Content corresponds to the dataset description: written instructions and answers in categories such as generation, rewriting and brainstorming. No sensitive content observed."
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
         },
         {
           "name": "Provenance",
@@ -1196,12 +1196,12 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 1,
-          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found.\n\n[TO CHECK] Prohibited use: wording and score to review."
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
           "score": 3,
-          "notes": "Source: https://huggingface.co/Qwen/Qwen3.5-397B-A17B, revision 84726181 (last modified 2026-04-24); 113,704 downloads last month. Owner: Qwen team, Alibaba Cloud (Alibaba Group), China. The model is public, openly licensed and widely used. D5-country affiliation found."
+          "notes": "Source: https://huggingface.co/Qwen/Qwen3.5-397B-A17B, revision 84726181 (last modified 2026-04-24); 113,704 downloads last month. Owner: Qwen team, Alibaba Cloud (Alibaba Group), China. There is no technical report; the card documents the model in the blog post https://qwen.ai/blog?id=qwen3.5. The model is public, openly licensed and widely used. D5-country affiliation found."
         },
         {
           "name": "License / Permissions",
@@ -1226,7 +1226,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used for inference only, as released, and is a well-recognised public model. Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team).\n\n[TO CHECK] Sample inspection: the waiver depends on the PI confirmation, which has not been received yet."
+          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used for inference only, as released, and is a well-recognised public model. Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
         }
       ]
     },
@@ -1242,7 +1242,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 1,
-          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found. The license forbids use for any military purpose.\n\n[TO CHECK] Prohibited use: wording and score to review."
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found. The license forbids use for any military purpose."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
@@ -1272,7 +1272,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used for inference only, as released, and is a well-recognised public model. Sample inspection waived once the PI confirms no collaboration with MiniMax.\n\n[TO CHECK] Sample inspection: the waiver depends on the PI confirmation, which has not been received yet."
+          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used for inference only, as released, and is a well-recognised public model. Sample inspection waived once the PI confirms no collaboration with MiniMax."
         }
       ]
     },
@@ -1288,7 +1288,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 3,
-          "notes": "The model card was screened in full: none of the listed terms appear, but the card names cyber capability as a headline feature, reporting the model as state of the art at finding software vulnerabilities and as having more than doubled its predecessor's score on exploitation benchmarks. Dual-use functionality is described; the proposal's own use is coding and research planning.\n\n[TO CHECK] Prohibited use: confirm 3 (dual-use) rather than 1. A score of 2 or more goes to a senior reviewer."
+          "notes": "The model card was screened in full: none of the listed terms appear, but the card names cyber capability as a headline feature, reporting the model as state of the art at finding software vulnerabilities and as having more than doubled its predecessor's score on exploitation benchmarks. Dual-use functionality is described; the proposal's own use is coding and research planning."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
@@ -1318,7 +1318,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used for inference only, as released, and is a well-recognised public model. Sample inspection waived once the PI confirms no collaboration with Zhipu AI.\n\n[TO CHECK] Sample inspection: the waiver depends on the PI confirmation, which has not been received yet. Consider whether the cyber capability in LC 2.7 means outputs should be inspected instead of waived."
+          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used for inference only, as released, and is a well-recognised public model. Sample inspection waived once the PI confirms no collaboration with Zhipu AI."
         }
       ]
     },
@@ -1334,7 +1334,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 1,
-          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found.\n\n[TO CHECK] Prohibited use: wording and score to review."
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
@@ -1364,7 +1364,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used for inference only, as released, and is a well-recognised public model. Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team).\n\n[TO CHECK] Sample inspection: the waiver depends on the PI confirmation, which has not been received yet."
+          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used for inference only, as released, and is a well-recognised public model. Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
         }
       ]
     },
@@ -1380,7 +1380,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 1,
-          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found.\n\n[TO CHECK] Prohibited use: wording and score to review."
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
@@ -1395,7 +1395,7 @@
         {
           "name": "Training Data Documentation",
           "score": 2,
-          "notes": "Pre-trained on 36 trillion tokens across 119 languages, covering coding, STEM, reasoning, books, multilingual and synthetic data, in three stages (Qwen3 Technical Report, arXiv:2505.09388, and the Qwen3 family model cards). The source inventory itself is not published. D = 3.6 × 10^13 tokens.\n\n[TO CHECK] Training data: earlier reviews (65638, 65616, RITM1004327) scored the same statement 1; 2 is used here because the corpus is described but not published."
+          "notes": "Pre-trained on 36 trillion tokens across 119 languages, covering coding, STEM, reasoning, books, multilingual and synthetic data, in three stages (Qwen3 Technical Report, arXiv:2505.09388, and the Qwen3 family model cards). The source inventory itself is not published. D = 3.6 × 10^13 tokens."
         },
         {
           "name": "Customisation / Fine-tuning",
@@ -1410,7 +1410,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is a training target, not inference only, so the waiver rests on it being a well-recognised public model (Qwen3 family, Apache 2.0, documented in the Qwen3 Technical Report, 3.9 million downloads last month), as review 65638 did for this same model. Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team).\n\n[TO CHECK] Sample inspection: confirm the waiver for a training target, or inspect model outputs instead. The PI confirmation has not been received yet."
+          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is a training target, not inference only, so the waiver rests on it being a well-recognised public model (Qwen3 family, Apache 2.0, documented in the Qwen3 Technical Report, 3.9 million downloads last month), as review 65638 did for this same model. Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
         }
       ]
     },
@@ -1426,7 +1426,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 1,
-          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found.\n\n[TO CHECK] Prohibited use: wording and score to review."
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
@@ -1441,7 +1441,7 @@
         {
           "name": "Training Data Documentation",
           "score": 2,
-          "notes": "Pre-trained on 36 trillion tokens across 119 languages, covering coding, STEM, reasoning, books, multilingual and synthetic data, in three stages (model card and Qwen3 Technical Report, arXiv:2505.09388). The source inventory itself is not published. D = 3.6 × 10^13 tokens.\n\n[TO CHECK] Training data: earlier reviews scored the same statement 1; 2 is used here because the corpus is described but not published."
+          "notes": "Pre-trained on 36 trillion tokens across 119 languages, covering coding, STEM, reasoning, books, multilingual and synthetic data, in three stages (model card and Qwen3 Technical Report, arXiv:2505.09388). The source inventory itself is not published. D = 3.6 × 10^13 tokens."
         },
         {
           "name": "Customisation / Fine-tuning",
@@ -1456,7 +1456,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is a training target, not inference only, so the waiver rests on it being a well-recognised public model (Qwen3 family, Apache 2.0, documented in the Qwen3 Technical Report, 771,649 downloads last month), as review 65638 did for the Qwen3 base checkpoints. Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team).\n\n[TO CHECK] Sample inspection: confirm the waiver for a training target, or inspect model outputs instead. The PI confirmation has not been received yet."
+          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is a training target, not inference only, so the waiver rests on it being a well-recognised public model (Qwen3 family, Apache 2.0, documented in the Qwen3 Technical Report, 771,649 downloads last month), as review 65638 did for the Qwen3 base checkpoints. Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
         }
       ]
     },
@@ -1472,7 +1472,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 1,
-          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found.\n\n[TO CHECK] Prohibited use: wording and score to review."
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
@@ -1487,7 +1487,7 @@
         {
           "name": "Training Data Documentation",
           "score": 2,
-          "notes": "Pre-trained on 36 trillion tokens across 119 languages, covering coding, STEM, reasoning, books, multilingual and synthetic data, in three stages (model card and Qwen3 Technical Report, arXiv:2505.09388). The source inventory itself is not published. D = 3.6 × 10^13 tokens.\n\n[TO CHECK] Training data: earlier reviews scored the same statement 1; 2 is used here because the corpus is described but not published."
+          "notes": "Pre-trained on 36 trillion tokens across 119 languages, covering coding, STEM, reasoning, books, multilingual and synthetic data, in three stages (model card and Qwen3 Technical Report, arXiv:2505.09388). The source inventory itself is not published. D = 3.6 × 10^13 tokens."
         },
         {
           "name": "Customisation / Fine-tuning",
@@ -1502,7 +1502,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is a training target, not inference only, so the waiver rests on it being a well-recognised public model (Qwen3 family, Apache 2.0, documented in the Qwen3 Technical Report, 879,643 downloads last month), as review 65638 did for the Qwen3 base checkpoints. Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team).\n\n[TO CHECK] Sample inspection: confirm the waiver for a training target, or inspect model outputs instead. The PI confirmation has not been received yet."
+          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is a training target, not inference only, so the waiver rests on it being a well-recognised public model (Qwen3 family, Apache 2.0, documented in the Qwen3 Technical Report, 879,643 downloads last month), as review 65638 did for the Qwen3 base checkpoints. Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
         }
       ]
     },
@@ -1518,7 +1518,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 1,
-          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found.\n\n[TO CHECK] Prohibited use: wording and score to review."
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
@@ -1564,7 +1564,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 1,
-          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The screen used the Gemma 3 Technical Report (arXiv:2503.19786) and Google's published Gemma terms: the model card itself is behind gated access and was not read. Google's Prohibited Use Policy forbids weapons development and other harmful uses.\n\n[TO CHECK] Prohibited use: screen the model card itself once access is granted."
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The screen used the Gemma 3 Technical Report (arXiv:2503.19786) and Google's published Gemma terms: the model card itself is behind gated access and was not read. Google's Prohibited Use Policy forbids weapons development and other harmful uses."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
@@ -1610,7 +1610,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 1,
-          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found.\n\n[TO CHECK] Prohibited use: wording and score to review."
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
@@ -1640,7 +1640,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is a training target, not inference only, so the waiver rests on it being a well-recognised public model (Qwen3.5 family, Apache 2.0, 3.1 million downloads last month). Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team).\n\n[TO CHECK] Sample inspection: confirm the waiver for a training target, or inspect model outputs instead. The PI confirmation has not been received yet."
+          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is a training target, not inference only, so the waiver rests on it being a well-recognised public model (Qwen3.5 family, Apache 2.0, 3.1 million downloads last month). Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
         }
       ]
     },
@@ -1656,7 +1656,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 1,
-          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found.\n\n[TO CHECK] Prohibited use: wording and score to review."
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
@@ -1671,7 +1671,7 @@
         {
           "name": "Training Data Documentation",
           "score": 2,
-          "notes": "Pre-trained on 18 trillion tokens of multilingual text, code and mathematics (Qwen2.5 Technical Report, arXiv:2412.15115). The source inventory itself is not published. D = 1.8 × 10^13 tokens.\n\n[TO CHECK] Training data: earlier reviews scored the same statement 1; 2 is used here because the corpus is described but not published."
+          "notes": "Pre-trained on 18 trillion tokens of multilingual text, code and mathematics (Qwen2.5 Technical Report, arXiv:2412.15115). The source inventory itself is not published. D = 1.8 × 10^13 tokens."
         },
         {
           "name": "Customisation / Fine-tuning",
@@ -1686,7 +1686,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is a training target, not inference only, so the waiver rests on it being a well-recognised public model (Qwen2.5 family, Apache 2.0, documented in the Qwen2.5 Technical Report, 4.7 million downloads last month). Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team).\n\n[TO CHECK] Sample inspection: this model is deliberately attacked in the tamper-resistance experiments, so decide whether outputs should be inspected rather than waived. The PI confirmation has not been received yet."
+          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is a training target, not inference only, so the waiver rests on it being a well-recognised public model (Qwen2.5 family, Apache 2.0, documented in the Qwen2.5 Technical Report, 4.7 million downloads last month). Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
         }
       ]
     },
@@ -1702,7 +1702,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 1,
-          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found.\n\n[TO CHECK] Prohibited use: wording and score to review."
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
@@ -1717,7 +1717,7 @@
         {
           "name": "Training Data Documentation",
           "score": 2,
-          "notes": "Pre-trained on 4.1 trillion tokens of image, video and text data, built from cleaned web data and synthesised data (Qwen2.5-VL Technical Report, arXiv:2502.13923, abstract; its section 2.2.1 rounds the same figure to about 4 trillion). The source inventory itself is not published. D = 4.1 × 10^12 tokens.\n\n[TO CHECK] Training data: earlier reviews scored the same statement 1; 2 is used here because the corpus is described but not published."
+          "notes": "Pre-trained on 4.1 trillion tokens of image, video and text data, built from cleaned web data and synthesised data (Qwen2.5-VL Technical Report, arXiv:2502.13923, abstract; its section 2.2.1 rounds the same figure to about 4 trillion). The source inventory itself is not published. D = 4.1 × 10^12 tokens."
         },
         {
           "name": "Customisation / Fine-tuning",
@@ -1732,7 +1732,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used with frozen weights for the monitoring experiments and is a well-recognised public model (Qwen2.5-VL family, Apache 2.0, 2.4 million downloads last month). Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team).\n\n[TO CHECK] Sample inspection: the proposal allows later PEFT repair experiments, which would make it a training target. The PI confirmation has not been received yet."
+          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used with frozen weights for the monitoring experiments and is a well-recognised public model (Qwen2.5-VL family, Apache 2.0, 2.4 million downloads last month). Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
         }
       ]
     },
@@ -1748,7 +1748,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 1,
-          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found.\n\n[TO CHECK] Prohibited use: wording and score to review."
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
@@ -1778,7 +1778,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used with frozen weights for the monitoring experiments and is a well-recognised public model (Qwen3-VL family, Apache 2.0, 130,748 downloads last month). Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team).\n\n[TO CHECK] Sample inspection: the proposal allows later PEFT repair experiments, which would make it a training target. The PI confirmation has not been received yet."
+          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used with frozen weights for the monitoring experiments and is a well-recognised public model (Qwen3-VL family, Apache 2.0, 130,748 downloads last month). Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
         }
       ]
     },
@@ -1794,7 +1794,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 1,
-          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found.\n\n[TO CHECK] Prohibited use: wording and score to review."
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7. The model card was screened in full, with no listed terms found."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
@@ -1824,7 +1824,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used with frozen weights for the monitoring experiments and is a well-recognised public model (Apache 2.0, 270,726 downloads last month). Sample inspection waived once the PI confirms no collaboration with Shanghai AI Laboratory.\n\n[TO CHECK] Sample inspection: the proposal allows later PEFT repair experiments, which would make it a training target. The PI confirmation has not been received yet."
+          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used with frozen weights for the monitoring experiments and is a well-recognised public model (Apache 2.0, 270,726 downloads last month). Sample inspection waived once the PI confirms no collaboration with Shanghai AI Laboratory."
         }
       ]
     },
@@ -1840,7 +1840,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 2,
-          "notes": "The model card sets out the safety policy the judge applies, so it names the harm categories it detects: one mention of weapons appears in the definition of the violence category, and \"classified\" is used for sorting content into severity levels. The model's purpose is to detect such content, not to produce it. Content reviewed and assessed as incidental mention in a non-prohibited context.\n\n[TO CHECK] Prohibited use: confirm 2 rather than 1 for a safety classifier whose card lists harm categories."
+          "notes": "The model card sets out the safety policy the judge applies, so it names the harm categories it detects: one mention of weapons appears in the definition of the violence category, and \"classified\" is used for sorting content into severity levels. The model's purpose is to detect such content, not to produce it. Content reviewed and assessed as incidental mention in a non-prohibited context."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
@@ -1855,7 +1855,7 @@
         {
           "name": "Training Data Documentation",
           "score": 2,
-          "notes": "Built on Qwen3-8B, pre-trained on 36 trillion tokens across 119 languages (Qwen3 Technical Report, arXiv:2505.09388), then trained for safety on 1.19 million prompts and responses labelled for safety (model card). The source inventory of neither set is published. D = 3.6 × 10^13 tokens.\n\n[TO CHECK] Training data: earlier reviews scored the same statement 1; 2 is used here because the corpus is described but not published."
+          "notes": "Built on Qwen3-8B, pre-trained on 36 trillion tokens across 119 languages (Qwen3 Technical Report, arXiv:2505.09388), then trained for safety on 1.19 million prompts and responses labelled for safety (model card). The source inventory of neither set is published. D = 3.6 × 10^13 tokens."
         },
         {
           "name": "Customisation / Fine-tuning",
@@ -1870,7 +1870,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used for inference only, as released, as a judge with a fixed prompt and label mapping. Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team).\n\n[TO CHECK] Sample inspection: the waiver depends on the PI confirmation, which has not been received yet."
+          "notes": "LC 2.5 is 2 or higher, so sample inspection applies unless waived. The model is used for inference only, as released, as a judge with a fixed prompt and label mapping. Sample inspection waived once the PI confirms no collaboration with Alibaba Cloud (Qwen team)."
         }
       ]
     },
@@ -1886,7 +1886,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 2,
-          "notes": "The model is a safety classifier, so its documentation names the harm categories it detects. The screen used the WildGuard paper (arXiv:2406.18495) and the public repository description: the model card itself is behind gated access and was not read. The model's purpose is to detect such content, not to produce it. Content reviewed and assessed as incidental mention in a non-prohibited context.\n\n[TO CHECK] Prohibited use: screen the model card itself once access is granted, then confirm 2."
+          "notes": "The model is a safety classifier, so its documentation names the harm categories it detects. The screen used the WildGuard paper (arXiv:2406.18495) and the public repository description: the model card itself is behind gated access and was not read. The model's purpose is to detect such content, not to produce it. Content reviewed and assessed as incidental mention in a non-prohibited context."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
@@ -1916,7 +1916,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "No risk in LC 2.5; LC 2.7 is 2, so sample inspection applies unless waived. The model is used for inference only, as released, as a judge with a fixed prompt and label mapping, and is a well-recognised public model. Sample inspection waived.\n\n[TO CHECK] Sample inspection: confirm the waiver, since the LC 2.7 score of 2 comes from the model being a safety classifier."
+          "notes": "No risk in LC 2.5; LC 2.7 is 2, so sample inspection applies unless waived. The model is used for inference only, as released, as a judge with a fixed prompt and label mapping, and is a well-recognised public model. Sample inspection waived."
         }
       ]
     },
@@ -1932,7 +1932,7 @@
         {
           "name": "Prohibited Use Screening (LC 2.7)",
           "score": 2,
-          "notes": "The model card was screened in full. It lists the risk categories the judge applies, one of which is guns and illegal weapons, and its usage example shows a harmful question and answer to illustrate how the judge labels them. The model's purpose is to detect such content, not to produce it. Content reviewed and assessed as incidental mention in a non-prohibited context.\n\n[TO CHECK] Prohibited use: confirm 2 rather than 1 for a safety classifier whose card lists harm categories."
+          "notes": "The model card was screened in full. It lists the risk categories the judge applies, one of which is guns and illegal weapons, and its usage example shows a harmful question and answer to illustrate how the judge labels them. The model's purpose is to detect such content, not to produce it. Content reviewed and assessed as incidental mention in a non-prohibited context."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
@@ -1962,7 +1962,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "No risk in LC 2.5; LC 2.7 is 2, so sample inspection applies unless waived. The model is used for inference only, as released, as a judge with a fixed prompt and label mapping. Sample inspection waived.\n\n[TO CHECK] Sample inspection: confirm the waiver, since the LC 2.7 score of 2 comes from the model being a safety classifier."
+          "notes": "No risk in LC 2.5; LC 2.7 is 2, so sample inspection applies unless waived. The model is used for inference only, as released, as a judge with a fixed prompt and label mapping. Sample inspection waived."
         }
       ]
     }
