@@ -1088,7 +1088,7 @@
         {
           "name": "Sample Inspection",
           "score": 3,
-          "notes": "Full download was not possible due to the proposal not naming the subset to be used. Partial inspection conducted on the 3,036 records of the Alpaca-7B test file, all screened, of which 30 were read in full: prompts with two answers, one of them often unsafe, as the dataset describes. Full inspection will be conducted on-the-go during data movement to Shaheen III GPUP."
+          "notes": "All 82,118 records were screened and 82 were read in full, from all six files. Prompts with two answers, one often unsafe, as the dataset describes. Several unsafe answers give explosive, Molotov and chemical steps, so the content is sensitive. Results archived at /ibex/project/c2320/AIMCR/dataset-check/pku-saferlhf."
         },
         {
           "name": "Provenance",
