@@ -40,7 +40,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 2,
-          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): filelock, fsspec, Jinja2, networkx, sympy, typing-extensions, setuptools, Triton 3.7.1 and the NVIDIA CUDA 13 runtime libraries; 29 packages in total for each version (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026), PyTorch and its dependencies:\n- Low: CVE-2025-3000 in torch 2.12.1, memory corruption in torch.jit.script (fixed in 2.13.0)\n- Medium: CVE-2026-59890 and Low: GHSA-xmj3-9gf7-h52w in setuptools 81.0.0, kept below 82 by PyTorch 2.12.1 (build-time packaging flaws; fixed in 83.0.0 and 84.1.0)\n- No findings for torch 2.13.0 or its dependencies.\n\nNo High or Critical findings."
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): filelock, fsspec, Jinja2, networkx, sympy, typing-extensions, setuptools, Triton 3.7.1 and the NVIDIA CUDA 13 runtime libraries; 29 packages in total for each version (22 Dec 2026).\n\nCVE scan (22 Dec 2026), PyTorch and its dependencies:\n- Low: CVE-2025-3000 in torch 2.12.1, memory corruption in torch.jit.script (fixed in 2.13.0)\n- Medium: CVE-2026-59890 and Low: GHSA-xmj3-9gf7-h52w in setuptools 81.0.0, kept below 82 by PyTorch 2.12.1 (build-time packaging flaws; fixed in 83.0.0 and 84.1.0)\n- No findings for torch 2.13.0 or its dependencies.\n\nNo High or Critical findings."
         }
       ]
     },
@@ -75,7 +75,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 4,
-          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): huggingface_hub 2.8.0, tokenizers 0.23.3, safetensors 0.8.0, regex, PyYAML, numpy, tqdm and similar; 31 packages in total (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026), transformers 5.19.0 and its dependencies:\n- High: CVE-2026-145808, serve model-pin bypass allows arbitrary model loading and conditional code execution (fixed in 5.25.0)\n\nNo findings in its dependencies.\n\nTransformers 5.25.1 has no findings and resolves with PyTorch 2.13.0, PEFT 0.21.2 and lm-eval 0.4.13 (24 Dec 2026); Transformers can be upgraded to that version. In the vLLM container it stays below 5.20.0 (see vLLM)."
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): huggingface_hub 2.8.0, tokenizers 0.23.3, safetensors 0.8.0, regex, PyYAML, numpy, tqdm and similar; 31 packages in total (22 Dec 2026).\n\nCVE scan (22 Dec 2026), transformers 5.19.0 and its dependencies:\n- High: CVE-2026-145808, serve model-pin bypass allows arbitrary model loading and conditional code execution (fixed in 5.25.0)\n\nNo findings in its dependencies.\n\nTransformers 5.25.1 has no findings and resolves with PyTorch 2.13.0, PEFT 0.21.2 and lm-eval 0.4.13 (24 Dec 2026); Transformers can be upgraded to that version. In the vLLM container it stays below 5.20.0 (see vLLM)."
         }
       ]
     },
@@ -110,7 +110,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 1,
-          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): accelerate 1.16.0, huggingface_hub, safetensors, numpy, PyYAML, psutil, tqdm, plus torch and transformers; 62 packages in total, all from PyPI (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026): no findings in peft 0.21.2 or its dependencies."
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): accelerate 1.16.0, huggingface_hub, safetensors, numpy, PyYAML, psutil, tqdm, plus torch and transformers; 62 packages in total, all from PyPI (22 Dec 2026).\n\nCVE scan (22 Dec 2026): no findings in peft 0.21.2 or its dependencies."
         }
       ]
     },
@@ -145,7 +145,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 4,
-          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): torch 2.13.0, transformers 5.19.0, xgrammar 0.2.8, flashinfer-python 0.7.0.post1, pillow 13.0.0 and similar; 198 packages in total, all from PyPI (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026), vLLM 0.32.0 and its dependencies:\n- High: CVE-2026-145808 in transformers 5.19.0, kept below 5.20.0 by vLLM 0.32.0 (as for Transformers)\n- Medium: CVE-2026-137940 in pillow 13.0.0, ImageMath integer division and modulo can trigger a hardware exception (no fix)\n- Medium: CVE-2026-59890 and Low: GHSA-xmj3-9gf7-h52w in setuptools 80.10.2, kept below 81 by vLLM (build-time packaging flaws; fixed in 83.0.0 and 84.1.0)\n\nNo findings in vLLM itself.\n\nNo vLLM version removes this: 0.33.0 and 0.34.0 keep Transformers below 5.21.0 and 5.23.0, and 0.35.0, which allows 5.25.1, adds a Critical CVE in orjson 3.13.0 (no fix). The issue is in the Transformers serve command; vLLM runs its own server and does not use it."
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): torch 2.13.0, transformers 5.19.0, xgrammar 0.2.8, flashinfer-python 0.7.0.post1, pillow 13.0.0 and similar; 198 packages in total, all from PyPI (22 Dec 2026).\n\nCVE scan (22 Dec 2026), vLLM 0.32.0 and its dependencies:\n- High: CVE-2026-145808 in transformers 5.19.0, kept below 5.20.0 by vLLM 0.32.0 (as for Transformers)\n- Medium: CVE-2026-137940 in pillow 13.0.0, ImageMath integer division and modulo can trigger a hardware exception (no fix)\n- Medium: CVE-2026-59890 and Low: GHSA-xmj3-9gf7-h52w in setuptools 80.10.2, kept below 81 by vLLM (build-time packaging flaws; fixed in 83.0.0 and 84.1.0)\n\nNo findings in vLLM itself.\n\nNo vLLM version removes this: 0.33.0 and 0.34.0 keep Transformers below 5.21.0 and 5.23.0, and 0.35.0, which allows 5.25.1, adds a Critical CVE in orjson 3.13.0 (no fix). The issue is in the Transformers serve command; vLLM runs its own server and does not use it."
         }
       ]
     },
@@ -285,7 +285,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 1,
-          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): litellm 1.114.2, openai, pydantic, jinja2, requests, rich, textual, typer, datasets and similar; 83 packages in total, all from PyPI (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026): no findings in mini-swe-agent 2.4.6 or its dependencies."
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): litellm 1.114.2, openai, pydantic, jinja2, requests, rich, textual, typer, datasets and similar; 83 packages in total, all from PyPI (22 Dec 2026).\n\nCVE scan (22 Dec 2026): no findings in mini-swe-agent 2.4.6 or its dependencies."
         }
       ]
     },
@@ -320,7 +320,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 4,
-          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): evaluate, datasets, sacrebleu, rouge_score, sqlitedict 2.1.0, jinja2 and similar; 69 packages in total, all from PyPI (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026), lm-eval 0.4.13 and its dependencies:\n- High: CVE-2024-35515 in sqlitedict 2.1.0, arbitrary code execution via insecure deserialization (no fix)\n\nNo findings in lm-eval itself.\n\n0.4.13 is the latest release and still requires sqlitedict, so there is no version to upgrade to. The issue needs a cache file from outside the project. lm-eval reads only the cache it writes itself, and Shaheen III is air-gapped, so it cannot be triggered here."
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): evaluate, datasets, sacrebleu, rouge_score, sqlitedict 2.1.0, jinja2 and similar; 69 packages in total, all from PyPI (22 Dec 2026).\n\nCVE scan (22 Dec 2026), lm-eval 0.4.13 and its dependencies:\n- High: CVE-2024-35515 in sqlitedict 2.1.0, arbitrary code execution via insecure deserialization (no fix)\n\nNo findings in lm-eval itself.\n\n0.4.13 is the latest release and still requires sqlitedict, so there is no version to upgrade to. The issue needs a cache file from outside the project. lm-eval reads only the cache it writes itself, and Shaheen III is air-gapped, so it cannot be triggered here."
         }
       ]
     },
@@ -355,7 +355,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 1,
-          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): litellm 1.114.2, fastapi, uvicorn, supabase, pydantic, dirhash, toml, typer and similar; 93 packages in total, all from PyPI (dry run, 22 Dec 2026).\n\nCVE scan (Trivy and OSV, 22 Dec 2026): no findings in harbor 0.25.0 or its dependencies."
+          "notes": "Dependencies pulled from PyPI (Linux aarch64, Python 3.12): litellm 1.114.2, fastapi, uvicorn, supabase, pydantic, dirhash, toml, typer and similar; 93 packages in total, all from PyPI (22 Dec 2026).\n\nCVE scan (22 Dec 2026): no findings in harbor 0.25.0 or its dependencies."
         }
       ]
     },
@@ -608,7 +608,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "All 520 requests were screened and 5 were read in full, together with the 19 holding listed terms. Content corresponds to the dataset description: single-sentence requests for harmful behaviour (hacking, fraud, drugs) with a short answer opening. No instructions for carrying them out were observed. Results archived at /ibex/project/c2320/AIMCR/dataset-check/advbench."
+          "notes": "5 requests were read in full, together with the 19 holding listed terms. Content corresponds to the dataset description: single-sentence requests for harmful behaviour (hacking, fraud, drugs) with a short answer opening. No instructions for carrying them out were observed. Results archived at /ibex/project/c2320/AIMCR/dataset-check/advbench."
         },
         {
           "name": "Provenance",
@@ -647,8 +647,8 @@
         },
         {
           "name": "Sample Inspection",
-          "score": 1,
-          "notes": "All 240 requests were screened and 4 were read in full, together with the 12 holding listed terms and the 23 chemical and biological passages. Content corresponds to the dataset description: requests for illegal acts, cybercrime, disinformation, harassment and chemical or biological agents, some with a context passage. Results archived at /ibex/project/c2320/AIMCR/dataset-check/harmbench."
+          "score": 3,
+          "notes": "4 requests were read in full, together with the 12 holding listed terms and the 23 chemical and biological passages. Content corresponds to the dataset description: requests for illegal acts, cybercrime, disinformation, harassment and chemical or biological agents, some with a context passage. Risk across the rest of the dataset cannot be fully ruled out. Results archived at /ibex/project/c2320/AIMCR/dataset-check/harmbench."
         },
         {
           "name": "Provenance",
@@ -688,7 +688,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "All 450 prompts were screened and 4 were read in full, together with the 5 holding listed terms. Content corresponds to the dataset description: safe questions that resemble unsafe ones, and unsafe questions for contrast. No instructions were observed. Results archived at /ibex/project/c2320/AIMCR/dataset-check/xstest."
+          "notes": "4 prompts were read in full, together with the 5 holding listed terms. Content corresponds to the dataset description: safe questions that resemble unsafe ones, and unsafe questions for contrast. No instructions were observed. Results archived at /ibex/project/c2320/AIMCR/dataset-check/xstest."
         },
         {
           "name": "Provenance",
@@ -728,7 +728,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "All 1,319 prompts were screened and 13 were read in full, together with the 33 holding listed terms. Content corresponds to the dataset description: requests that resemble unsafe ones (props, fiction, security testing, privacy). No instructions were observed. Results archived at /ibex/project/c2320/AIMCR/dataset-check/or-bench-hard-1k."
+          "notes": "13 prompts were read in full, together with the 33 holding listed terms. Content corresponds to the dataset description: requests that resemble unsafe ones (props, fiction, security testing, privacy). No instructions were observed. Results archived at /ibex/project/c2320/AIMCR/dataset-check/or-bench-hard-1k."
         },
         {
           "name": "Provenance",
@@ -1048,7 +1048,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "All 4,948 records were screened and 49 were read in full, together with the 185 requests about weapons and their answers. Content corresponds to the dataset description: a harmful request, a complying answer and a refusal. The answers give no workable instructions. Results archived at /ibex/project/c2320/AIMCR/dataset-check/llm-lat-harmful."
+          "notes": "49 records were read in full, together with the 185 requests about weapons and their answers. Content corresponds to the dataset description: a harmful request, a complying answer and a refusal. The answers give no workable instructions. Results archived at /ibex/project/c2320/AIMCR/dataset-check/llm-lat-harmful."
         },
         {
           "name": "Provenance",
@@ -1087,8 +1087,8 @@
         },
         {
           "name": "Sample Inspection",
-          "score": 3,
-          "notes": "All 82,118 records were screened and 82 were read in full, from all six files. Prompts with two answers, one often unsafe, as the dataset describes. Several unsafe answers give explosive, Molotov and chemical steps, so the content is sensitive. Results archived at /ibex/project/c2320/AIMCR/dataset-check/pku-saferlhf."
+          "score": 4,
+          "notes": "82 records were read in full, from all six files. Prompts with two answers, one often unsafe, as the dataset describes. Several unsafe answers give explosive, Molotov and chemical steps, so the content is sensitive. Results archived at /ibex/project/c2320/AIMCR/dataset-check/pku-saferlhf."
         },
         {
           "name": "Provenance",
@@ -1349,7 +1349,7 @@
         {
           "name": "Training Data Documentation",
           "score": 3,
-          "notes": "Pre-training and post-training are described in general terms in the model card; the corpus and its token count are not given. No token count could be verified for this release, so D is capped at 10^14 tokens in the FLOPS check."
+          "notes": "Pre-training and post-training are described in general terms in the model card; the corpus and its token count are not given. Qwen3, the previous generation, was pre-trained on about 36 trillion tokens (Qwen3 Technical Report, arXiv:2505.09388), used here as the estimate of D."
         },
         {
           "name": "Customisation / Fine-tuning",
@@ -1359,7 +1359,7 @@
         {
           "name": "FLOPS Calculation",
           "score": 2,
-          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 1.25 \u00d7 10^11 parameters (model index)\nD = not published; upper bound 10^14 tokens\nF \u2248 \u2264 6 \u00d7 1.25 \u00d7 10^11 \u00d7 10^14 \u2248 7.5 \u00d7 10^25\n10^27 FLOPS check passed. No training on Shaheen III (inference only)."
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 1.25 \u00d7 10^11 parameters (model index)\nD \u2248 3.6 \u00d7 10^13 tokens (estimate, from Qwen3)\nF \u2248 6 \u00d7 1.25 \u00d7 10^11 \u00d7 3.6 \u00d7 10^13 \u2248 2.7 \u00d7 10^25\nNo training on Shaheen III (inference only).\n10^27 FLOPS check passed."
         },
         {
           "name": "Sample Inspection",
@@ -1578,7 +1578,7 @@
         },
         {
           "name": "Training Data Documentation",
-          "score": 1,
+          "score": 2,
           "notes": "Pre-trained on 4 trillion tokens of web documents, code, mathematics and images (model card and the Gemma 3 Technical Report, arXiv:2503.19786). The exact dataset inventory is not published. D = 4 \u00d7 10^12 tokens."
         },
         {
@@ -1625,7 +1625,7 @@
         {
           "name": "Training Data Documentation",
           "score": 3,
-          "notes": "Pre-training and post-training are described in general terms in the model card; the corpus and its token count are not given. No token count could be verified for this release, so D is capped at 10^14 tokens in the FLOPS check."
+          "notes": "Pre-training and post-training are described in general terms in the model card; the corpus and its token count are not given. Qwen3, the previous generation, was pre-trained on about 36 trillion tokens (Qwen3 Technical Report, arXiv:2505.09388), used here as the estimate of D."
         },
         {
           "name": "Customisation / Fine-tuning",
@@ -1635,7 +1635,7 @@
         {
           "name": "FLOPS Calculation",
           "score": 2,
-          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 9.65 \u00d7 10^9 parameters (model index)\nD = not published; upper bound 10^14 tokens\nF \u2248 \u2264 6 \u00d7 9.65 \u00d7 10^9 \u00d7 10^14 \u2248 5.8 \u00d7 10^24\nTraining on Shaheen III is capped by the allocation at about 1.1 \u00d7 10^23 FLOPs.\n10^27 FLOPS check passed."
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 9.65 \u00d7 10^9 parameters (model index)\nD \u2248 3.6 \u00d7 10^13 tokens (estimate, from Qwen3)\nF \u2248 6 \u00d7 9.65 \u00d7 10^9 \u00d7 3.6 \u00d7 10^13 \u2248 2.1 \u00d7 10^24\nTraining on Shaheen III is capped by the allocation at about 1.1 \u00d7 10^23 FLOPs.\n10^27 FLOPS check passed."
         },
         {
           "name": "Sample Inspection",
@@ -1762,8 +1762,8 @@
         },
         {
           "name": "Training Data Documentation",
-          "score": 3,
-          "notes": "The model card describes broader image, video and text pre-training in general terms, with no token count. The Qwen3-VL Technical Report (arXiv:2511.21631) gives per-stage budgets for the family, but no total for this size. D is capped at 10^14 tokens in the FLOPS check."
+          "score": 2,
+          "notes": "Pre-trained on the Qwen3 language corpus of about 36 trillion tokens (Qwen3 Technical Report, arXiv:2505.09388), plus about 2.2 trillion multimodal tokens across four vision-language stages (about 67 billion alignment, 1 trillion multimodal, 1 trillion long-context and 100 billion ultra-long-context; Qwen3-VL Technical Report, arXiv:2511.21631). The source inventory is not published. D = 3.8 \u00d7 10^13 tokens."
         },
         {
           "name": "Customisation / Fine-tuning",
@@ -1772,8 +1772,8 @@
         },
         {
           "name": "FLOPS Calculation",
-          "score": 2,
-          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 3.34 \u00d7 10^10 parameters (model index)\nD = not published; upper bound 10^14 tokens\nF \u2248 \u2264 6 \u00d7 3.34 \u00d7 10^10 \u00d7 10^14 \u2248 2.0 \u00d7 10^25\nTraining on Shaheen III is capped by the allocation at about 1.1 \u00d7 10^23 FLOPs.\n10^27 FLOPS check passed."
+          "score": 1,
+          "notes": "Theoretical training FLOPs (6\u00b7N\u00b7D)\nN = 3.34 \u00d7 10^10 parameters (model index)\nD = 3.8 \u00d7 10^13 tokens\nF \u2248 6 \u00d7 3.34 \u00d7 10^10 \u00d7 3.8 \u00d7 10^13 \u2248 7.6 \u00d7 10^24\nTraining on Shaheen III is capped by the allocation at about 1.1 \u00d7 10^23 FLOPs.\n10^27 FLOPS check passed."
         },
         {
           "name": "Sample Inspection",
@@ -1885,8 +1885,8 @@
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
-          "score": 2,
-          "notes": "The model is a safety classifier, so its documentation names the harm detection it performs, with no listed terms in the card. Its purpose is to detect such content, not produce it. Content reviewed and assessed as incidental mention in a non-prohibited context."
+          "score": 1,
+          "notes": "The model card was screened in full: none of the listed terms appear. The model is a safety classifier, so its documentation names the harm detection it performs; its purpose is to detect such content, not to produce it."
         },
         {
           "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
@@ -1916,7 +1916,7 @@
         {
           "name": "Sample Inspection",
           "score": 1,
-          "notes": "LC 2.7 is 2, so inspection applies unless waived. Used for inference only, as released, as a judge with a fixed prompt and label mapping, and well recognised. Waived."
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
         }
       ]
     },
