@@ -1,0 +1,160 @@
+{
+  "metadata": {
+    "proposal_title": "Learning for Subseasonal Sea Surface Temperature Forecasting in the Red Sea",
+    "principal_investigator": "Ibrahim Hoteit",
+    "proposal_date": "2026-11-02",
+    "reviewer_name": "Ahmed Alzahrani",
+    "reviewer_id": "196830",
+    "aimcr_date": "2026-12-31",
+    "project_id": "RITM1005502"
+  },
+  "third_party_software": [
+    {
+      "name": "NumPy 1.26.4",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "NumPy is a numerical array library for Python. It is used for Objective O1 \u2014 Develop and evaluate deep-learning models for subseasonal Red Sea SST forecasting, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Climate and Ecology."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "NumPy is developed and maintained by the NumPy project, a sponsored project of NumFOCUS, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/numpy/numpy. Maintainer: NumPy project (NumFOCUS). Last commit: 2026-12-31. Stars: 33798. Forks: 13207. Commits: 42833. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: no vulnerabilities found; the package has no further dependencies."
+        }
+      ]
+    },
+    {
+      "name": "PyTorch 2.1.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "PyTorch is a tensor and neural-network library with GPU acceleration. It is used for Objective O1 \u2014 Develop and evaluate deep-learning models for subseasonal Red Sea SST forecasting, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Climate and Ecology."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "PyTorch is developed and maintained by the PyTorch Foundation, part of the Linux Foundation, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/pytorch/pytorch. Maintainer: PyTorch Foundation (Linux Foundation). Last commit: 2026-12-31. Stars: 106587. Forks: 30435. Commits: 117058. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 5,
+          "notes": "1 Critical and 4 High CVEs in the resolved dependency tree on aarch64: CVE-2025-32434, CVE-2024-31580, CVE-2024-31583 and CVE-2026-24747 in torch 2.1.0, and CVE-2026-112940 in filelock 4.1.0. Dependencies: 9 packages, all from PyPI.\n\nRecommendation: torch will be upgraded to 2.14.1 on Python 3.11, which resolves with no Critical or High CVEs. The filelock issue cannot be cleared while the project stays on Python 3.10, because the fixed filelock releases require Python 3.11 or newer."
+        }
+      ]
+    },
+    {
+      "name": "TorchVision 0.16.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "TorchVision is a computer-vision library of datasets, model architectures and image transforms for PyTorch. The proposal lists it as utility functions for retained upstream NeuralOM training and normalization scripts, and states it is not required by the task-specific regional model core but is retained for repository-level compatibility. It is used for Objective O1 \u2014 Develop and evaluate deep-learning models for subseasonal Red Sea SST forecasting, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Climate and Ecology."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "TorchVision is developed and maintained by the PyTorch Foundation, part of the Linux Foundation, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/pytorch/vision. Maintainer: PyTorch Foundation (Linux Foundation). Last commit: 2026-12-30. Stars: 18096. Forks: 7322. Commits: 4291. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 5,
+          "notes": "6 Critical and 28 High CVEs in the resolved dependency tree on aarch64, none of them in torchvision 0.16.0 itself. 5 Critical and 24 High are in pillow, which this package resolves to 12.3.0; 1 Critical (CVE-2025-32434) and 3 High are in torch 2.1.0; 1 High (CVE-2026-112940) is in filelock 4.1.0. Dependencies: 17 packages, all from PyPI. torch and pillow are listed separately in this request and are scored as their own artifacts.\n\nRecommendation: torchvision will be upgraded to 0.29.1 on Python 3.11, which resolves with no Critical or High CVEs."
+        }
+      ]
+    },
+    {
+      "name": "SciPy 1.15.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "SciPy is a scientific computing library for Python, providing statistical routines, interpolation, filtering and numerical utilities. It is used for Objective O1 \u2014 Develop and evaluate deep-learning models for subseasonal Red Sea SST forecasting, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Climate and Ecology."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "SciPy is developed and maintained by the SciPy developers, administered by NumFOCUS, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/scipy/scipy. Maintainer: SciPy developers (NumFOCUS). Last commit: 2026-12-31. Stars: 15378. Forks: 6341. Commits: 39073. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: 2 packages in the resolved tree on aarch64 (scipy and numpy), no vulnerabilities found."
+        }
+      ]
+    }
+  ],
+  "source_code": [],
+  "datasets_user_files": [],
+  "models": [],
+  "observations": "",
+  "recommendation": "",
+  "addenda": [],
+  "monitoring": []
+}
