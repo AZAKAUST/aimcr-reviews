@@ -75,7 +75,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 5,
-          "notes": "1 Critical and 4 High CVEs in the resolved dependency tree on aarch64: CVE-2025-32434, CVE-2024-31580, CVE-2024-31583 and CVE-2026-24747 in torch 2.1.0, and CVE-2026-112940 in filelock 4.1.0. Dependencies: 9 packages, all from PyPI.\n\nRecommendation: torch will be upgraded to 2.14.1 on Python 3.11, which resolves with no Critical or High CVEs. The filelock issue cannot be cleared while the project stays on Python 3.10, because the fixed filelock releases require Python 3.11 or newer."
+          "notes": "CVE scan results on aarch64: 1 Critical, 4 High, 19 Medium and 32 Low in the resolved dependency tree. The Critical is CVE-2025-32434 in torch 2.1.0. The High findings are CVE-2024-31580, CVE-2024-31583 and CVE-2026-24747 in torch 2.1.0, and CVE-2026-112940 in filelock 4.1.0. Dependencies: 9 packages, all from PyPI.\n\nRecommendation: torch will be upgraded to 2.14.1 on Python 3.11, which resolves with no Critical or High CVEs. The filelock issue cannot be cleared while the project stays on Python 3.10, because the fixed filelock releases require Python 3.11 or newer."
         }
       ]
     },
@@ -100,7 +100,7 @@
         {
           "name": "Source / Provenance",
           "score": 1,
-          "notes": "Source: https://github.com/pytorch/vision. Maintainer: PyTorch Foundation (Linux Foundation). Last commit: 2026-12-30. Stars: 18096. Forks: 7322. Commits: 4291. Activity health: Active."
+          "notes": "Source: https://github.com/pytorch/vision. Maintainer: PyTorch Foundation (Linux Foundation). Last commit: 2026-11-20. Stars: 18096. Forks: 7322. Commits: 4291. Activity health: Low, with 12 commits on the default branch in the last 90 days."
         },
         {
           "name": "License / Permissions",
@@ -110,7 +110,7 @@
         {
           "name": "Bundled Tools / Dependencies",
           "score": 5,
-          "notes": "6 Critical and 28 High CVEs in the resolved dependency tree on aarch64, none of them in torchvision 0.16.0 itself. 5 Critical and 24 High are in pillow, which this package resolves to 12.3.0; 1 Critical (CVE-2025-32434) and 3 High are in torch 2.1.0; 1 High (CVE-2026-112940) is in filelock 4.1.0. Dependencies: 17 packages, all from PyPI. torch and pillow are listed separately in this request and are scored as their own artifacts.\n\nRecommendation: torchvision will be upgraded to 0.29.1 on Python 3.11, which resolves with no Critical or High CVEs."
+          "notes": "CVE scan results on aarch64: 6 Critical, 28 High, 34 Medium and 32 Low in the resolved dependency tree, none of them in torchvision 0.16.0 itself. 5 Critical and 24 High are in pillow, which this package resolves to 12.3.0; 1 Critical and 3 High are in torch 2.1.0; 1 High is in filelock 4.1.0. Dependencies: 17 packages, all from PyPI. torch and pillow are listed separately in this request and are scored as their own artifacts.\n\nRecommendation: torchvision will be upgraded to 0.29.1 on Python 3.11, which resolves with no Critical or High CVEs."
         }
       ]
     },
@@ -146,6 +146,391 @@
           "name": "Bundled Tools / Dependencies",
           "score": 1,
           "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: 2 packages in the resolved tree on aarch64 (scipy and numpy), no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "h5py 3.16.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "h5py is a Python interface to the HDF5 binary data format, used in this project to read and write processed HDF5 samples, target fields and prediction archives. It is used for Objective O1 \u2014 Develop and evaluate deep-learning models for subseasonal Red Sea SST forecasting, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Climate and Ecology."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "h5py is a community-maintained project with no owning organization; copyright is held by Andrew Collette and contributors. Its principal maintainers state affiliations with European XFEL in Germany, Brookhaven National Laboratory in the United States, and Macquarie University in Australia. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/h5py/h5py. Maintainer: the h5py project. Last commit: 2026-12-29. Stars: 2270. Forks: 611. Commits: 5403. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: 2 packages in the resolved tree on aarch64 (h5py and numpy), no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "netCDF4-python 1.7.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "netCDF4-python is a Python interface to the netCDF C library, used in this project to read the atmospheric, SST, mask, coordinate, reanalysis and forecast NetCDF data. It is used for Objective O1 \u2014 Develop and evaluate deep-learning models for subseasonal Red Sea SST forecasting, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Climate and Ecology."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "netCDF4-python is developed and maintained by NSF Unidata, a Community Program of the University Corporation for Atmospheric Research, based in Boulder, Colorado, United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/Unidata/netcdf4-python. Maintainer: NSF Unidata (UCAR). Last commit: 2026-12-29. Stars: 847. Forks: 291. Commits: 4859. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and permission notice in all copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: 4 packages in the resolved tree on aarch64 (netcdf4, numpy, cftime and certifi), no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "pandas 2.2.3",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "pandas is a data analysis and manipulation library for Python, used in this project to handle sample manifests, per-lead and per-origin metrics, event tables and CSV source-data products. It is used for Objective O1 \u2014 Develop and evaluate deep-learning models for subseasonal Red Sea SST forecasting, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Climate and Ecology."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "pandas is developed and maintained by the pandas development team and has been a NumFOCUS sponsored project since 2015, based in the United States. Copyright is held by AQR Capital Management, LLC, Lambda Foundry, Inc. and the PyData Development Team. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/pandas-dev/pandas. Maintainer: pandas development team (NumFOCUS). Last commit: 2026-12-31. Stars: 51045. Forks: 20965. Commits: 40220. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: 6 packages in the resolved tree on aarch64 (pandas, numpy, python-dateutil, pytz, six and tzdata), no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "PyYAML 6.0.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "PyYAML is a YAML parser and emitter for Python, used in this project to read and write configuration metadata. It is used for Objective O1 \u2014 Develop and evaluate deep-learning models for subseasonal Red Sea SST forecasting, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Climate and Ecology."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "PyYAML is a community-maintained project; copyright is held by Ingy d\u00f6t Net and Kirill Simonov. Its maintainers state affiliations with YAML LLC in Canada, SUSE in Germany, and Ansible (Red Hat) in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/yaml/pyyaml. Maintainer: the PyYAML project. Last commit: 2026-12-14. Stars: 3013. Forks: 680. Commits: 331. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and permission notice in all copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: 1 package in the resolved tree on aarch64 (pyyaml), no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "Matplotlib 3.10.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Matplotlib is a plotting library for Python, used in this project to produce training curves, skill plots, spatial SST, error and marine-heatwave maps, and publication figures. It is used for Objective O1 \u2014 Develop and evaluate deep-learning models for subseasonal Red Sea SST forecasting, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Climate and Ecology."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Matplotlib is developed and maintained by the Matplotlib Development Team, whose donations are handled by NumFOCUS in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/matplotlib/matplotlib. Maintainer: Matplotlib Development Team. Last commit: 2026-12-31. Stars: 23608. Forks: 8684. Commits: 55870. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Matplotlib License, a Python Software Foundation style agreement. Permissions: reproduce, modify, distribute and prepare derivative works, royalty-free and worldwide, including commercially. Obligation: retain the licence and the Matplotlib copyright notice in any copy or derivative version, and include a brief summary of the changes made in any derivative work made available to others."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 5,
+          "notes": "CVE scan results on aarch64: 5 Critical, 24 High and 15 Medium in the resolved dependency tree, none of them in matplotlib 3.10.1 itself. All are in pillow, which this package resolves to 12.3.0. Dependencies: 12 packages, all from PyPI. pillow is listed separately in this request and is scored as its own artifact.\n\nRecommendation: pillow will be upgraded to 13.0.0 on Python 3.11, which resolves with no Critical or High CVEs."
+        }
+      ]
+    },
+    {
+      "name": "Pillow 11.1.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Pillow is an imaging library for Python, used in this project for raster-image reading, composition, conversion, resizing and animated GIF generation. It is used for Objective O1 \u2014 Develop and evaluate deep-learning models for subseasonal Red Sea SST forecasting, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Climate and Ecology."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Pillow is maintained by the Pillow project; copyright is held by Jeffrey A. Clark and contributors, based in the United States, with the original Python Imaging Library copyright held by Secret Labs AB and Fredrik Lundh. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/python-pillow/Pillow. Maintainer: the Pillow project. Last commit: 2026-12-31. Stars: 14171. Forks: 2861. Commits: 22408. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT-CMU. Permissions: use, copy, modify and distribute for any purpose and without fee, including commercially. Obligation: keep the copyright notice in all copies and in supporting documentation, and do not use the name of Secret Labs AB or of the author in advertising without written permission."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 5,
+          "notes": "CVE scan results on aarch64: 5 Critical, 36 High and 17 Medium in pillow 11.1.0. The Critical findings are CVE-2026-112393, CVE-2026-112398, CVE-2026-112403, CVE-2026-112900 and CVE-2026-96639. The package has no further dependencies.\n\nRecommendation: pillow will be upgraded to 13.0.0 on Python 3.11, which resolves with no Critical or High CVEs. The five Critical findings are fixed only in 13.0.0, which requires Python 3.11 or newer; on Python 3.10 the newest reachable release is 12.3.0, which still carries all five."
+        }
+      ]
+    },
+    {
+      "name": "Cartopy 0.24.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Cartopy is a cartographic library for Python, used in this project for map projections, geographic axes, coastlines and map annotation in spatial evaluation figures. It is used for Objective O1 \u2014 Develop and evaluate deep-learning models for subseasonal Red Sea SST forecasting, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Climate and Ecology."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Cartopy is developed and maintained by SciTools, based in the United Kingdom; copyright is held by the Crown and Cartopy contributors. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/SciTools/cartopy. Maintainer: SciTools. Last commit: 2026-12-29. Stars: 1631. Forks: 417. Commits: 3479. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 5,
+          "notes": "CVE scan results on aarch64: 5 Critical, 24 High and 15 Medium in the resolved dependency tree, none of them in cartopy 0.24.1 itself. All are in pillow, which this package resolves to 12.3.0 through matplotlib. Dependencies: 17 packages, all from PyPI. matplotlib and pillow are listed separately in this request and are scored as their own artifacts.\n\nRecommendation: pillow will be upgraded to 13.0.0 on Python 3.11, which resolves with no Critical or High CVEs."
+        }
+      ]
+    },
+    {
+      "name": "Shapely 2.1.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Shapely is a library for manipulation and analysis of planar geometric objects, used in this project for the geometry operations behind Cartopy and geographic plotting. It is used for Objective O1 \u2014 Develop and evaluate deep-learning models for subseasonal Red Sea SST forecasting, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Climate and Ecology."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Shapely is a community-maintained project; copyright is held by Sean C. Gillies, Casper van der Wel and the Shapely contributors. Its maintainers state affiliations in the United States, with Nelen & Schuurmans in the Netherlands, and with Earth Sciences New Zealand. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/shapely/shapely. Maintainer: the Shapely project. Last commit: 2026-12-21. Stars: 4590. Forks: 660. Commits: 2561. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD 3-Clause. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and license text in shared copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: 2 packages in the resolved tree on aarch64 (shapely and numpy), no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "pyproj 3.7.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "pyproj is a Python interface to the PROJ coordinate transformation library, used in this project for coordinate reference system and longitude/latitude transformations in spatial preprocessing and mapping. It is used for Objective O1 \u2014 Develop and evaluate deep-learning models for subseasonal Red Sea SST forecasting, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Climate and Ecology."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "pyproj is a community-maintained project; copyright is held by Jeffrey Whitaker and open source contributors. Its maintainers state affiliations in the United States, including the University of Alabama at Birmingham. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/pyproj4/pyproj. Maintainer: the pyproj project. Last commit: 2026-12-23. Stars: 1253. Forks: 277. Commits: 1760. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright notice and permission notice in all copies."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: 2 packages in the resolved tree on aarch64 (pyproj and certifi), no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "Requests 2.32.3",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Requests is an HTTP library for Python, used in this project for HTTP retrieval in retained model and data utility scripts. It is used for Objective O1 \u2014 Develop and evaluate deep-learning models for subseasonal Red Sea SST forecasting, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Climate and Ecology."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Requests is developed and maintained by the Python Software Foundation, a recognised 501(c)(3) non-profit organisation in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/psf/requests. Maintainer: Python Software Foundation. Last commit: 2026-12-28. Stars: 55103. Forks: 10612. Commits: 6501. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache License 2.0. Permissions: free to use, change and share, including commercially, with an express grant of patent rights. Obligation: keep the copyright notice, the license text and any NOTICE file in shared copies, and state the changes made to modified files."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "CVE scan results on aarch64: 2 Medium in requests 2.32.3, CVE-2024-47081 and CVE-2026-25645. No Critical or High findings. Dependencies: 5 packages, all from PyPI."
+        }
+      ]
+    },
+    {
+      "name": "tqdm 4.67.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "tqdm is a progress-bar library for Python, used in this project for progress reporting in preprocessing, download and model utilities. It is used for Objective O1 \u2014 Develop and evaluate deep-learning models for subseasonal Red Sea SST forecasting, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Climate and Ecology."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "tqdm is a community-maintained project; its principal author, Casper da Costa-Luis, states a location in London, United Kingdom, and the remaining authors retain copyright in their own contributions. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/tqdm/tqdm. Maintainer: the tqdm project. Last commit: 2026-12-16. Stars: 31401. Forks: 1698. Commits: 2165. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MPL-2.0 and MIT dual licensing. Most files are under MPL-2.0, copyright Casper da Costa-Luis; the remaining contributions are released under MIT. Permissions: free to use, change and share, including commercially. Obligation: keep the copyright and licence notices, and make the source of any modified MPL-2.0 file available under the same licence."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: 1 package in the resolved tree on aarch64 (tqdm), no vulnerabilities found."
         }
       ]
     }
